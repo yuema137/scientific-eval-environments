@@ -24,14 +24,14 @@ Every topic opens with `Start Here`, but the explanation must continue through t
 | IV | [Hierarchical Decision Abstraction](./hierarchical_decision_abstraction.md) | `hierarchical_decision_abstraction.md` | 7 |
 | V | [Trajectory Evaluation](./trajectory_evaluation.md) | `trajectory_evaluation.md` | 61 |
 | VI | [Skill Hierarchy](./skill_hierarchy.md) | `skill_hierarchy.md` | 43 |
-| VII | [Credit Assignment](./credit_assignment.md) | `credit_assignment.md` | 25 |
+| VII | [Credit Assignment](./credit_assignment.md) | `credit_assignment.md` | 26 |
 | VIII | [Resource-aware Evaluation](./resource_aware_evaluation.md) | `resource_aware_evaluation.md` | 32 |
 | IX | [Evaluator Reliability & Validation](./evaluator_reliability_validation.md) | `evaluator_reliability_validation.md` | 23 |
 | X | [Benchmark Design, Validity & Contamination](./benchmark_design_validity_contamination.md) | `benchmark_design_validity_contamination.md` | 22 |
 | XI | [Skill Learning & Evolution](./skill_learning_evolution.md) | `skill_learning_evolution.md` | 10 |
-| XII | [Agent Harnesses & Scaffolding](./agent_harnesses_scaffolding.md) | `agent_harnesses_scaffolding.md` | 13 |
+| XII | [Agent Harnesses & Scaffolding](./agent_harnesses_scaffolding.md) | `agent_harnesses_scaffolding.md` | 15 |
 | XIII | [Evaluation-Driven Data Curation](./evaluation_driven_data_curation.md) | `evaluation_driven_data_curation.md` | 4 |
-| XIV | [Evaluation-Driven Post-Training](./evaluation_driven_post_training.md) | `evaluation_driven_post_training.md` | 13 |
+| XIV | [Evaluation-Driven Post-Training](./evaluation_driven_post_training.md) | `evaluation_driven_post_training.md` | 14 |
 | XV | [Survey](./survey.md) | `survey.md` | 9 |
 
 Skill Hierarchy and Credit Assignment are independent topics.

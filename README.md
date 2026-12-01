@@ -153,7 +153,7 @@ Domain pages answer a narrower question: where does the evaluated work happen? A
 |---|--:|
 | [Electrical Engineering](./domains/electrical_engineering.md) | 20 |
 | [Robotics](./domains/robotics.md) | 23 |
-| [Software & Systems Engineering](./domains/software_systems_engineering.md) | 21 |
+| [Software & Systems Engineering](./domains/software_systems_engineering.md) | 22 |
 | [Mechanical & Aerospace Engineering](./domains/mechanical_aerospace_engineering.md) | 15 |
 | [Energy Systems](./domains/energy_systems.md) | 6 |
 | [Civil & Structural Engineering](./domains/civil_structural_engineering.md) | 31 |
@@ -189,7 +189,7 @@ Work is in scope when evaluation changes what we know or what the development lo
 
 A paper is not in scope merely because it reports benchmark scores. Pure training, optimization, data, memory, or multi-agent work stays out when evaluation appears only in the final results table. The test is operational: does evaluation define the objective, supply feedback, select an intervention, diagnose a failure, or serve as the experiment environment?
 
-"Works" is broader than "benchmarks": the collection holds cards for benchmarks, evaluation methodologies, evaluation frameworks, evaluation-focused RL contributions, surveys, and position papers. Each card notes its type explicitly. The collection currently holds **420 work cards**, **15 topic pages**, **19 domain pages**, and **11 activity pages**, each mirrored in Chinese under [`zh/`](./zh/README.md).
+"Works" is broader than "benchmarks": the collection holds cards for benchmarks, evaluation methodologies, evaluation frameworks, evaluation-focused RL contributions, surveys, and position papers. Each card notes its type explicitly. The collection currently holds **423 work cards**, **15 topic pages**, **19 domain pages**, and **11 activity pages**, each mirrored in Chinese under [`zh/`](./zh/README.md).
 
 ---
 

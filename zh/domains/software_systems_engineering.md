@@ -31,6 +31,7 @@
 | DiscoveryBench | 2024 | 从原始问卷回答出发，重新得出一篇已发表研究的结论：业界为 ML 系统做需求工程时，实际是怎么处理需求的。 | 239 个真实测试任务中有 15 个属于工程；每题给出问卷数据集、字段说明、背景知识和一句自然语言发现目标，清洗与统计流程由 agent 自己写并运行。 | 与来源论文标准假设在 context、variables、relationship 三维上的 GPT-4 Hypothesis Matching Score；非 oracle 最佳 agent 在该领域得分为 7%。 | [→](../works/discoverybench.md) |
 | [PTA-IRT](../works/pta-irt.md) | 2026 | 不运行全部题目，估计软件问题修复成绩 | SWE-bench Lite / Verified / Full / Pro：300 / 500 / 2,294 / 730 题；各版本有重叠 | 与全套执行结果比较分数误差和排名相关性 | [PTA-IRT](../works/pta-irt.md) |
 | [HarnessDev](../works/harnessdev.md) | 2026 | 构建并维护 coding agent 执行软件 | 731 道 SWE-Pro 与 89 道 Terminal-Bench；Evolution 分开反馈集与隐藏集 | 依据仓库 diff 或最终环境状态执行原有检查 | [HarnessDev](../works/harnessdev.md) |
+| [TransHarness](../works/transharness.md) | 2026 | 通过演进 harness（脚手架）而非模型权重来改进 coding agent，并证明收益能迁移到演进分布之外的 benchmark，而不是对被演进的那个过拟合。 | 一种 harness 演进方法从源集上同一任务的成功–失败对比中学习可复用的干预策略（100 道 SWE-bench Pro 任务 × 3 次运行 = 300 条轨迹），将其冻结，再在与仓库不相交的目标集 DeepSWE v1.1（113 个任务）与 Terminal-Bench 2.1（89 个任务）上评分。 | 各目标 benchmark 自身基于执行的成功检查（产出的补丁解决该 issue），在 N = 3 次运行上取平均，并把成对结果拆解为恢复与回归两部分的贡献。 | [TransHarness](../works/transharness.md) |
 
 ## Capability Matrix
 
@@ -88,6 +89,7 @@
 | PTA-IRT | MAINT | ? | ✘ | ✔ | ? | ✘ | ? | ◐ | **1.5** | ? | ✘ | ? | 3 | 3 | 4 | **10** |
 | SWE-Bench ProMax | MAINT | ✘ | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ◐ | ✘ | ✔ | 3 | 2 | 3 | **9.5** |
 | SWE-RPG | MAINT, FEAT, REQ | ? | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ◐ | ✔ | ◐ | 2 | 2 | 3 | **9** |
+| TransHarness | MAINT | ? | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ✘ | ✘ | ? | 3 | 2 | 4 | **9** |
 | EngDesign | OS, ARCH | ✘ | ✘ | ✘ | ◐ | ✘ | ✘ | ✔ | **1.5** | ✘ | ✔ | ◐ | 3 | 1 | 3 | **8.5** |
 | RACE-Bench | FEAT | ✘ | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ◐ | ◐ | ✘ | 2 | 2 | 3 | **8** |
 | Plan Compliance in Programming Agents | MAINT, PROC | ? | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ◐ | ✘ | ◐ | 3 | 2 | 4 | **10** |
@@ -100,6 +102,7 @@ Repository note: FrontierCode 的官方方法说明已给出 150/100 题的规�
 
 ## Related Works
 
+- [TransHarness](../works/transharness.md)
 - [HarnessDev](../works/harnessdev.md)
 - [PTA-IRT](../works/pta-irt.md)
 - [SWE-Bench ProMax](../works/swe-bench-promax.md)

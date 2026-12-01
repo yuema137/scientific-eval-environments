@@ -31,6 +31,7 @@ Building and verifying software as engineering: code generation on real reposito
 | DiscoveryBench | 2024 | Recover the findings of a published survey of industrial requirements-engineering practice for ML-enabled systems — what practitioners report about how requirements are handled in ML projects — from the raw survey responses. | 15 of the 239 real test tasks are engineering; each supplies the survey dataset, its column metadata, background knowledge and a natural-language discovery goal, and the agent writes and runs its own cleaning and statistical workflow. | GPT-4 Hypothesis Matching Score against the source paper's gold hypothesis over context, variables and relationship; the best non-oracle agent scores 7% on this domain. | [→](../works/discoverybench.md) |
 | [PTA-IRT](../works/pta-irt.md) | 2026 | Estimate software issue-resolution scores without running every task | SWE-bench Lite / Verified / Full / Pro: 300 / 500 / 2,294 / 730 tasks; overlapping variants | Score error and rank correlation against full-suite execution outcomes | [PTA-IRT](../works/pta-irt.md) |
 | [HarnessDev](../works/harnessdev.md) | 2026 | Build and maintain coding-agent execution software | 731 SWE-Pro + 89 Terminal-Bench tasks; Evolution has separate feedback/hidden sets | Native execution checks on repository diffs or final environment state | [HarnessDev](../works/harnessdev.md) |
+| [TransHarness](../works/transharness.md) | 2026 | Improve coding agents by evolving the harness (scaffolding) rather than model weights, and show the gains transfer to benchmarks outside the evolution distribution instead of overfitting the evolved one. | A harness-evolution method learns reusable intervention policies from same-task success–failure contrasts on a source set (100 SWE-bench Pro tasks × 3 runs = 300 trajectories), freezes them, then scores on repository-disjoint targets DeepSWE v1.1 (113 tasks) and Terminal-Bench 2.1 (89 tasks). | Each target benchmark's own execution-based success check (produced patch resolves the issue), averaged over N = 3 runs, with paired outcomes decomposed into recovery and regression contributions. | [TransHarness](../works/transharness.md) |
 
 ## Capability Matrix
 
@@ -88,6 +89,7 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | PTA-IRT | MAINT | ? | ✘ | ✔ | ? | ✘ | ? | ◐ | **1.5** | ? | ✘ | ? | 3 | 3 | 4 | **10** |
 | SWE-Bench ProMax | MAINT | ✘ | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ◐ | ✘ | ✔ | 3 | 2 | 3 | **9.5** |
 | SWE-RPG | MAINT, FEAT, REQ | ? | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ◐ | ✔ | ◐ | 2 | 2 | 3 | **9** |
+| TransHarness | MAINT | ? | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ✘ | ✘ | ? | 3 | 2 | 4 | **9** |
 | EngDesign | OS, ARCH | ✘ | ✘ | ✘ | ◐ | ✘ | ✘ | ✔ | **1.5** | ✘ | ✔ | ◐ | 3 | 1 | 3 | **8.5** |
 | RACE-Bench | FEAT | ✘ | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ◐ | ◐ | ✘ | 2 | 2 | 3 | **8** |
 | Plan Compliance in Programming Agents | MAINT, PROC | ? | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ◐ | ✘ | ◐ | 3 | 2 | 4 | **10** |
@@ -100,6 +102,7 @@ Repository note: FrontierCode’s official methodology establishes the 150/100-t
 
 ## Related Works
 
+- [TransHarness](../works/transharness.md)
 - [HarnessDev](../works/harnessdev.md)
 - [PTA-IRT](../works/pta-irt.md)
 - [SWE-Bench ProMax](../works/swe-bench-promax.md)

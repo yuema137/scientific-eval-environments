@@ -95,7 +95,7 @@ Markdown 文件才是唯一真源。HTML explorer 只是从这些 Markdown 自�
 - **11** 个 activity 页面
 - **32** 份月报，覆盖 2024-01 到 2026-08
 
-目前收录最密的地方，主要集中在：
+科学和工程两侧的覆盖都已经比较广，目前收录最密的地方主要集中在：
 
 - scientific agent benchmarks
 - trajectory evaluation
@@ -153,7 +153,7 @@ Domain 页回答的问题更具体：受评工作发生在哪个学科？一个�
 |---|--:|
 | [Electrical Engineering](./domains/electrical_engineering.md) | 20 |
 | [Robotics](./domains/robotics.md) | 23 |
-| [Software & Systems Engineering](./domains/software_systems_engineering.md) | 21 |
+| [Software & Systems Engineering](./domains/software_systems_engineering.md) | 22 |
 | [Mechanical & Aerospace Engineering](./domains/mechanical_aerospace_engineering.md) | 15 |
 | [Energy Systems](./domains/energy_systems.md) | 6 |
 | [Civil & Structural Engineering](./domains/civil_structural_engineering.md) | 31 |
@@ -190,7 +190,7 @@ Activity 页跟着 agent 实际完成的工作走。它是在搜文献、跑 sim
 
 一篇论文有 benchmark 分数，不等于它自动进入范围。如果 evaluation 只在最后的 results table 里出现，纯 training、optimization、data、memory 或 multi-agent work 仍然不收。具体判断时看这几件事：evaluation 有没有定义 objective，提供 feedback，选择 intervention，诊断 failure，或直接成为 experiment environment。
 
-"Works" 比 "benchmarks" 更广：集合中收录 benchmark、评估方法学、评估框架、面向评估的 RL 工作、综述与立场论文的卡片，每张卡片都会显式标注类型。目前共有 **420 张卡片**、**15 个 topic 页**、**19 个 domain 页**、**11 个 activity 页**，并在 [`zh/`](./README.md) 下配有中文镜像。
+"Works" 比 "benchmarks" 更广：集合中收录 benchmark、评估方法学、评估框架、面向评估的 RL 工作、综述与立场论文的卡片，每张卡片都会显式标注类型。目前共有 **423 张卡片**、**15 个 topic 页**、**19 个 domain 页**、**11 个 activity 页**，并在 [`zh/`](./README.md) 下配有中文镜像。
 
 ---
 

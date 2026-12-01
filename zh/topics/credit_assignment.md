@@ -14,7 +14,7 @@ Credit assignment 要回答的是：trajectory 里哪一部分造成了这个结
 
 ## 为什么重要
 
-长任务和开放任务可以在很多地方失败。一个 agent 可能 plan 选对了，最后换算单位时出错；另一个可能从第一步就走偏了。一个零分会把两条 run 压成同一个结果。成功也有同样的问题：运气好撞对了，和每一步都做对了，不该算一回事。Credit assignment 保留这些差别，开发者才知道修哪里，learning system 也才能拿到更有用的信号。
+长任务和开放任务可以在很多地方失败。一个 agent 可能 plan 选对了，最后换算单位时出错；另一个可能从第一步就走偏了。一个零分会把两条 run 压成同一个结果。成功也有同样的问题：两条都成功的 run，有效推理、无用功和运气的占比可能差得很远，不该算成一回事。Credit assignment 保留这些差别，开发者才知道修哪里，learning system 也才能拿到更有用的信号。
 
 它和 [Skill Hierarchy](./skill_hierarchy.md) 不是一件事。Skill hierarchy 问 agent 会哪些能力；credit assignment 问这一次 run 里哪个事件改变了结果。同一个 benchmark 可以同时回答两个问题，但需要的 label 和 evidence 不一样。
 
@@ -76,6 +76,7 @@ Credit assignment 要回答的是：trajectory 里哪一部分造成了这个结
 
 ## 相关工作
 
+- [Pushing the Error Frontier](../works/pushing-the-error-frontier.md)
 - [SkillShapley](../works/skillshapley.md)
 - [TelemetrySuffBench](../works/telemetrysuffbench.md)
 - [Long-Horizon Agent Trajectory Attribution](../works/long-horizon-agent-trajectory-attribution.md)
