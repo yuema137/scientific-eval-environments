@@ -10,7 +10,7 @@ Evaluation 经常被放在 training 最后：先训练，最后测一次，发�
 
 ## 定义
 
-Evaluation-driven post-training 把evaluator 放进改进闭环。开发者或 agent 根据评估结果选 data、reward、fine-tuning 设置、preference update 或 reinforcement-learning experiment，然后再测一次改过的 model。
+Evaluation-driven post-training 把 evaluator 放进改进闭环。开发者或 agent 根据评估结果选 data、reward、fine-tuning 设置、preference update 或 reinforcement-learning experiment，然后再测一次改过的 model。
 
 ## 为什么重要
 
@@ -45,6 +45,7 @@ Evaluation-driven post-training 把evaluator 放进改进闭环。开发者或 a
 
 ## 相关工作
 
+- [Pushing the Error Frontier](../works/pushing-the-error-frontier.md)
 - [ScienceIDE](../works/scienceide.md)
 - [AI4AI-Bench](../works/ai4ai-bench.md)
 - [MobileJudgeBench](../works/mobilejudgebench.md)

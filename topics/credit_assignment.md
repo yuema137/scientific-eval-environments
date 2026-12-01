@@ -76,6 +76,7 @@ This is not the same as [Skill Hierarchy](./skill_hierarchy.md). Skill hierarchy
 
 ## Related Works
 
+- [Pushing the Error Frontier](../works/pushing-the-error-frontier.md)
 - [SkillShapley](../works/skillshapley.md)
 - [TelemetrySuffBench](../works/telemetrysuffbench.md)
 - [Long-Horizon Agent Trajectory Attribution](../works/long-horizon-agent-trajectory-attribution.md)

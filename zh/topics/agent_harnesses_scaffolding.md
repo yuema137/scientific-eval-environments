@@ -33,6 +33,10 @@ Benchmark 看到的是整套 model–harness configuration。如果两套系统�
 
 [RobotAgentBench](../works/robotagentbench.md)把每个机器人系统按规划器、执行器、验证器的类型来描述。在同一批家务任务上，由 Codex 担任规划器和验证器时，执行器同时调用代码和学习策略的混合配置平均得 48.5 分，完全基于代码的控制是 31.0 分，单独运行学习策略是 18.0 分。每个 coding agent 只搭配一个基座模型，所以三行完全基于代码的结果分不开 harness 和模型的影响。
 
+[TransHarness](../works/transharness.md)改进的是 scaffolding 而不是权重，但它把每次修改都保留成一条可复用的 `(location, trigger, guidance)` 干预策略，这些策略来自同一个 base harness 在某道源任务上既有成功又有失败的那些运行。一个跨任务重放的筛选环节只保留那些触发有选择性、而且在失败运行上比成功运行上更常触发的策略，所有通过筛选的策略都会在任何目标评测之前冻结。因为演化用的任务集（SWE-bench Pro）和打分用的目标任务（DeepSWE v1.1、Terminal-Bench 2.1）不共用任何 repository，目标任务上的提升就能说明这次修改是真的迁移出去了，而不是在它调参用的那个 benchmark 上过拟合：论文复现的 Meta-Harness 在自己的演化集上涨了 2.0，到 DeepSWE v1.1 上却掉了 4.1。这正好回应了本页那个还没解决的问题：怎样防止自适应 harness 优化在它所针对的 evaluator 上过拟合。
+
+[Skill-Venus](../works/skill-venus.md)只改动一个 scaffolding 组件：技能检索。过去的做法是在执行开始前，根据用户最初的请求发出一次 skill-search 查询；而这里 agent 把 skill search 当成一个随用随调的 meta-skill，需求一出现就再调一次：为当前这一步写查询、看返回的候选、把有用的加载进来，之后再搜。固定 agent 模型和 965K 个技能的语料库之后，端到端 benchmark 既看任务完成度，又看搜索调用的次数，所以一次 scaffold 改动只有在提高完成度而不抬高检索成本时才算有效；论文报告的效果是端到端平均分提高 6.3%，同时搜索调用减少 26.4%。
+
 ## 方法对比
 
 | Work | Harness 的角色 | 固定项 | Evaluation feedback | 结果 |
@@ -49,6 +53,8 @@ Benchmark 看到的是整套 model–harness configuration。如果两套系统�
 | [Astro2Method](../works/astro2method.md) | 被比较的条件：RAG、ReAct、Self-Ask、CRITIC、技能、联网搜索、遮蔽方法名的原论文流程 | 相同的 500 道题和三个模型 | 各条件下的准确率；逐题统计是否检索到原论文 | scaffold 没有稳定提升；联网搜索的提升主要出现在找到原论文的题上 |
 | [RobotAgentBench](../works/robotagentbench.md) | 规划器、执行器、验证器，各自可以是代码、学习策略、混合或不存在 | 家务任务、实例和步数上限 | 任务层能力分和开放式场景进度 | 混合执行器领先纯代码和纯策略配置 |
 | [Agent4Sci](../works/agent4sci.md) | 插入式 markdown skill：研究构思、实验管理、每小时自查清单 | 同样的 20 个 benchmark、12 小时预算、8 块 H200 | 在封存测试集上相对复现基线的提升 | Opus 从 10.4% 到 20.1%，Codex 从 4.4% 到 8.1%；没有单独消融每个 skill |
+| [TransHarness](../works/transharness.md) | scaffolding 演化成冻结的 `(location, trigger, guidance)` 干预策略 | 源任务（SWE-bench Pro）与目标任务（DeepSWE v1.1、Terminal-Bench 2.1）repository 互不重叠；多个模型、轻量与原生 harness | 先用成功—失败对比做跨任务重放筛选，再看目标 benchmark 的成功率 | 迁移且不在 benchmark 上过拟合：DeepSWE v1.1 从 73.2 到 76.4，Terminal-Bench 2.1 从 89.9 到 95.5 |
+| [Skill-Venus](../works/skill-venus.md) | 执行期的 skill-search meta-skill（反复「检索—查看—加载」） | 在 SkillBench-Venus-E 上固定 agent 模型和 965K 技能语料库 | 端到端完成度加上 skill-search 调用次数；离线 Hit/Recall/NDCG | 相对 base 端到端平均分提高 6.3%，搜索调用减少 26.4% |
 
 ## 还没解决的问题
 
@@ -60,6 +66,8 @@ Benchmark 看到的是整套 model–harness configuration。如果两套系统�
 
 ## 相关工作
 
+- [Skill-Venus](../works/skill-venus.md)
+- [TransHarness](../works/transharness.md)
 - [RobotAgentBench](../works/robotagentbench.md)
 - [Astro2Method](../works/astro2method.md)
 - [Agent4Sci](../works/agent4sci.md)

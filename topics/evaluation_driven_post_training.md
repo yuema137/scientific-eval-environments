@@ -45,6 +45,7 @@ The useful signal is not just whether the final model is better. It is which mea
 
 ## Related Works
 
+- [Pushing the Error Frontier](../works/pushing-the-error-frontier.md)
 - [ScienceIDE](../works/scienceide.md)
 - [AI4AI-Bench](../works/ai4ai-bench.md)
 - [MobileJudgeBench](../works/mobilejudgebench.md)
