@@ -14,7 +14,7 @@
 
 有一批成员针对 **ML/AI 研究论文**进行复现或复制，任务难度从让现有代码库能够跑起来，到完全从零开始的复制不等。[SUPER](../works/super.md) 聚焦于运行真实 ML/NLP 代码库时"配置与执行"这一瓶颈环节，[PaperBench](../works/paperbench.md) 要求依据由论文作者共同参与制定的评分细则，从零复制 ICML 2024 的论文，而 [FIRE-Bench](../works/fire-bench.md) 则要求 agent 仅凭一个研究问题，重新发现已发表的 ML 研究成果。[EXP-Bench](../works/exp-bench.md) 的位置介于后两者之间：交给 agent 的是源论文的研究问题、方法概述和一份做过遮蔽处理的代码库，但不允许它去翻论文原文；评分时再用从这篇论文里抽取的 ground truth 去比对 agent 的实验设计、代码 diff 和结论。这些工作与 Scientific Software、Data Analysis 高度共现，并普遍依赖 LLM-as-judge 的评分方式。
 
-第二类工作借助开源软件和专用工具链，复现 **physics、astro 和 materials 领域的结论**，与 Simulation、Scientific Software 强烈共现。[ReplicationBench](../works/replicationbench.md) 面向 astrophysics 论文的复制，[PRBench](../works/prbench.md) 从零重新实现 physics 算法以匹配已发表的数值结果，[Collider-Bench](../works/collider-bench.md) 将 LHC 搜索实验重构到一套公开的仿真技术栈中，并以直方图的拟合度打分，而 [AutoMat](../works/automat.md) 则跨 DFT/MD/ML 工作流复现 computational materials science 的结论。[Quantifying the Reproducibility of Astrophysical Methods](../works/quantifying-the-reproducibility-of-astrophysical-m.md) 在同一领域内把问题反了过来：它问的不是 agent 能否复现一项方法，而是在层层嵌套的稿件文本层级上对同一方法反复采样重建，衡量文字本身把有效实现的空间约束到什么程度，并按一套有序的有效性层级为由此得到的可执行流程评分。
+第二类工作借助开源软件和专用工具链，复现 **physics、astro 和 materials 领域的结论**，与 Simulation、Scientific Software 强烈共现。[ReplicationBench](../works/replicationbench.md) 面向 astrophysics 论文的复制，[PRBench](../works/prbench.md) 从零重新实现 physics 算法以匹配已发表的数值结果，[Collider-Bench](../works/collider-bench.md) 将 LHC 搜索实验重构到一套公开的仿真技术栈中，并以直方图的拟合度打分，而 [AutoMat](../works/automat.md) 则跨 DFT/MD/ML 工作流复现 computational materials science 的结论。[PaperBenchX](../works/paperbenchx.md) 把范围扩展到电磁学、光子学、化学、材料、生物和机器人，在各领域自己的模拟器里复现，并且只给干净重放 `reproduce.sh` 时能重新生成的证据记分。[Quantifying the Reproducibility of Astrophysical Methods](../works/quantifying-the-reproducibility-of-astrophysical-m.md) 在同一领域内把问题反了过来：它问的不是 agent 能否复现一项方法，而是在层层嵌套的稿件文本层级上对同一方法反复采样重建，衡量文字本身把有效实现的空间约束到什么程度，并按一套有序的有效性层级为由此得到的可执行流程评分。
 
 第三类工作**基于提供的代码与数据来复现研究结果**，或对标已发表的 SOTA。[CORE-Bench](../works/core-bench.md) 利用论文自身公开发布的代码与数据，在 CS、social science 和 medicine 领域重新运行已发表的研究，而 [NatureBench](../works/naturebench.md) 则超越了单纯的复现，力求在六大领域匹配 Nature 系列论文所发表的 SOTA 水平。
 
@@ -36,9 +36,11 @@
 | Replica | 2026 | 复现一张已从源论文中不可逆抹除的结果图 | 从 100 篇论文自动生成 310 个任务；每任务 60 分钟，算力为一张 H200 的七分之一 MIG 切片 | 五维 rubric 评判分；后训练出的 agent 在 73% 的同分布任务与 60% 的留出 AI for science 任务上胜过 Opus 4.8 与 GPT-5.5 | [卡片](../works/replica.md) |
 | [AgentActionBench](../works/agentactionbench.md) | 2026 | 重建并执行已发表实验 | 150 篇论文；Read/Write/Execute 记录操作 | 提交代码仓库与日志，按复现 rubric 加权评分 | [AgentActionBench](../works/agentactionbench.md) |
 | PHYRD | 2026 | 从给定前提重新推出已发表的理论物理结果 | 63 道闭卷 Reproduce 题，来自 16 篇源论文，共 279 个小问 | 所有小问全对，包括推导和适用条件（最高 WAcc 68.25%） | [卡片](../works/phyrd.md) |
+| PaperBenchX | 2026 | 复现一篇已发表论文中的一个关键实验，领域包括电磁学、光子学、化学、材料、生物和机器人 | 12 个研究方向的 93 个任务，共 3,168 条 rubric 标准；12 个公开，81 个隐藏 | 干净重放的结果按隐藏的专家 rubric 打分；最佳部分得分 59.08%，完全复现 13.98% | [卡片](../works/paperbenchx.md) |
 
 ## Related Works
 
+- [PaperBenchX](../works/paperbenchx.md)
 - [PHYRD](../works/phyrd.md)
 - [Replica](../works/replica.md)
 - [NatureBench](../works/naturebench.md)

@@ -69,9 +69,17 @@
 | SimuVerity | 2026 | 根据文字需求为工程系统搭建可执行的 Simulink 模型 | 101 个任务，在 MATLAB/Simulink R2025a 中通过 MATLAB MCP server 完成 | 先过交付、可执行和资格门槛，再在不公开的场景下原生仿真打分；最好 42.86，参考模型 96.01 | [卡片](../works/simuverity.md) |
 | OSWorld-Science | 2026 | 通过 OpenFOAM 和 ANSYS 的界面设置并运行物理仿真 | 146 个任务中的物理任务，在按领域构建的 Ubuntu 镜像里；GUI 或 CLI | 仿真结果的参数误差落在设定范围内 | [卡片](../works/osworld-science.md) |
 | ORBIT-Q | 2026 | 在指定框架中实现研究级的变分和可微量子线路模拟 | 12 个 Harbor 任务，每个 30 分钟；四个框架（TensorCircuit-NG、PennyLane、TorchQuantum、MindQuantum） | 结果数值正确，并通过 policy 检查、LLM 审查和专家的框架忠实度检查，运行时间与专家参考实现对比；最好成绩是 TensorCircuit-NG 上 10/12 | [卡片](../works/orbit-q.md) |
+| Crucible Bench | 2026 | 运行量子化学和分子动力学工具，计算能量、观测量、能垒并完成 MD 工作流（SIM-1 到 SIM-4） | 195 个 SIM 任务；SIM-QC 和 SIM-MD 两个 MCP server | 绝对误差 <= 1.0 kcal/mol（SIM-1/2）或 <= 2.0 kcal/mol（SIM-3）；SIM-4 可得部分分 | [卡片](../works/crucible-bench.md) |
+| DFT-Agent Bench | 2026 | 运行 Quantum ESPRESSO 流程（vc-relax、能带和 DOS、状态方程、弹性张量）并提交材料性质 | 材料层级 M1 和 M2 中的 245 个任务 ID，外加探索性的 M3；几乎不加改造的 ReAct 对比专门设计的 scaffold | 对照收敛参考计算做分级容差评分；来源审计发现 QE 计算没跑完时记为零分 | [卡片](../works/dft-agent-bench.md) |
+| PaperBenchX | 2026 | 在这个领域自己的模拟器或软件栈（例如 Meep、HFSS）中复现论文的关键实验 | 10 种科学计算环境中的 93 个任务；Harbor 容器，每个任务有资源上限 | 干净重放 `reproduce.sh` 重新生成的证据，按隐藏的专家 rubric 打分 | [卡片](../works/paperbenchx.md) |
+| PhysDesignBench | 2026 | 模拟候选光子设计中耦合的光、电、热行为 | 26 个任务；16 个 Design 任务中有 14 个涉及多物理场效应 | 隐藏 evaluator 重建提交结果并重新仿真，打分前先做仿真有效性检查 | [卡片](../works/physdesignbench.md) |
 
 ## Related Works
 
+- [PhysDesignBench](../works/physdesignbench.md)
+- [Crucible Bench](../works/crucible-bench.md)
+- [DFT-Agent Bench](../works/dft-agent-bench.md)
+- [PaperBenchX](../works/paperbenchx.md)
 - [PhysClosureBench](../works/physclosurebench.md)
 - [SimuVerity](../works/simuverity.md)
 - [OSWorld-Science](../works/osworld-science.md)

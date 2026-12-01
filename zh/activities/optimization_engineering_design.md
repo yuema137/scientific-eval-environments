@@ -58,12 +58,22 @@
 | SimuVerity | 2026 | 设计满足功能角色、信号通路和动态响应要求的系统模型 | 十个工程领域的 101 个 Simulink 任务 | 通过资格检查后按六个工程维度的加权几何平均打分；最好 42.86 | [卡片](../works/simuverity.md) |
 | CADWorld | 2026 | 按机械设计要求做出带约束的草图、零件、装配、CAM 作业和 FEM 设置 | 200 个 FreeCAD 任务，只能通过 GUI 操作，最多 100 步 | 保存的项目文件通过全部几何、结构和建模过程检查；最高 17.5%，专家 87.0% | [卡片](../works/cadworld.md) |
 | Expenditure Horizon | 2026 | 修改训练方案，缩短 NanoGPT speedrun 达到固定验证 loss 所需的训练时间 | 一个任务，起点为第 78 号纪录（85.56 秒）；每次运行最多 $10,000、5 天、32 块 H100；计时器和 validator 受保护 | 重新验证后的提速与花费之比，对照人类历次纪录形成的曲线；四个模型的 horizon 在 $600 到 $3.3K 之间 | [卡片](../works/expenditure-horizon.md) |
+| Auto-Research Arena | 2026 | 在一个共享的语言模型程序上，压低九个预训练或推理效率目标之一 | 一个代码库；每个目标 100 次计费实验；在 Claude Opus 5 和 GPT-6 Astra 上比较 harness | 在满足验证集 BPB < 1.05 以及资源和正确性限制的程序中取最佳目标值；跨目标 Elo | [卡片](../works/auto-research-arena.md) |
+| Crucible Bench | 2026 | 设计满足约束的分子（DES-1），并在预算内优化反应条件（OPT-1） | 1,078 个任务中的 163 个 DES-1 和 50 个 OPT-1 任务；领域工具通过 MCP 提供 | DES-1 的分子要通过所有来源检查（不可行时为空）；OPT-1 的最佳产率相对随机搜索归一化 | [卡片](../works/crucible-bench.md) |
+| OWE-Bench | 2026 | 改进一个能运行的起始产物（例如飞机设计），让它在 agent 没见过的条件下也表现良好 | 软件、物理工程、ML 和科学计算领域的 26 个任务；预算 4-18 小时 | 冻结的产物在隐藏样例上通过执行、几何或仿真得到的归一化分数；最佳平均 54.6%（Claude Fable 5.2） | [卡片](../works/owe-bench.md) |
+| PhysDesignBench | 2026 | 把规格要求变成满足性能目标的集成光子器件或电路设计 | 26 个任务（16 个 Design、10 个 Reimplementation）；代码和版图文件、仿真、有次数限制的隐藏 evaluator 探测 | 设计有效（DRC、LVS、工作极限和仿真检查）且每个目标都达到至少 95%；最佳 EPR 19.2% | [卡片](../works/physdesignbench.md) |
+| What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks? | 2026 | 在很少的调用预算内提出让性质或对接 oracle 最大化的分子，并有选择地隐藏任务身份和参考化合物 | 23 个 PMO 任务，限 50 次 oracle 调用；ProteinLeadOpt-50（10 个靶点，每对 30 次对接调用） | 累计 top-1 AUC（完整 prompt 14.44，完全遮蔽 4.85），对照不调用 LLM 的检索 baseline（12.16）和随机游走对接下限 | [卡片](../works/what-are-llm-agents-actually-learning-on-low-budge.md) |
 
 ## Related Works
 
+- [PhysDesignBench](../works/physdesignbench.md)
+- [Crucible Bench](../works/crucible-bench.md)
+- [OWE-Bench](../works/owe-bench.md)
+- [What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks?](../works/what-are-llm-agents-actually-learning-on-low-budge.md)
 - [SlowLab](../works/slowlab.md)
 - [SimuVerity](../works/simuverity.md)
 - [EngiWorld](../works/engiworld.md)
+- [Auto-Research Arena](../works/auto-research-arena.md)
 - [CADWorld](../works/cadworld.md)
 - [AI4AI-Bench](../works/ai4ai-bench.md)
 - [PACE-Bench](../works/pace-bench.md)

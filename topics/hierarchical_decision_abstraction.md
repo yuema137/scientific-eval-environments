@@ -40,6 +40,8 @@ A second line leaves model weights unchanged and draws the levels from stored tr
 
 These works measure whether a level helps a fixed agent at inference time. None trains the agent at the new level, so they do not show whether the same hierarchy would help a policy optimized on it.
 
+[Verification Transport](../works/verification-transport.md) looks at abstraction from the evaluator's side. It replaces a contiguous block of at least two tool calls in a frozen execution with one macro step, or with a delegated sub-agent result, and asks whether a verifier that judged the native trajectory correctly still does. Transport failure reaches 31.0% under macro abstraction and 30.9% under delegation, and restoring the original provenance recovers 85.5% of the failures. A coarser action unit can therefore make a run harder to verify even when the execution itself is unchanged.
+
 ## Comparison
 
 | Work | Decision unit | Abstraction source | Lower-level executor | Evaluation of the abstraction |
@@ -58,6 +60,7 @@ These works measure whether a level helps a fixed agent at inference time. None 
 | [MACLA](../works/macla.md) | Procedure, and meta-procedure with a continue/skip/repeat/abort control policy | Frozen-LLM segmentation of trajectories, merged by embedding similarity | Frozen Llama-2-7B | Scores on four benchmarks; ablation removing the meta-procedure level |
 | [SkillLens](../works/skilllens.md) | Policy, strategy, procedure, or primitive skill unit | Four-layer skill graph | Main agent receiving units accepted, decomposed, or locally rewritten by a verifier | MuLocbench and ALFWorld accuracy plus time and token cost vs. rewrite-all and parent-only adaptation |
 | [ATLAS](../works/atlas-agent-strategies.md) | (action category, observation category) symbol; learned Markov-chain state | LLM categorization and normalization of traces, then Alergia automata learning | Analyst reading the model; small executor models guided by extracted strategies | Qualitative model inspection; executor successes out of 60 runs under five guidance modes |
+| [Verification Transport](../works/verification-transport.md) | Macro step replacing at least two contiguous tool-call/result pairs; delegated sub-agent result | Views constructed over a frozen execution | Original tool calls, hidden from the verifier in the abstracted view | Transport failure of native-correct verdicts; recovery when provenance is restored |
 
 ## Open Questions
 
@@ -71,6 +74,7 @@ These works measure whether a level helps a fixed agent at inference time. None 
 
 ## Related Works
 
+- [Verification Transport](../works/verification-transport.md)
 - [Trace2Tower: Transition-Aware EigenTrace Induction of Multi-Level Skills for LLM Agents](../works/trace2tower.md)
 - [Break It Down, Pass It On](../works/break-it-down-pass-it-on.md)
 - [ATLAS: Discovering Agent Strategies through LLM-Guided Abstraction and Automata Learning](../works/atlas-agent-strategies.md)

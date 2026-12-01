@@ -32,22 +32,22 @@ Domain pages are **factual reference pages, not literature reviews** — co-equa
 
 | Group | Domain | Works |
 |---|---|---|
-| Science | [Physics](./physics.md) | 60 |
-| Science | [Astronomy](./astronomy.md) | 38 |
+| Science | [Physics](./physics.md) | 72 |
+| Science | [Astronomy](./astronomy.md) | 40 |
 | Science | [Mathematics](./mathematics.md) | 22 |
-| Science | [Chemistry](./chemistry.md) | 48 |
-| Science | [Biology](./biology.md) | 49 |
-| Science | [Neuroscience & Cognitive Science](./neuroscience_cognitive_science.md) | 15 |
-| Science | [Medicine & Health](./medicine_health.md) | 27 |
-| Science | [Earth Science](./earth_science.md) | 18 |
-| Science | [Environmental Science](./environmental_science.md) | 8 |
-| Science | [Materials Science](./materials_science.md) | 34 |
+| Science | [Chemistry](./chemistry.md) | 57 |
+| Science | [Biology](./biology.md) | 54 |
+| Science | [Neuroscience & Cognitive Science](./neuroscience_cognitive_science.md) | 17 |
+| Science | [Medicine & Health](./medicine_health.md) | 32 |
+| Science | [Earth Science](./earth_science.md) | 21 |
+| Science | [Environmental Science](./environmental_science.md) | 9 |
+| Science | [Materials Science](./materials_science.md) | 39 |
 | Science | [Computer Science](./computer_science.md) | 9 |
-| Science | [AI & Machine Learning Research](./ai_ml_research.md) | 39 |
-| Engineering | [Mechanical & Aerospace Engineering](./mechanical_aerospace_engineering.md) | 15 |
-| Engineering | [Electrical Engineering](./electrical_engineering.md) | 20 |
+| Science | [AI & Machine Learning Research](./ai_ml_research.md) | 42 |
+| Engineering | [Mechanical & Aerospace Engineering](./mechanical_aerospace_engineering.md) | 18 |
+| Engineering | [Electrical Engineering](./electrical_engineering.md) | 24 |
 | Engineering | [Energy Systems](./energy_systems.md) | 6 |
-| Engineering | [Chemical Engineering](./chemical_engineering.md) | 12 |
+| Engineering | [Chemical Engineering](./chemical_engineering.md) | 13 |
 | Engineering | [Civil & Structural Engineering](./civil_structural_engineering.md) | 31 |
-| Engineering | [Robotics](./robotics.md) | 23 |
-| Engineering | [Software & Systems Engineering](./software_systems_engineering.md) | 23 |
+| Engineering | [Robotics](./robotics.md) | 24 |
+| Engineering | [Software & Systems Engineering](./software_systems_engineering.md) | 27 |

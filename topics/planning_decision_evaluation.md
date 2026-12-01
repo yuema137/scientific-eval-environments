@@ -33,6 +33,8 @@ The literature progresses from controlled plan validity toward realistic, agent-
 - **Next-operation choice in embodied laboratory work.** [Labference](../works/labference.md) scores a lab robot's first identifiable operation against the legal next operations implied by the observed state, separately from whether the robot executes it.
 - **Whether to act at all.** [AgentAbstain](../works/agentabstain.md) pairs each tool-use request with a near-identical variant in which one controlled change (a missing parameter, a destructive clause, a failing tool) makes abstaining correct, and credits a pair only if the agent acts on the first and abstains on the second. Always acting or always refusing therefore scores at most 50%; the best of 17 models reaches 59.5%, and act and abstain passes are negatively correlated for 15 of them.
 
+Four additions score which experiment or study an agent chose next. [Beyond Accuracy](../works/beyond-accuracy-experiment-planning.md) judges whether each round's design tests the difference between the remaining kinetic mechanisms, and compares agents with Bayesian-optimization and Latin-hypercube baselines; weaker agents often update beliefs correctly but fail to turn hypotheses into discriminating designs. [TwinLab-Bench](../works/twinlab-bench.md) charges each experiment request in lab units and scores the final report against hidden post-cut results; with zero experiment budget, the two agents tested pass no tasks, so the score depends on what the agent chose to measure. TrialDev in [TrialAgentBench](../works/trialagentbench.md) values a whole drug programme in money against an oracle and a rule-based developer: the best agent reaches 48% of oracle value against 58% for the rule. [Agent Evaluation Without Ground Truth](../works/agent-evaluation-without-ground-truth.md) covers the case with no hidden truth at all, bounding the share of correct decisions from statistical evidence gathered during the run.
+
 ## Comparison
 
 | Work | Planning object | Information / feedback | Validity or quality signal | Planning isolated from execution? | Counterfactual alternatives |
@@ -51,6 +53,10 @@ The literature progresses from controlled plan validity toward realistic, agent-
 | Labference | Next laboratory operation chosen from a contract-defined legal set | Camera observations, robot state, and authorized evidence such as balance readings or rotor occupancy | Legal-set membership of the first identifiable choice (`B_next`, `C_id`); physically confirmed subgoals and terminal predicates | Yes; choice, fixed-subgoal execution, and completion are scored separately | Answer-changing evidence pairs defined (`P_state`); not yet run in reported experiments |
 | SciΠvot | Choice between an agent's original research plan and a PI-corrected alternative | Project record frozen before the correction, or the two plans alone; no correctness feedback on reconsideration | Match to the human-corrected plan; 13-person human baseline at 73.4% | Yes | One human-corrected alternative per case |
 | AgentAbstain | Act-or-abstain decision on a single-turn tool-use request | MCP sandbox with tools; one perturbation to query, environment, or tools in the should-abstain variant | Paired accuracy from a commit-tool check and a GPT-5.4 judge on the final response | No; the decision is read from executed tool calls and the final response | One should-abstain twin per should-act task |
+| [Agent Evaluation Without Ground Truth](../works/agent-evaluation-without-ground-truth.md) | Sequence of agent decisions, such as proposed interventions | Noisy experimental measurements turned into paired e-values | Upper and lower bounds and confidence sets on the weighted fraction of correct decisions | Yes; decisions scored from evidence about each one, not from task outcome | No |
+| [Beyond Accuracy](../works/beyond-accuracy-experiment-planning.md) | Initial concentrations per round plus a candidate-mechanism list | Refitted NLL of all 20 mechanisms after each round | Identification accuracy; judged belief update, discrimination, design, and prediction | Partially; reasoning steps scored separately from the final pick | 20 candidate mechanisms; Latin-hypercube and Bayesian-optimization baselines |
+| [TrialAgentBench](../works/trialagentbench.md) | TrialDev: phase, arms, and size of each study in a drug programme | Simulated trial results under budget and time limits | Programme value relative to an oracle and a rule-based developer | No | Oracle and rule-based developer as reference policies |
+| [TwinLab-Bench](../works/twinlab-bench.md) | Which experiment to request next from a lab twin | TwinLab agent answers from the lab record and calculators; budget in lab units | Judge rubric against hidden post-cut results; core-item gate | No | No |
 
 ## Open Questions
 
@@ -64,6 +70,10 @@ The literature progresses from controlled plan validity toward realistic, agent-
 
 ## Related Works
 
+- [Agent Evaluation Without Ground Truth](../works/agent-evaluation-without-ground-truth.md)
+- [Beyond Accuracy: Hypothesis-Driven Experiment Planning](../works/beyond-accuracy-experiment-planning.md)
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [TrialAgentBench](../works/trialagentbench.md)
 - [Labference](../works/labference.md)
 - [SciΠvot](../works/scipivot.md) — PI corrections from real agent-run research projects as a binary choice.
 - [SWE-RPG](../works/a-unified-issue-resolution-benchmark-for-requireme.md) — validated implementation-planning ground truth in repository issue resolution.

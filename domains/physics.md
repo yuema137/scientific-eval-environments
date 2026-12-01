@@ -70,6 +70,18 @@ Evaluation environments grounded in physical laws, physical simulation, or exper
 | OSWorld-Science | 2026 | Run CFD and finite-element simulations in OpenFOAM and ANSYS, and analyze X-ray data in CIAO with DS9. | 31 of 146 tasks; GUI or CLI control in a domain-specific Ubuntu image. | Task-specific evaluators check the saved application state and files; exact match or tolerance on results, partial credit; no judge. | [→](../works/osworld-science.md) |
 | Agent4Sci | 2026 | Improve published ML models for full-topology power flow (PFDelta) and dark-matter signal denoising (TIDMAD). | 2 of 20 benchmarks; 12 hours on 8 H200 GPUs; best default-agent gain 64.4% on PFDelta. | Relative improvement over the reproduced published best on a sequestered test set, run by a separate evaluation agent; LLM audit for misconduct. | [→](../works/agent4sci.md) |
 | ORBIT-Q | 2026 | Research-level quantum programming in a required framework: quantum circuit simulation, variational and differentiable workflows, trainable Kraus-channel calibration, non-unitary imaginary-time evolution, and many-body ground-state and state preparation (e.g., spin-1 Haldane chain with string-order verification). | 12 framework-neutral tasks, each a `run_solution(config)` written in 30 minutes; run on TensorCircuit-NG across four agent–model pairs and with Codex GPT-5.5 across four frameworks (TensorCircuit-NG, PennyLane, TorchQuantum, MindQuantum). | Numerical tests against the task evaluator plus static policy checks, a GPT-5.5 source audit for framework bypasses, and expert review of borderline cases; runtime timed against an expert TensorCircuit-NG reference (best: 10/12 passes at about 2.2× slowdown). | [→](../works/orbit-q.md) |
+| FrontierPhysics | 2026 | Carry a physicist's own research project from proposal to manuscript across condensed matter (12), AMO (7), astrophysics (6), fluid dynamics (6), statistical physics (6), quantum information (5), photonics and imaging (5), high-energy physics (5) and chemical physics (4). | 56 tasks from 42 physicists, each with a PI-style prompt and proposal; up to 10 hours in a sandbox, returning computed artifacts and a `paper.pdf`; 3 trials per task. | Deterministic verifier tests on computed quantities plus an expert rubric whose blocker items gate the score, graded by an LLM agent; contributors' own manuscripts score 96.2% under the rubrics. | [→](../works/frontierphysics.md) |
+| HEP-Ex-Bench | 2026 | Experimental high-energy physics analysis on CMS Open Data: Higgs boson mass, signal strength and width measurements, and lepton and jet energy calibration. | 4 tasks; one development session (≤7.5 h, web access) yields a frozen pipeline rerun on 90 private sealed worlds with injected signals under 13 detector profiles. | Fully programmatic precision-and-pull score against the injected truth plus quality terms, normalised to an expert reference analysis on the same worlds; no LLM judge. | [→](../works/hep-ex-bench.md) |
+| Openhagen Worlds | 2026 | Experimental reasoning in procedurally generated physics worlds: rigid-body identification, airfoil inference, optical bench, coupled oscillators, fluid networks, and heat-inclusion discovery. | 5 PhysicsWorld families (4 core levels each) plus physics discovery worlds, 24 withheld instances per family and level; the agent buys experiments under a budget and commits an answer. | Deterministic verifier against hidden truth (exact match or published tolerance); each level admitted only if a scripted oracle succeeds and naive and shortcut policies fail. | [→](../works/openhagen-worlds.md) |
+| PaperBenchX | 2026 | Reproduce a key experiment from a published photonics or optics paper: integrated photonic devices, photonic crystals and topological photonics, optical metasurfaces and plasmonics, optical computing, and resonators. | 49 of 93 expert-built paper-reproduction tasks in this slice, run in field-native simulators such as Meep; 81 of the 93 are a hidden set. | Clean replay of `reproduce.sh` with the network off, then deterministic schema, unit and tolerance checks plus an LLM judge on a hidden expert rubric; full reproduction requires R > 0.9. | [→](../works/paperbenchx.md) |
+| PhysDesignBench | 2026 | Physics-based design of integrated-photonics devices and circuits, mostly with coupled optical, electrical and thermal effects. | 26 tasks (16 Design from a specification, 10 Reimplementation of a published device); agent edits code and layouts, simulates, and probes a hidden evaluator within 120 minutes and 40 probes. | Evaluator rebuilds the submission and applies design-rule, connectivity, operating-limit and simulation-validity checks before a normalized objective; engineering pass needs 95% of every target; no LLM judge. | [→](../works/physdesignbench.md) |
+| q-devBench | 2026 | Table-top condensed-matter experiments: quantum electronic transport (18), scanning probe imaging (17), and calibration and model selection (2). | 37 tasks rebuilt as virtual QCoDeS instruments that interpolate recorded measurement data; the agent discovers instruments, sets up sweeps, acquires and analyzes data via instrMCP. | Two-stage LLM judge on a 0–4 expert rubric split into measurement and analysis criteria; a second judge agreed on 79% of 207 audited runs; no human agreement reported. | [→](../works/q-devbench.md) |
+| RecurSciBench | 2026 | Data-driven physics modeling tasks, such as spectral reconstruction, used to test whether a self-improving research agent's evolved state transfers to held-out tasks. | Physics slice: 10 of 38 evolution families and 5 of 20 held-out modeling test tasks, generated and reviewed by LLM agents from raw datasets. | Native task metric on held-out targets normalised against an executed reference solution (reference = 0.5); gain is the paired per-task change from initial to evolved state. | [→](../works/recurscibench.md) |
+| SciResearch-Eval | 2026 | Estimate a plate's thermal conductivity, volumetric heat capacity and rear heat-transfer coefficient from heat-conduction experiments when the supplied simulator may silently omit physics. | 93 held-out tasks (2,511 episodes over 9 models); up to four designed experiments, a simulator fit, and 95% intervals per property. | Proper interval score against exact hidden values from a finer, richer simulation; LLM judges only label diagnosis as a secondary metric. | [→](../works/sciresearch-eval.md) |
+| SciWorkBench | 2026 | Real-data scientific analysis workflows in physics, for example PCET HEOM simulation, from data audit through modeling to conclusion. | Physics is one of three reported domain groups within 98 tasks from publications and private expert projects; per-domain counts appear only graphically. | Codex with GPT-5.6 Sol grades outputs against expert-authored rubrics; no human–evaluator agreement reported. | [→](../works/sciworkbench.md) |
+| STEMBench | 2026 | Open high-energy physics data problems: new-physics anomaly search on LHC Olympics data, Higgs signal-strength uncertainty, top tagging, and Dark Machines anomaly detection. | 4 of 12 tasks; offline sandbox, one hour per episode, three runs per task–model cell. | Each field's own metric computed host-side on a withheld split, read against a no-domain-knowledge floor and a rerun published-method expert anchor; no answer keys, rubrics or judges. | [→](../works/stembench.md) |
+| TwinLab-Bench | 2026 | Decide which experiments to run against a time-cut real physics lab record to reach the conclusion the lab later recorded. | 10 of 52 tasks; experiment requests answered by a TwinLab agent running calculators on the lab's data, under budgets in lab units. | Vision-language-model judge scores the report against a rubric with gating core items and hidden post-cut results; two judges agree at κ = 0.83. | [→](../works/twinlab-bench.md) |
+| Unsatz | 2026 | Invent the structural form of a model for simulated systems with hidden equations; physics-labelled worlds span mechanics, transport, waves, lattice models, metrology and spectroscopy. | 24 of 80 generated worlds (4 each in six physics-labelled domains); the agent buys priced experiments from a budget and submits programs in a modeling language. | Benchmark fits coefficients; worst normalized RMSE over held-out conditions, interventions and longer runs, solved when E < 0.1; fully deterministic. | [→](../works/unsatz.md) |
 
 ## Capability Matrix
 
@@ -116,27 +128,37 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ResearchClawBench | GEN | ✔ | ✔ | ◐ | ✔ | ✔ | ✔ | ✔ | **6.5** | ◐ | ✔ | ◐ | 0 | ? | 3 | **5** |
 | Imaging-101 | COMP | ? | ◐ | ◐ | ✔ | ✔ | ✔ | ✔ | **5** | ◐ | ✔ | ✘ | 2 | ? | 3 | **6.5** |
+| TwinLab-Bench | GEN | ? | ◐ | ✔ | ? | ✔ | ✔ | ✔ | **4.5** | ? | ✔ | ◐ | 1 | 1 | 4 | **7.5** |
 | EurekaBench | PLA | ✔ | ✔ | ✔ | ✘ | ◐ | ✘ | ✔ | **4.5** | ◐ | ✔ | ◐ | 2 | 0 | 3 | **7** |
 | PhySciBench | GEN | ◐ | ◐ | ◐ | ✔ | ✘ | ✔ | ✔ | **4.5** | ✘ | ✔ | ✘ | 2 | 2 | 1 | **6** |
 | OSWorld-Science | FLU, COMP | ◐ | ✘ | ✔ | ✔ | ✘ | ◐ | ✔ | **4** | ? | ✘ | ◐ | 3 | 1 | 3 | **7.5** |
 | Collider-Bench | HEP | ? | ✘ | ✔ | ✘ | ✔ | ◐ | ✔ | **3.5** | ✔ | ✘ | ◐ | 2 | 1 | 4 | **8.5** |
 | NatureBench | GEN | ✘ | ◐ | ✘ | ✘ | ✔ | ✔ | ✔ | **3.5** | ✔ | ✘ | ✔ | 2 | 1 | 2 | **7** |
+| HEP-Ex-Bench | HEP | ✔ | ✘ | ✔ | ✘ | ✘ | ◐ | ✔ | **3.5** | ◐ | ✘ | ✔ | 3 | 0 | 2 | **6.5** |
 | MetaSyn | GEN | ✘ | ◐ | ✘ | ✘ | ✔ | ✔ | ✔ | **3.5** | ✔ | ✘ | ✘ | 2 | ? | 3 | **6** |
 | An LLM-driven framework for cosmological model-building and exploration | COS | ✘ | ◐ | ✘ | ✘ | ✔ | ✔ | ✔ | **3.5** | ◐ | ✘ | ◐ | 2 | 0 | 3 | **6** |
 | SciVisAgentBench | GEN | ? | ✘ | ◐ | ✔ | ✘ | ✔ | ✔ | **3.5** | ✘ | ✘ | ✘ | 2 | ? | 1 | **3** |
 | Gravity-Bench-v1 | GR, CLA | ? | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ | **3** | ✔ | ✘ | ✔ | 3 | ? | 4 | **9** |
+| Unsatz | CLA, STAT, AMO | ✘ | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ | **3** | ? | ✘ | ✔ | 3 | 1 | 4 | **9** |
 | Model Discovery Agent | CLA | ✘ | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ | **3** | ✘ | ✘ | ✔ | 3 | 0 | 4 | **8** |
 | AutoResearchEval | CM, GR | ◐ | ✔ | ✘ | ? | ◐ | ? | ✔ | **3** | ◐ | ✔ | ◐ | 1 | 1 | 3 | **7** |
 | PhysClosureBench | AMO, CM, HEP | ✘ | ✔ | ✘ | ✘ | ✔ | ✘ | ✔ | **3** | ◐ | ✔ | ◐ | 1 | 1 | 3 | **7** |
 | MaD Physics | CLA, FLU, QM | ? | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ | **3** | ✘ | ✘ | ✔ | 3 | 0 | 1 | **5** |
+| SciWorkBench | GEN | ✘ | ✘ | ? | ◐ | ◐ | ✔ | ✔ | **3** | ◐ | ✔ | ◐ | 0 | ? | 2 | **4** |
 | PACE-Bench | CLA, FLU | ? | ✘ | ✔ | ◐ | ✘ | ✘ | ✔ | **2.5** | ✘ | ✘ | ✔ | 3 | 2 | 4 | **10** |
+| Openhagen Worlds | CLA, FLU, AMO, STAT | ? | ✔ | ◐ | ? | ✘ | ✘ | ✔ | **2.5** | ◐ | ✘ | ✔ | 3 | 2 | 3 | **9.5** |
 | AI's Capability in Assisting Scientific Research I: Literature Review | GR, HEP, INSTR | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | ◐ | **2.5** | ✔ | ✘ | ✔ | 2 | 0 | 4 | **8** |
+| FrontierPhysics | CM, AMO, QI, COS, FLU, STAT, HEP | ? | ◐ | ◐ | ? | ◐ | ? | ✔ | **2.5** | ◐ | ✔ | ◐ | 2 | 1 | 3 | **8** |
+| PhysDesignBench | AMO | ? | ◐ | ◐ | ? | ◐ | ✘ | ✔ | **2.5** | ◐ | ✘ | ◐ | 3 | 1 | 3 | **8** |
 | First head-to-head comparison of agentic AI applied to the analysis of simulated data of the Einstein Telescope | GR | ? | ✘ | ✔ | ◐ | ✘ | ✘ | ✔ | **2.5** | ✘ | ✘ | ◐ | 3 | 0 | 4 | **7.5** |
+| RecurSciBench | GEN | ? | ✘ | ◐ | ? | ✘ | ✔ | ✔ | **2.5** | ✘ | ✘ | ◐ | 3 | 1 | 3 | **7.5** |
+| q-devBench | CM, INSTR | ? | ✘ | ✘ | ◐ | ? | ✔ | ✔ | **2.5** | ? | ✔ | ? | 0 | 1 | 4 | **6** |
 | Enhancing Agentic Autonomous Scientific Discovery with Vision-Language Model Capabilities | CLA | ? | ◐ | ✘ | ✔ | ✘ | ✘ | ✔ | **2.5** | ✘ | ◐ | ✔ | 0 | 0 | 1 | **2.5** |
 | NewtonBench | GEN | ? | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | **2** | ✘ | ✘ | ✔ | 2 | 2 | 4 | **9** |
 | HiSciBench | GEN | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ✘ | **2** | ✘ | ✔ | ✘ | 2 | 3 | 3 | **9** |
 | SimulCost | GEN | ? | ✘ | ✔ | ✘ | ✘ | ✘ | ✔ | **2** | ✘ | ✘ | ✘ | 3 | 3 | 2 | **8** |
 | SCI-AGENT-EXAM | COMP | ✘ | ✘ | ✔ | ✘ | ? | ? | ✔ | **2** | ◐ | ✔ | ◐ | 2 | 1 | 3 | **8** |
+| PaperBenchX | AMO | ? | ✘ | ✘ | ? | ✔ | ✘ | ✔ | **2** | ◐ | ✔ | ◐ | 2 | 1 | 3 | **8** |
 | SimAgents | COS | ? | ✘ | ✘ | ✘ | ✔ | ✔ | ✘ | **2** | ◐ | ✘ | ✘ | 3 | 1 | 3 | **7.5** |
 | DiscoverPhysics | CLA, GR | ? | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | **2** | ✘ | ✔ | ✔ | 2 | 1 | 2 | **7** |
 | PhysGym | GEN | ? | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | **2** | ✘ | ✘ | ◐ | 2 | 1 | 3 | **6.5** |
@@ -147,12 +169,14 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | Agent4Sci | HEP, GEN | ? | ✘ | ✘ | ? | ◐ | ◐ | ✔ | **2** | ◐ | ✘ | ◐ | 2 | 0 | 3 | **6** |
 | QMP-Bench | CM, COMP | ? | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | **2** | ◐ | ✔ | ✘ | 2 | 2 | 0 | **5.5** |
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ✘ | ✘ | ? | ✔ | **2** | ✘ | ✘ | ✘ | 3 | ? | 0 | **3** |
+| SciResearch-Eval | STAT, COMP | ? | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ✘ | ✘ | ✔ | 3 | 1 | 4 | **9** |
 | LQCDMaster | HEP, NUC | ? | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ✔ | ✘ | ◐ | 3 | 1 | 3 | **8.5** |
 | PHYRD | COS, CM, HEP, QI, STAT | ◐ | ✘ | ✘ | ✘ | ◐ | ✘ | ◐ | **1.5** | ✘ | ✔ | ◐ | ? | 2 | 3 | **6.5** |
 | SeePhys | GEN | ? | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | **1** | ✔ | ✘ | ✘ | 2 | 3 | 3 | **9** |
 | MooseBench | COMP | ? | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ✘ | ✘ | ✘ | 3 | 2 | 4 | **9** |
 | PDEAgent-Bench | COMP | ? | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | **1** | ✘ | ✘ | ✘ | 3 | 2 | 3 | **8** |
 | PRL-Bench | COS, CM, HEP, QI, STAT | ✘ | ◐ | ✘ | ✘ | ✘ | ✘ | ◐ | **1** | ✘ | ✔ | ✔ | 0 | 2 | 3 | **7** |
+| STEMBench | HEP | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ◐ | ✘ | ◐ | 3 | 0 | 3 | **7** |
 | gwBenchmarks | GR | ? | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ◐ | ✘ | ✘ | 3 | 0 | 3 | **6.5** |
 | SciVQR | GEN | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | **1** | ✘ | ✔ | ✘ | 2 | ? | 3 | **6** |
 | AgentIdeaBench | GEN | ◐ | ✘ | ✘ | ✘ | ✘ | ✘ | ◐ | **1** | ◐ | ✔ | ◐ | 0 | 0 | 4 | **6** |
@@ -182,6 +206,17 @@ Repository note: AutoResearchEval counts follow the paper's source-domain labels
 
 ## Related Works
 
+- [PhysDesignBench](../works/physdesignbench.md)
+- [RecurSciBench](../works/recurscibench.md)
+- [HEP-Ex-Bench](../works/hep-ex-bench.md)
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [Openhagen Worlds](../works/openhagen-worlds.md)
+- [SciWorkBench](../works/sciworkbench.md)
+- [SciResearch-Eval](../works/sciresearch-eval.md)
+- [FrontierPhysics](../works/frontierphysics.md)
+- [Unsatz](../works/unsatz.md)
+- [q-devBench](../works/q-devbench.md)
+- [PaperBenchX](../works/paperbenchx.md)
 - [PHYRD](../works/phyrd.md)
 - [QFT-Bench](../works/qft-bench.md)
 - [SCI-AGENT-EXAM](../works/sci-agent-exam.md)
@@ -190,6 +225,7 @@ Repository note: AutoResearchEval counts follow the paper's source-domain labels
 - [Into the Unknown](../works/into-the-unknown.md)
 - [EurekaBench](../works/eurekabench.md)
 - [OSWorld-Science](../works/osworld-science.md)
+- [STEMBench](../works/stembench.md)
 - [ScienceIDE](../works/scienceide.md)
 - [AgentIdeaBench](../works/agentideabench.md)
 - [PACE-Bench](../works/pace-bench.md)

@@ -38,6 +38,8 @@ Skill learning 问 agent 能不能把经验变成可复用流程。经验可以�
 
 另有两项研究检验了这些收益背后的假设。[Break It Down, Pass It On](../works/break-it-down-pass-it-on.md) 发现，按整个任务写出的 skill 会让 success 掉到不带 memory 的 baseline 以下；它还提出一个 utility score，在跑任何任务之前就能用 embedding 算出来。[LLM Agents Are Not Always Faithful Self-Evolvers](../works/faithful-self-evolvers.md) 把插入的经验清空、打乱或替换，发现扰动压缩后的经验时，分数常常不变。所以，加了 memory 之后 success 上升，本身并不能说明 agent 用上了存下的 skill；要确认这一点，需要对 memory 内容做干预。
 
+有两个科学 benchmark 把学习用的任务上的提升和留出任务上的提升分开看。[NIBench](../works/nibench.md)把 agent 自己的神经影像执行 trajectory 提炼成一个可编辑的 skill library，最多做三轮。习得任务上的提升在 +0.071 到 +0.250 之间，留出任务上的变化则在 −0.024 到 +0.131 之间；GPT-5.6-sol 在习得任务上从 0.726 升到 0.976，在留出任务上却从 0.821 变成 0.798。[RecurSciBench](../works/recurscibench.md)把四个自我改进系统演化出的 memory、harness、解答或改进策略冻结下来，再用演化后状态和初始状态的全新副本去跑 20 个留出的建模任务。总体提升在 −3.34% 到 +2.62% 之间，每个演化后的状态都至少在 20 个任务中的 8 个上退步。所以按学习任务上的分数选出来的状态，并不能可靠地迁移到新任务上。
+
 ## 方法对比
 
 | Work | 学到的 artifact | Feedback | 迁移测试 | 关键区分 |
@@ -61,6 +63,8 @@ Skill learning 问 agent 能不能把经验变成可复用流程。经验可以�
 | [SkillLens](../works/skilllens.md) | 文本形式的 verifier 规则表，负责路由四层 skill graph | Benchmark 分数减去归一化成本；失败任务的缺口报告 | MuLocbench 和 ALFWorld 上 7:3 的演化/验证 split | 混合粒度适配 vs. 全部改写和只用父节点 |
 | [SKILL-KD](../works/skill-kd.md) | 给 frozen student agent 用的 patch 型 skill 文件 | 每次对照 teacher 写出 patch 后，student 重跑是否成功 | 五个 benchmark 的 held-out split，两种 student–teacher 设置 | 仅 student、仅 teacher、批量和成对获取；有无合并步骤 |
 | [LLM Agents Are Not Always Faithful Self-Evolvers](../works/faithful-self-evolvers.md) | N/A — 诊断四个现有框架中的原始经验和压缩经验 | 对插入经验做受控干预 | 每种干预下的同一批环境 | 原始 vs. 压缩经验；内容 vs. prompt 结构的对照 |
+| [NIBench](../works/nibench.md) | 从 agent 自己的执行 trajectory 提炼出的可编辑 skill library | 28 个习得任务上的确定性 grader 分数，最多三轮；泄漏探针 | 28 个留出的神经影像任务 | 习得任务上的提升对比留出任务上的变化 |
+| [RecurSciBench](../works/recurscibench.md) | Memory、harness、解答或改进策略，权重固定 | 只用演化任务上的分数 | 20 个留出的建模任务；同类型、跨类型和跨领域三种设置 | 冻结的演化状态对比初始状态，逐任务比较 |
 
 ## 还没解决的问题
 
@@ -72,6 +76,8 @@ Skill learning 问 agent 能不能把经验变成可复用流程。经验可以�
 
 ## 相关工作
 
+- [RecurSciBench](../works/recurscibench.md)
+- [NIBench](../works/nibench.md)
 - [RobotAgentBench](../works/robotagentbench.md)
 - [PhysRSI-eval](../works/physrsi-eval.md)
 - [EmbodiedCLBench](../works/embodiedclbench.md)

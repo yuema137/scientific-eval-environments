@@ -38,6 +38,8 @@ A group of method papers changes the step at which a candidate skill or memory i
 
 Two studies test assumptions that these gains rely on. [Break It Down, Pass It On](../works/break-it-down-pass-it-on.md) shows that induced skills can lower success below a no-memory baseline when written per task, and proposes a utility score computed from embeddings before any task is run. [LLM Agents Are Not Always Faithful Self-Evolvers](../works/faithful-self-evolvers.md) empties, shuffles, or replaces inserted experience and finds that perturbing condensed experience often leaves scores unchanged. A rise in success after adding memory therefore does not by itself show that the agent used the stored skill; an intervention on the memory content is needed to establish that.
 
+Two scientific benchmarks separate gains on the tasks used for learning from gains on held-out tasks. [NIBench](../works/nibench.md) distils an agent's own neuroimaging execution trajectories into an editable skill library over up to three rounds. Acquisition gains run +0.071 to +0.250 while held-out changes run −0.024 to +0.131; GPT-5.6-sol rises from 0.726 to 0.976 on acquisition tasks but moves from 0.821 to 0.798 on held-out ones. [RecurSciBench](../works/recurscibench.md) freezes the evolved memory, harness, solutions, or improvement strategy of four self-improving systems and runs fresh copies of the evolved and initial states on 20 held-out modeling tasks. Overall gain ranges from −3.34% to +2.62%, and every evolved state regresses on at least 8 of the 20 tasks. A state chosen by its score on the learning tasks therefore does not reliably transfer.
+
 ## Comparison
 
 | Work | Learned artifact | Feedback | Transfer test | Main separation |
@@ -61,6 +63,8 @@ Two studies test assumptions that these gains rely on. [Break It Down, Pass It O
 | [SkillLens](../works/skilllens.md) | Textual verifier registry routing a four-layer skill graph | Benchmark score minus normalized cost; gap reports from failed tasks | 7:3 evolution/validation split on MuLocbench and ALFWorld | Mixed-granularity adaptation vs. rewrite-all and parent-only |
 | [SKILL-KD](../works/skill-kd.md) | Skill file of patches for a frozen student agent | Student rerun success after each teacher-contrasted patch | Held-out splits of five benchmarks, two student–teacher settings | Student-only, teacher-only, batch, and pairwise acquisition; with vs. without consolidation |
 | [LLM Agents Are Not Always Faithful Self-Evolvers](../works/faithful-self-evolvers.md) | N/A — diagnoses raw and condensed experience in four existing frameworks | Controlled interventions on the inserted experience | Same environments under each intervention | Raw vs. condensed experience; content vs. prompt-structure controls |
+| [NIBench](../works/nibench.md) | Editable skill library distilled from the agent's own execution trajectories | Deterministic grader scores on 28 acquisition tasks, up to three rounds; leakage probe | 28 held-out neuroimaging tasks | Acquisition gain vs. held-out change |
+| [RecurSciBench](../works/recurscibench.md) | Memory, harness, solutions, or improvement strategy, with weights fixed | Scores on evolution tasks only | 20 held-out modeling tasks; within-type, cross-type, and cross-domain settings | Frozen evolved state vs. initial state, per task |
 
 ## Open Questions
 
@@ -72,6 +76,8 @@ Two studies test assumptions that these gains rely on. [Break It Down, Pass It O
 
 ## Related Works
 
+- [RecurSciBench](../works/recurscibench.md)
+- [NIBench](../works/nibench.md)
 - [RobotAgentBench](../works/robotagentbench.md)
 - [PhysRSI-eval](../works/physrsi-eval.md)
 - [EmbodiedCLBench](../works/embodiedclbench.md)

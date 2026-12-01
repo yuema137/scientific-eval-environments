@@ -50,6 +50,9 @@ Resource-aware evaluation 不只看 agent 做成了什么，还记录它为此�
 - **在闭环发现中把实验批次当作预算。** [Autonomous Science Bench](../works/autonomous-science-bench.md) 向实验室服务下单时，实验轮数和每批大小都是固定的，因此每次 campaign 的预算只覆盖设计池的 1.9% 到 10.6%。它在解决率旁边报告每个已解决 trial 的美元成本，不同模型从 1.38 美元到 14.63 美元不等。
 - **把相对专家参考的运行时间计入分数。** [ORBIT-Q](../works/orbit-q.md) 对每个通过的量子编程解答计时，和专家实现比较，超过 180 s 就不再给运行时间分。Agent 一侧的 token 和每次通过的成本单独报告；加一份性能检查清单 prompt 后，仍有 10/12 通过，token 从 14.2M 降到 8.2M。
 - **把成本放进改进目标里。** [SkillLens](../works/skilllens.md) 按「correctness 减去归一化成本」来演化它的 skill 路由规则，并在时间和 token 上比较不同适配策略：在 MuLocbench 上，它的混合粒度路由用了 16.41M token，把每个检索到的 skill 都改写一遍则要 115.51M。
+- **把评测预算本身当作要分配的资源。** [EvalAlloc](../works/evalalloc.md)在 scaffold 演化过程中统计 evaluation cell，也就是一个 scaffold 在一道 benchmark 题上运行一次。大多数候选只在 60 题的子集上打分，其余部分由 response model 补全；只有进入最后一轮的候选才通过成对 successive halving 做完整确认。这样用掉的 cell 大约是完整评测的一半，token 省下的比例没有 cell 那么多。
+- **资源是优化目标，质量是门槛。** [Auto-Research Arena](../works/auto-research-arena.md)要求 harness 在一个预训练程序里压低九种资源之一（参数量、token、更新次数、FLOPs、内存、时间、cache 内存、延迟），而候选只有在验证集 BPB 低于 1.05、其他资源上限也都满足时才被收录。把门槛放宽到 BPB < 2.0，某个 harness 就能把模型压到 0.69 M 参数，而在真实门槛下是 18.94 M。这说明了为什么要把准入和改进分开。
+- **时间上限也是测量的一部分。** [Benchmarks as Software](../works/benchmarks-as-software.md)发现墙钟时间上限会改变 Terminal-Bench 上的结论，因此把资源预算算作测量规范的一部分。[OWE-Bench](../works/owe-bench.md)让六个模型在从任务上限的 1/128 到完整上限的不同时间限制下运行；每个模型时间越多分数越高，GPT 模型不论给多少时间都会用掉约 95%。[Agent Benchmarks Stop Ranking](../works/agent-benchmarks-stop-ranking.md)把成本单独计量；作者认为，质量和成本合成一个分数的话，排出来的主要是成本。
 
 ### 一处缺口：预算是给定的，不是预测出来的
 
@@ -106,6 +109,11 @@ Resource-aware evaluation 不只看 agent 做成了什么，还记录它为此�
 | Autonomous Science Bench | 2026 | 从候选池中下单的实验轮数 × 每批大小；报告每个 trial 的美元成本 | 对下单实验设硬约束；每个已解决 trial 的成本只报告、不计分 | 六个闭环 campaign，涵盖生物、化学和材料，对接 replay 或 digital-twin 实验室服务 | [→](../works/autonomous-science-bench.md) |
 | ORBIT-Q | 2026 | 解答运行时间相对专家参考的比例；agent 的 token 和美元成本 | 运行时间计分（超过 180 s 开始扣分，300 s 时为零）；token 和每次通过的成本只报告 | 跨四个框架的 12 个研究级量子编程任务 | [→](../works/orbit-q.md) |
 | SkillLens | 2026 | Skill 适配消耗的 token 和墙钟时间 | 在演化目标中从 correctness 里减去归一化成本；在不同适配策略之间比较成本 | MuLocbench 和 ALFWorld 上的 skill 复用 | [→](../works/skilllens.md) |
+| Agent Benchmarks Stop Ranking | 2026 | 运行成本 | 放在分级分数旁边单独作为一个维度，有意不并入分数 | 对八个 benchmark 已发布的运行重新打分，加一次 Terminal-Bench 重跑 | [→](../works/agent-benchmarks-stop-ranking.md) |
+| Auto-Research Arena | 2026 | 参数量、训练 token、优化器更新次数、训练 FLOPs、峰值内存、训练时间、KV-cache 内存、解码和长 prompt 延迟；100 次计费实验 | 作为优化目标，质量和其他资源由准入关卡设上限 | 语言模型预训练搜索，每个候选在一块 A100 上跑 600 s | [→](../works/auto-research-arena.md) |
+| Benchmarks as Software | 2026 | 每个任务的墙钟时间上限 | 算作测量规范的一部分；作者表明改动它会改变结论 | Terminal-Bench 2.0 和 2.1，19 个 agent | [→](../works/benchmarks-as-software.md) |
+| EvalAlloc | 2026 | Evaluation cell（scaffold 在单道题上的一次执行）；同时报告 token | Evaluator 一侧的预算，分给稀疏的搜索反馈和经过确认的最终选择 | 用 ShinkaEvolve 和 AdaEvolve 在四个 benchmark 上演化 scaffold | [→](../works/evalalloc.md) |
+| OWE-Bench | 2026 | 墙钟时间（每个任务 4–18 h；七个任务用 H100 或 B300 GPU） | 在六个模型的研究中，从任务上限的 1/128 调到完整上限 | 26 个工程任务，在隐藏条件下打分 | [→](../works/owe-bench.md) |
 
 ## 还没解决的问题
 
@@ -118,11 +126,15 @@ Resource-aware evaluation 不只看 agent 做成了什么，还记录它为此�
 
 ## 相关工作
 
+- [OWE-Bench](../works/owe-bench.md)
+- [Agent Benchmarks Stop Ranking Before They Run Out of Tasks](../works/agent-benchmarks-stop-ranking.md)
+- [EvalAlloc](../works/evalalloc.md)
 - [SlowLab](../works/slowlab.md)
 - [AlphaIdeaBench](../works/alphaideabench.md)
 - [SCI-AGENT-EXAM](../works/sci-agent-exam.md)
 - [Autonomous Science Bench](../works/autonomous-science-bench.md)
 - [DISCERN](../works/discern.md)
+- [Auto-Research Arena](../works/auto-research-arena.md)
 - [EvoHarnessBench](../works/evoharnessbench.md)
 - [HarnessDev](../works/harnessdev.md)
 - [PTA-IRT](../works/pta-irt.md)
@@ -143,6 +155,7 @@ Resource-aware evaluation 不只看 agent 做成了什么，还记录它为此�
 - [ChemCost](../works/chemcost.md) — 把反应成本计算本身作为被测任务，配无 judge 的精确定价真值。
 - [SkillLens](../works/skilllens.md)
 - [Frontier-Eng](../works/frontier-eng.md) — 固定仿真器交互预算下的迭代式工程优化。
+- [Benchmarks as Software](../works/benchmarks-as-software.md)
 - [SimulCost](../works/simulcost.md) — 覆盖 11 个使用解析成本的仿真器，另行报告 EPOCH的 cost-aware 物理仿真参数调优。
 - [PostTrainBench](../works/posttrainbench.md)
 - [VeRO / VeRO-Bench](../works/vero.md) — 在门控评估调用预算下把 coding agent 作为 agent 优化器来 benchmark。

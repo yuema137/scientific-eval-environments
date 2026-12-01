@@ -44,6 +44,11 @@
 | SCI-AGENT-EXAM | 2026 | 跨领域套件中的材料科学工作流任务。 | 120 道题中的 10 道；离线 Docker，每题交答案、代码和报告。 | 在隐藏输入上重跑的程序化检查，加上 GPT-5.6 Sol 对报告的细则评分。 | [→](../works/sci-agent-exam.md) |
 | AutoSciBench | 2026 | 以 MatTools 为种子生成的材料科学题，需要在原始数据上使用计算材料工具。 | 每个生成器 50 题；十个求解模型。 | 与单个参考答案精确匹配；任务质量由 LLM judge 评分。 | [→](../works/autoscibench.md) |
 | Autonomous Science Bench | 2026 | 按预算做闭环材料发现：在多个成分库中找出表现突出的析氧反应（OER）催化剂，并找出 Co–Fe–Ni 薄膜成分梯度样品上矫顽力的两个峰，再为每个设计空间学出预测模型。 | 6 个 campaign 中的 2 个，都回放已记录的测量：OER 4 轮 × 48，设计池 3,419 个；Coercivity 4 × 16，设计池 604 个（10 个种子成分）；agent 通过实验室 CLI 下单每批实验，并提交一个在沙箱中运行的 `predict(design)` 函数。 | 两道确定性门槛，必须都过：discovery（OER 要求 ≥55 个突出结果且每个库不超过 28 个；Coercivity 要求双峰得分 ≥ 0.60）和 learning（在 5,039 和 307 个留出设计上 NDCG@100 ≥ 0.55、NDCG@20 ≥ 0.65）；Coercivity 是最难的 campaign（30 次 trial 只解出 5 次）。 | [→](../works/autonomous-science-bench.md) |
+| DFT-Agent Bench | 2026 | 在 Quantum ESPRESSO 中用密度泛函理论从第一性原理计算固体的材料性质：变胞弛豫、能带结构与 DOS、Birch–Murnaghan 状态方程和弹性张量。材料覆盖单质/二元固体、大晶胞氧化物和复杂化合物，以及一个探索性的磁性 d 电子层级。 | 245 个不同的任务 ID（文中称 200 多个任务），由材料层级与四条 QE 流程交叉组合而成；每个任务最多 100 轮工具调用、7,200 s；在两个模型上比较 baseline 和专门设计的 scaffold。 | 按分级容差对照作者自己收敛的 QE 参考计算（与公开参考值交叉验证，误差约 1%）；前面有一道四项标记的执行溯源审计，QE 作业没有运行或没有完成的运行直接记零分。 | [→](../works/dft-agent-bench.md) |
+| PaperBenchX | 2026 | 用领域自己的模拟软件栈，复现一篇已发表论文中的一个关键计算材料科学结果。 | 93 个论文复现任务中的 4 个；agent 拿到论文、任务说明、领域原生环境和一份可编辑的起始提交，最后要交一个 `reproduce.sh` 包。 | 在全新容器里删掉已有输出、断网后重新运行；重新生成的证据按隐藏的专家 rubric（Modeling、Execution、Validation 叶节点）打分，用确定性的 schema、单位和容差检查，解释性叶节点交给 GPT-5.6-sol judge；R > 0.9 才算完整复现。 | [→](../works/paperbenchx.md) |
+| SciResearch-Eval | 2026 | 根据 agent 自己设计的热传导实验，估计一块平板的热学材料性质（热导率、体积热容和背面换热系数，各给一个 95% 区间），同时判断所给的仿真器是否悄悄漏掉了某些物理。 | 93 个保留任务（9 个模型共 2,511 个 episode），每个任务最多做四次实验；约 30% 是什么问题都没有的对照任务。 | 用 proper interval score 和覆盖率，对照一个更精细、物理更完整的仿真给出的精确隐藏值；LLM judge 只给诊断结果打标签，不计入分数。 | [→](../works/sciresearch-eval.md) |
+| SciWorkBench | 2026 | 把真实的材料和化学分析从原始数据一路做到站得住的结论，例如判断哪个候选模型能解释 RuO2 上酸性析氧反应中的稳定性差异。 | 98 个任务中的化学/材料组，任务来自同行评审研究或私有的专家项目；离线 Docker，每个任务交出脚本、图和一份报告。各领域题数只在图中给出。 | 由单个 LLM evaluator（Codex 配 GPT-5.6 Sol）按专家撰写的 rubric 给匿名化的 trajectory打分；没有报告 evaluator 与人类的一致性。 | [→](../works/sciworkbench.md) |
+| TwinLab-Bench | 2026 | 面对按某个时间点截断的真实材料科学与工程实验记录，决定该做哪些实验，并得出截断之后的结果所支持的结论。 | 52 个任务中的 5 个；agent 在预算内提交实验请求，由 TwinLab agent 用基于这个实验室数据的确定性计算器作答；最后交一份报告。 | 视觉语言模型 judge 对照隐藏的截断后结果打分，rubric 中的核心条目决定能否得分；报告了 judge 的可重复性和 judge 之间的一致性（κ = 0.83）。 | [→](../works/twinlab-bench.md) |
 
 ## Capability Matrix
 
@@ -90,10 +95,12 @@
 | ResearchClawBench | GEN | ✔ | ✔ | ◐ | ✔ | ✔ | ✔ | ✔ | **6.5** | ◐ | ✔ | ◐ | 0 | ? | 3 | **5** |
 | Autonomous Science Bench | DISC, METAL | ◐ | ◐ | ✔ | ✘ | ✔ | ✔ | ✔ | **5** | ◐ | ✘ | ◐ | 3 | 0 | 3 | **7** |
 | Imaging-101 | CHAR, COMP | ? | ◐ | ◐ | ✔ | ✔ | ✔ | ✔ | **5** | ◐ | ✔ | ✘ | 2 | ? | 3 | **6.5** |
+| TwinLab-Bench | GEN | ? | ◐ | ✔ | ? | ✔ | ✔ | ✔ | **4.5** | ? | ✔ | ◐ | 1 | 0 | 4 | **6.5** |
 | AutoResearchEval | STRUCT, COMP | ◐ | ✔ | ✘ | ? | ◐ | ? | ✔ | **3** | ◐ | ✔ | ◐ | 1 | 1 | 3 | **7** |
 | Agentic Self-Driving Microscopy Benchmarks | INSTR, CHAR | ✘ | ✘ | ✔ | ◐ | ✘ | ◐ | ✔ | **3** | ✘ | ✘ | ✘ | 3 | 1 | 3 | **7** |
 | AFMBench | INSTR, CHAR | ? | ✘ | ◐ | ◐ | ✘ | ✔ | ✔ | **3** | ✘ | ✘ | ✘ | 0 | 2 | 4 | **6** |
 | Science Edge Evaluation (SEE) | CHAR, STRUCT | ◐ | ✘ | ✘ | ✔ | ✘ | ✔ | ◐ | **3** | ✘ | ✘ | ◐ | 2 | ? | 3 | **5.5** |
+| SciWorkBench | GEN | ✘ | ✘ | ? | ◐ | ◐ | ✔ | ✔ | **3** | ◐ | ✔ | ◐ | 0 | ? | 2 | **4** |
 | AutoMat | COMP, INFO | ? | ✘ | ✘ | ◐ | ✔ | ✘ | ✔ | **2.5** | ◐ | ✔ | ✘ | 1 | 1 | 3 | **6.5** |
 | MatCha | CHAR | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ✘ | **2** | ✔ | ✘ | ◐ | 3 | 3 | 4 | **11.5** |
 | ChemX | NANO, INFO | ? | ✘ | ✘ | ◐ | ✘ | ✔ | ◐ | **2** | ✘ | ✘ | ✘ | 3 | 3 | 2 | **8** |
@@ -102,13 +109,16 @@
 | SCI-AGENT-EXAM | GEN | ✘ | ✘ | ✔ | ✘ | ? | ? | ✔ | **2** | ◐ | ✔ | ◐ | 2 | 1 | 3 | **8** |
 | AlchemyBench | SYN | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | ✘ | **2** | ◐ | ✔ | ✔ | 1 | 3 | 1 | **7.5** |
 | MatQnA | CHAR | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ✘ | **2** | ✘ | ✘ | ✘ | 3 | 3 | 1 | **7** |
+| PaperBenchX | COMP | ? | ✘ | ✘ | ? | ✔ | ✘ | ✔ | **2** | ◐ | ✔ | ◐ | 2 | 0 | 3 | **7** |
 | MaCBench | CHAR, INSTR | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ✘ | **2** | ✘ | ✘ | ✘ | 2 | ? | 4 | **6** |
 | Into the Unknown | COMP | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **2** | ✘ | ✔ | ✔ | 1 | 0 | 3 | **6** |
 | AgentActionBench | GEN | ? | ✘ | ? | ? | ✔ | ? | ✔ | **2** | ◐ | ◐ | ? | 0 | ? | 3 | **4** |
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ✘ | ✘ | ? | ✔ | **2** | ✘ | ✘ | ✘ | 3 | ? | 0 | **3** |
 | CASCADE | COMP, INFO | ◐ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1.5** | ✘ | ✘ | ✘ | 3 | 2 | 4 | **9** |
+| SciResearch-Eval | CHAR, THERMO | ? | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ✘ | ✘ | ✔ | 3 | 1 | 4 | **9** |
 | Materials Hypothesis Generation | DISC | ✘ | ◐ | ✘ | ✘ | ✔ | ✘ | ✘ | **1.5** | ◐ | ✔ | ✔ | 1 | 1 | 1 | **5.5** |
 | AutoDFT / VASPBench | COMP | ? | ✘ | ✘ | ✘ | ◐ | ✘ | ✔ | **1.5** | ✘ | ✘ | ✘ | 3 | 1 | 1 | **5** |
+| DFT-Agent Bench | COMP | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ◐ | ✘ | ✘ | 3 | 2 | 3 | **8.5** |
 | MatTools | COMP, INFO | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ✘ | ✘ | ✘ | 3 | 3 | 1 | **7** |
 | AutoSciBench | COMP, INFO | ? | ✘ | ? | ? | ✘ | ? | ✔ | **1** | ? | ✘ | ✔ | 3 | 1 | 1 | **6** |
 | SciConvBench | COMP | ? | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ✘ | ✔ | ◐ | 1 | ? | 3 | **5.5** |
@@ -128,6 +138,11 @@ Repository note: AutoResearchEval 的数量按论文原始领域标签统计。�
 
 ## Related Works
 
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [SciWorkBench](../works/sciworkbench.md)
+- [SciResearch-Eval](../works/sciresearch-eval.md)
+- [DFT-Agent Bench](../works/dft-agent-bench.md)
+- [PaperBenchX](../works/paperbenchx.md)
 - [SCI-AGENT-EXAM](../works/sci-agent-exam.md)
 - [Autonomous Science Bench](../works/autonomous-science-bench.md)
 - [Into the Unknown](../works/into-the-unknown.md)

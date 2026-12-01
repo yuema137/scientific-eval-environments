@@ -23,6 +23,8 @@ Evaluation-driven post-training 把evaluator 放进改进闭环。开发者或 a
 - **数据策略优化。** [Curation-Bench](../works/curation-bench.md) 固定模型和 recipe，只允许修改数据选择。
 - **由评估产生监督。** [SkillCoach](../works/skillcoach.md) 把经过验证的过程 rubric 变成 SFT trajectory filter。
 - **Judge 作为训练 reward。** [MobileJudgeBench](../works/mobilejudgebench.md) 检验离线 judge 指标能否预测 on-policy reward 的实际效果。
+- **训练和 harness 是两个互相竞争的杠杆。** [CoEvoBench](../works/coevobench.md)让一个 LLM 研究者在 24 小时和四块 GPU 的限制下微调一个 9B base model、改写它的 harness，或者两样都做，最后把冻结的模型和 harness 在留出任务上评测一次。在 coding 上，GPT-6 Astra 每次运行都做了训练，但六次提交的都是 base 权重，因为每个训练出的 checkpoint 在选择集上的分数都低于 base。
+- **把校准过的环境当作训练信号。** [Openhagen Worlds](../works/openhagen-worlds.md)在自己的 discovery 环境上做 on-policy expert iteration，这些环境的难度等级只有在捷径 policy 失败时才会收录。一个 9B 模型在十二个参与训练的环境族上从 0.090 升到 0.148；另外留出四个环境族，并用 GPQA Diamond 作为防护检查。
 
 ## 方法对比
 
@@ -34,6 +36,8 @@ Evaluation-driven post-training 把evaluator 放进改进闭环。开发者或 a
 | SkillCoach | 通过 SFT 改进 agent model | Trajectory selection | Process-quality filter | Validation-gated rubric evolution |
 | MobileJudgeBench | 通过 RL 改进 mobile agent | Reward evaluator choice | Judge 作为 on-policy reward | 人工 ground truth 的 judge benchmark |
 | [ScienceIDE](../works/scienceide.md) | 面向科学代码的 Qwen 系模型（4B、9B、72B） | 用 verifier 筛过的示范做 SFT；在修复任务上做 RL | 数值 verifier 筛选示范、提供 RL 奖励，也给 agent 打分 | 参考值不公开；收录任务要求已知解能通过且起点有提升空间；RL 留出任务与训练共用环境 |
+| [CoEvoBench](../works/coevobench.md) | Qwen3.5-9B-Base 及其 harness，作为一个冻结的组合提交 | 微调、改写 harness，或两者都做；在 100 美元以内用 teacher model 生成数据 | 用选择集分数决定提交哪一版；再做一次留出测试评测给它打分 | 可见、选择、测试三个数据划分；完整性审计对确认的违规重新计分 |
+| [Openhagen Worlds](../works/openhagen-worlds.md) | 9B 语言模型 | 在 core 层的环境族上做 on-policy expert iteration | 确定性 verifier 给 reward；用留出的环境族测迁移 | 难度等级经过校准，让捷径 policy 失败；留出四个环境族；GPQA Diamond 防护检查 |
 
 ## 还没解决的问题
 
@@ -45,6 +49,8 @@ Evaluation-driven post-training 把evaluator 放进改进闭环。开发者或 a
 
 ## 相关工作
 
+- [CoEvoBench](../works/coevobench.md)
+- [Openhagen Worlds](../works/openhagen-worlds.md)
 - [ScienceIDE](../works/scienceide.md)
 - [AI4AI-Bench](../works/ai4ai-bench.md)
 - [MobileJudgeBench](../works/mobilejudgebench.md)

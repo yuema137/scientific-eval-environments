@@ -57,9 +57,21 @@
 | SAEScientist-Bench | 2026 | 设计对比探针文本，在 SAE 字典里找出编码目标概念的特征 | 20 个任务；用 `probe_sae` 工具查询 131,072 个 Gemma Scope 特征，断网，限时 60 分钟 | 提交一个特征 ID，按激活排名、选择性和因果 steering 与专家特征对比；最高总分 65.82，专家 85.56 | [卡片](../works/saescientist-bench.md) |
 | SciΠvot | 2026 | 在关键节点决定下一步研究方向：沿用 agent 的计划，还是采纳 PI 的纠正 | 来自 26 个项目的 248 个二选一案例，给或不给冻结的项目记录 | 选中人工纠正的计划；最高 63.5%，新接触项目的研究者为 73.4% | [卡片](../works/scipivot.md) |
 | Autonomous Science Bench | 2026 | 在设计-构建-测试-学习 campaign 的每一轮预算内，决定测量哪些设计 | 6 个 campaign，取自已发表的生物、化学和材料筛选实验；通过 `asb` CLI 连接实验室服务（replay 或 digital twin），每次 trial 限 8 小时 | 发现门槛：已测批次中要有足够多的 hit（判定解决还需通过学习门槛）；试点 180 次 trial 中解决 51 次 | [卡片](../works/autonomous-science-bench.md) |
+| Beyond Accuracy: Hypothesis-Driven Experiment Planning | 2026 | 在五轮实验中选择初始浓度，找出隐藏的反应体系是由 20 种候选动力学机理中的哪一种产生的 | 200 个模拟体系；每个实验有六个带噪声的时间序列点 | 第 5 轮的识别准确率，加上探索指标和 0-2 分的推理探针得分 | [卡片](../works/beyond-accuracy-experiment-planning.md) |
+| Openhagen Worlds | 2026 | 在程序化生成的 world 里做有预算限制的实验并提交答案，包括多阶段 campaign | 27 个环境族，178 个校准过的难度等级（92 个 core、86 个 frontier） | 确定性 verifier 接受提交；DeepSeek V4.1 Flash 在 core 上 0.583、frontier 上 0.343，oracle 分别为 0.978 和 0.923 | [卡片](../works/openhagen-worlds.md) |
+| SciResearch-Eval | 2026 | 为一块平板设计热传导实验；平板的模拟器可能悄悄漏掉了某些物理效应 | 9 个模型跑 93 个留出任务（2,511 个 episode） | 三个材料性质的校准 95% 区间，按 interval score 和覆盖率打分 | [卡片](../works/sciresearch-eval.md) |
+| TrialAgentBench | 2026 | 运行一个多阶段的药物开发项目：研究阶段、分组、样本量、中心数、随访和终止（TrialDev） | 384 个项目上的 3,072 个任务；预算最高 3.14 亿美元，时间跨度 6 年 | 项目价值占 oracle 的百分比；最佳 48%（Opus 5.5），基于规则的开发者为 58% | [卡片](../works/trialagentbench.md) |
+| TwinLab-Bench | 2026 | 决定向实验室数字孪生请求哪些实验，用来审查一项论断、排查问题或执行一个 campaign | 从真实实验室记录中截出的 52 个任务；由 TwinLab agent 回答请求；超过 100 种 action 类型 | 对照截止日期之后隐藏结果的 rubric；最佳 45.0（Claude Fable 5.2） | [卡片](../works/twinlab-bench.md) |
+| Unsatz | 2026 | 在预算内购买实验，找出一个模拟系统的隐藏方程 | 来自 20 个领域的 80 个 world；最多七种实验类型；预算为参考成本的 2.5-4 倍 | 最终模型解出 world（留出组上 E < 0.1）；最佳为 80 个中解出 48 个（GPT 6 Astra） | [卡片](../works/unsatz.md) |
 
 ## Related Works
 
+- [Beyond Accuracy: Hypothesis-Driven Experiment Planning](../works/beyond-accuracy-experiment-planning.md)
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [Openhagen Worlds](../works/openhagen-worlds.md)
+- [SciResearch-Eval](../works/sciresearch-eval.md)
+- [TrialAgentBench](../works/trialagentbench.md)
+- [Unsatz](../works/unsatz.md)
 - [SlowLab](../works/slowlab.md)
 - [AlphaIdeaBench](../works/alphaideabench.md)
 - [SciΠvot](../works/scipivot.md)

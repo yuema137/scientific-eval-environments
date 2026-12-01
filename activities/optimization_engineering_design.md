@@ -58,12 +58,22 @@ A fifth cluster is **civil and structural component design against codes and sol
 | SimuVerity | 2026 | Design system models that satisfy functional roles, signal paths, and dynamic-response requirements | 101 Simulink tasks across ten engineering domains | Weighted geometric mean of six engineering dimensions after qualification; best 42.86 | [card](../works/simuverity.md) |
 | CADWorld | 2026 | Build constrained sketches, parts, assemblies, CAM jobs, and FEM set-ups that meet a mechanical design specification | 200 FreeCAD tasks through the GUI only, up to 100 steps | Saved project file passing all geometry, structure, and construction-process checks; best 17.5% vs. expert 87.0% | [card](../works/cadworld.md) |
 | Expenditure Horizon | 2026 | Reduce NanoGPT speedrun training time to a fixed validation loss by editing the training solution | One task from record #78 (85.56 s); runs up to $10,000 and 5 days on 32 H100s; protected timer and validator | Re-validated speedup per dollar against the human record-history curve; horizons $600 to $3.3K for four models | [card](../works/expenditure-horizon.md) |
+| Auto-Research Arena | 2026 | Minimize one of nine pretraining or inference efficiency targets of a shared language-model program | One codebase; 100 charged experiments per objective; harnesses compared on Claude Opus 5 and GPT-6 Astra | Best target value among programs passing validation BPB < 1.05 and resource and correctness limits; cross-objective Elo | [card](../works/auto-research-arena.md) |
+| Crucible Bench | 2026 | Design constrained molecules (DES-1) and optimize reaction conditions under a budget (OPT-1) | 163 DES-1 and 50 OPT-1 tasks among 1,078; domain tools served over MCP | DES-1 molecule passing all source checks (null if infeasible); OPT-1 best yield normalized against random search | [card](../works/crucible-bench.md) |
+| OWE-Bench | 2026 | Improve a working starting artifact, such as an aircraft design, so it performs on conditions the agent never saw | 26 tasks in software, physical engineering, ML, and scientific computing; 4-18 h budgets | Normalized score of the frozen artifact on hidden cases from execution, geometry, or simulation; best mean 54.6% (Claude Fable 5.2) | [card](../works/owe-bench.md) |
+| PhysDesignBench | 2026 | Turn a specification into an integrated-photonics device or circuit design that meets performance targets | 26 tasks (16 Design, 10 Reimplementation); code and layout files, simulations, limited hidden-evaluator probes | Valid design (DRC, LVS, operating-limit, simulation checks) reaching at least 95% of each target; best EPR 19.2% | [card](../works/physdesignbench.md) |
+| What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks? | 2026 | Propose molecules that maximize a property or docking oracle within a small call budget, with task identity and reference compounds selectively hidden | 23 PMO tasks at 50 oracle calls; ProteinLeadOpt-50 (10 targets, 30 docking calls per pair) | Summed top-1 AUC (14.44 full prompt, 4.85 fully blinded) against a zero-LLM retrieval baseline (12.16) and a random-walk docking floor | [card](../works/what-are-llm-agents-actually-learning-on-low-budge.md) |
 
 ## Related Works
 
+- [PhysDesignBench](../works/physdesignbench.md)
+- [Crucible Bench](../works/crucible-bench.md)
+- [OWE-Bench](../works/owe-bench.md)
+- [What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks?](../works/what-are-llm-agents-actually-learning-on-low-budge.md)
 - [SlowLab](../works/slowlab.md)
 - [SimuVerity](../works/simuverity.md)
 - [EngiWorld](../works/engiworld.md)
+- [Auto-Research Arena](../works/auto-research-arena.md)
 - [CADWorld](../works/cadworld.md)
 - [AI4AI-Bench](../works/ai4ai-bench.md)
 - [PACE-Bench](../works/pace-bench.md)

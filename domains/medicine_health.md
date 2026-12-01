@@ -37,6 +37,11 @@ Clinical and biomedical-application evaluation: medical tasks, drug discovery, E
 | [AgentActionBench](../works/agentactionbench.md) | 2026 | Reproduce published experiments in medicine & health | Paper-to-repository reproduction; Part of 30 AI4Science papers; per-field count unreported | Model-judged stage rubrics grounded in recorded reads, writes and command outputs | [AgentActionBench](../works/agentactionbench.md) |
 | AutoSciBench | 2026 | Clinical-imaging questions generated from MedCTA seeds. | 50 generated tasks per generator; ten solver models. | Single reference answer; the seed benchmark is scored by an LLM evaluator; task quality rated by LLM judges. | [→](../works/autoscibench.md) |
 | OSWorld-Science | 2026 | Analyze pathology slides in QuPath and inspect medical images in Weasis and 3D Slicer. | 26 of 146 tasks (QuPath 23); GUI or CLI control. | Task-specific evaluators check the saved application state and files; exact match or tolerance on results, partial credit; no judge. | [→](../works/osworld-science.md) |
+| Identity or Evidence? | 2026 | Whether an agent predicts drug-target clinical outcomes — did a programme that completed Phase II advance beyond it — from the supplied human-genetic evidence or from recall of the named gene and indication. | Audit with no new tasks: 286 target–indication instances (286 genes, 183 indications) run as paired prompts with identity kept or blinded and evidence kept, deleted, swapped, or redacted, plus a no-evidence recall probe. | Accuracy against recorded programme outcomes: 0.783 as written, 0.531 identity-blinded against a 0.521 majority baseline, 0.836 from the name alone. | [→](../works/identity-or-evidence.md) |
+| NIBench | 2026 | Clinical neuroimaging: processing structural, diffusion and functional MRI and PET with standard tool ecosystems, and judging published Alzheimer's-disease claims from unfiltered ADNI cohort tables. | 56 execution tasks (single-tool, multistep pipeline, group analysis, problematic-input) each run protocol-guided and protocol-unspecified, a 28/28 skill-evolution split, and 36 claims from three published Alzheimer's studies over ADNI tables on 5,029 participants; 19 models. | Deterministic graders with no language model (shape and affine agreement, mask Dice ≥ 0.95, numeric tolerances); claims scored on conclusion agreement with an expert reference analysis (73.1% for both main models), evidence reproducibility and analytical route. | [→](../works/nibench.md) |
+| TrialAgentBench | 2026 | Clinical-trial analysis and drug development: estimate treatment effects from messy trial records, and run multi-phase drug programmes under budget and time limits, in simulated trials whose true effect is fixed before any data exist. | About 3,500 public tasks — 420 TrialEval analyses (17 clinical questions, 21 scenarios, five context levels) and 3,072 TrialDev tasks on 384 programmes — plus 68 reserved tasks; 24 models on TrialEval, 10 on TrialDev. | Saved analysis code rerun on 30 replication trials, error in standard errors from the true effect (best 0.93 against 0.90 for a process-aware analysis); TrialDev scored by programme monetary value as a share of an oracle (best 48% against 58% for a rule-based developer). | [→](../works/trialagentbench.md) |
+| TwinLab-Bench | 2026 | Decide which experiments to run against a time-cut real lab record — the Medicine slice of a 52-task suite across physical, life and engineering sciences. | 4 Medicine tasks of 52; the agent sends budgeted experiment requests to a TwinLab agent that answers from the record and calculators built on that lab's data, then submits a report. | Vision-language-model judge scores the final report against hidden post-cut results with a rubric whose core items gate the score (a missed core item scores 0); judge repeatability and inter-judge agreement (Cohen's κ = 0.83) are reported. | [→](../works/twinlab-bench.md) |
+| What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks? | 2026 | Drug-discovery molecular optimization: whether a low-budget LLM agent's scores on property-oracle (PMO) and docking-based lead-optimization benchmarks come from oracle feedback or from retrievable task identity and known active compounds. | All 23 PMO tasks at 50 oracle calls under five prompt-information conditions, plus ProteinLeadOpt-50: 50 (target, starter) pairs over 10 protein targets at 30 AutoDock Vina calls each. | Oracle scores: summed PMO top-1 AUC (14.44 full against 4.85 fully blinded; a no-LLM retrieval schedule reaches 12.16) and a docking + QED composite compared with a single-edit random-walk floor. | [→](../works/what-are-llm-agents-actually-learning-on-low-budge.md) |
 
 ## Capability Matrix
 
@@ -82,6 +87,8 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | CORE-Bench | GEN | ✘ | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ | **5** | ✘ | ✘ | ✘ | 3 | 1 | 3 | **7** |
 | Imaging-101 | IMG | ? | ◐ | ◐ | ✔ | ✔ | ✔ | ✔ | **5** | ◐ | ✔ | ✘ | 2 | ? | 3 | **6.5** |
+| NIBench | IMG, BSTAT | ✘ | ◐ | ◐ | ✔ | ◐ | ✔ | ✔ | **4.5** | ◐ | ◐ | ? | 2 | 1 | 4 | **8** |
+| TwinLab-Bench | GEN | ? | ◐ | ✔ | ? | ✔ | ✔ | ✔ | **4.5** | ? | ✔ | ◐ | 1 | 0 | 4 | **6.5** |
 | AgentClinic | CLIN, EHR | ✔ | ✔ | ✘ | ◐ | ✘ | ✔ | ✔ | **4.5** | ✘ | ✘ | ✘ | 0 | 3 | 3 | **6** |
 | MedBrowseComp | PHARM, HPOL | ✔ | ✘ | ◐ | ◐ | ✘ | ✔ | ✔ | **4** | ✘ | ✘ | ✔ | 1 | 3 | 3 | **8** |
 | OSWorld-Science | IMG | ◐ | ✘ | ✔ | ✔ | ✘ | ◐ | ✔ | **4** | ? | ✘ | ◐ | 3 | 1 | 3 | **7.5** |
@@ -93,6 +100,7 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | SciVisAgentBench | IMG | ? | ✘ | ◐ | ✔ | ✘ | ✔ | ✔ | **3.5** | ✘ | ✘ | ✘ | 2 | ? | 1 | **3** |
 | MetaSyn | EPI | ✘ | ◐ | ✘ | ✘ | ✔ | ✔ | ◐ | **3** | ◐ | ✘ | ◐ | 2 | 2 | 3 | **8** |
 | MedAgentGym | EHR, BMOD | ? | ✘ | ◐ | ✘ | ✘ | ✔ | ✔ | **2.5** | ? | ✘ | ✔ | 3 | 3 | 4 | **11** |
+| TrialAgentBench | BSTAT, PHARM | ✘ | ◐ | ✔ | ✘ | ✘ | ✘ | ✔ | **2.5** | ◐ | ✘ | ✔ | 3 | 3 | 3 | **10.5** |
 | Agents Catching Agents | CLIN, IMG | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ◐ | **2.5** | ✘ | ✘ | ✘ | 3 | 2 | 4 | **9** |
 | Fisher-R1 / P-Bench | BSTAT | ✘ | ✘ | ✘ | ✘ | ◐ | ✔ | ✔ | **2.5** | ◐ | ✘ | ✔ | 3 | ? | 2 | **6.5** |
 | MolClaw | DRUG | ? | ◐ | ✘ | ✘ | ✘ | ◐ | ✔ | **2** | ✘ | ✔ | ✘ | 2 | 2 | 3 | **8** |
@@ -102,7 +110,9 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ✘ | ✘ | ? | ✔ | **2** | ✘ | ✘ | ✘ | 3 | ? | 0 | **3** |
 | AutoSciBench | IMG | ? | ✘ | ? | ✔ | ✘ | ? | ✔ | **2** | ? | ✘ | ✔ | ? | 1 | 1 | **3** |
 | BiomedSQL | PHARM | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ◐ | **1.5** | ✔ | ✘ | ✘ | 2 | 2 | 4 | **9** |
+| What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks? | DRUG | ? | ✘ | ◐ | ? | ✘ | ✘ | ✔ | **1.5** | ? | ✘ | ✔ | 3 | 1 | 4 | **9** |
 | MedHELM | CLIN, EHR, HPOL | ? | ✘ | ◐ | ✘ | ✘ | ✔ | ✘ | **1.5** | ✘ | ✔ | ◐ | 2 | 2 | 1 | **6.5** |
+| Identity or Evidence? | PHARM | ✘ | ✘ | ? | ✘ | ✘ | ✔ | ? | **1** | ? | ✘ | ✔ | 3 | 2 | 4 | **10** |
 | MiraMind | PSY | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | **1** | ✘ | ✔ | ◐ | 2 | 2 | 3 | **8.5** |
 | RubricsTree | PH, CLIN | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | **1** | ✘ | ✔ | ✘ | 1 | 2 | 3 | **7** |
 | AgentIdeaBench | GEN | ◐ | ✘ | ✘ | ✘ | ✘ | ✘ | ◐ | **1** | ◐ | ✔ | ◐ | 0 | 0 | 4 | **6** |
@@ -114,6 +124,11 @@ Repository note: AutoResearchEval counts follow the paper's source-domain labels
 
 ## Related Works
 
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [NIBench](../works/nibench.md)
+- [TrialAgentBench](../works/trialagentbench.md)
+- [What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks?](../works/what-are-llm-agents-actually-learning-on-low-budge.md)
+- [Identity or Evidence?](../works/identity-or-evidence.md)
 - [AutoSciBench](../works/autoscibench.md)
 - [OSWorld-Science](../works/osworld-science.md)
 - [AgentIdeaBench](../works/agentideabench.md)

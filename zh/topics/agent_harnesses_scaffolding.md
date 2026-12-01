@@ -33,6 +33,10 @@ Benchmark 看到的是整套 model–harness configuration。如果两套系统�
 
 [RobotAgentBench](../works/robotagentbench.md)把每个机器人系统按规划器、执行器、验证器的类型来描述。在同一批家务任务上，由 Codex 担任规划器和验证器时，执行器同时调用代码和学习策略的混合配置平均得 48.5 分，完全基于代码的控制是 31.0 分，单独运行学习策略是 18.0 分。每个 coding agent 只搭配一个基座模型，所以三行完全基于代码的结果分不开 harness 和模型的影响。
 
+[Harness Tax for GUI Agents](../works/harness-tax.md)固定模型和 55 个 OSWorld 任务，只改 harness。它从 action interface、输出协议、observation history 和输入分辨率四个方面组合出 126 种配置。只换 action interface，一个模型就从 81.64 掉到 28.90；同样的改动却让另一个模型涨了 38.52 分，两个模型的先后顺序因此倒了过来。它的 Harness Index 把平均表现和跨 harness 的波动放在一起打分。[SciWorkBench](../works/sciworkbench.md)在科学分析任务上看到了同样的现象：同一个模型从 Codex 换到 Claude Code 下运行，分数变化从 −15.47 到 +14.12 分不等，具体取决于模型。[DFT-Agent Bench](../works/dft-agent-bench.md)在同样两个模型上比较两种 scaffold：一种是几乎不加改造的 ReAct scaffold，另一种是专门为 Quantum ESPRESSO 设计的 scaffold。后者让两个模型的能带结构得分都提高了，对弹性张量的影响则因模型而异。
+
+[Auto-Research Arena](../works/auto-research-arena.md)和[CoEvoBench](../works/coevobench.md)直接把 harness 当作被评测的系统。Arena 在九个预训练效率目标上给 auto-research harness 排名，排第一的 harness 会随基座模型变化。CoEvoBench 让同一个 agent 在同一份预算里既改写 harness，又训练模型权重；在 coding 上主要靠 harness 提分，在交互类领域训练还能再带来提升。[EvalAlloc](../works/evalalloc.md)处理的是 harness 搜索本身的开销：演化出的 scaffold 大多只在 60 题的子集上用 response model 估分，只有进入最后一轮的候选才做完整的确认评测，总共用掉的 evaluation cell 大约是完整评测的一半。
+
 ## 方法对比
 
 | Work | Harness 的角色 | 固定项 | Evaluation feedback | 结果 |
@@ -49,6 +53,12 @@ Benchmark 看到的是整套 model–harness configuration。如果两套系统�
 | [Astro2Method](../works/astro2method.md) | 被比较的条件：RAG、ReAct、Self-Ask、CRITIC、技能、联网搜索、遮蔽方法名的原论文流程 | 相同的 500 道题和三个模型 | 各条件下的准确率；逐题统计是否检索到原论文 | scaffold 没有稳定提升；联网搜索的提升主要出现在找到原论文的题上 |
 | [RobotAgentBench](../works/robotagentbench.md) | 规划器、执行器、验证器，各自可以是代码、学习策略、混合或不存在 | 家务任务、实例和步数上限 | 任务层能力分和开放式场景进度 | 混合执行器领先纯代码和纯策略配置 |
 | [Agent4Sci](../works/agent4sci.md) | 插入式 markdown skill：研究构思、实验管理、每小时自查清单 | 同样的 20 个 benchmark、12 小时预算、8 块 H200 | 在封存测试集上相对复现基线的提升 | Opus 从 10.4% 到 20.1%，Codex 从 4.4% 到 8.1%；没有单独消融每个 skill |
+| [Auto-Research Arena](../works/auto-research-arena.md) | 作为被测系统比较的 auto-research harness（六个 LLM harness 加一个 TPE baseline） | 代码库、九个目标、100 次计费实验、两个基座模型 | 准入关卡加最佳准入目标值；跨目标 Elo | Harness 排名取决于基座模型；Sequential Search 在两个模型下都排第二 |
+| [CoEvoBench](../works/coevobench.md) | LLM 研究者可以改动的两个杠杆之一，另一个是训练权重 | 基座模型、24 小时、四块 GPU、100 美元 teacher 预算、留出测试集 | 运行中用选择集打分；最后做一次冻结的留出评测 | Coding 上的提升主要来自 harness；交互类领域训练还能带来额外提升 |
+| [DFT-Agent Bench](../works/dft-agent-bench.md) | 几乎不加改造的 ReAct scaffold 对比专门设计的 QE scaffold（结构化工具、linting、收敛 sub-agent、verifier 关卡） | 相同的两个模型、任务、轮数和时间上限 | 分级容差加四项执行审计标记 | 两个模型在能带/DOS 和 d 电子 vc-relax 上都有提升；弹性张量上的效果因模型而异 |
+| [EvalAlloc](../works/evalalloc.md) | 由 LLM proposer 演化的 scaffold | 演化框架、benchmark 题目、最终 TEST 集 | 搜索时在 60 题子集上用 response model 估分；选择时用成对 successive halving | 用大约一半的 evaluation cell，平均 TEST 分数高于完整评测 |
+| [Harness Tax for GUI Agents](../works/harness-tax.md) | 按析因设计变化的对象：action interface、输出协议、history、分辨率（126 种配置） | 模型和 55 个 OSWorld 任务 | OSWorld 评测函数；综合平均值和波动的 Harness Index | 同一个模型换 action interface 后从 81.64 跌到 28.90；模型排名倒转 |
+| [SciWorkBench](../works/sciworkbench.md) | 同一模型下 Claude Code 对比 Codex | 任务和 rubric evaluator | 专家 rubric 分数 | 同一模型的分数变化从 −15.47 到 +14.12 分 |
 
 ## 还没解决的问题
 
@@ -60,9 +70,15 @@ Benchmark 看到的是整套 model–harness configuration。如果两套系统�
 
 ## 相关工作
 
+- [Harness Tax for GUI Agents](../works/harness-tax.md)
+- [CoEvoBench](../works/coevobench.md)
+- [SciWorkBench](../works/sciworkbench.md)
+- [DFT-Agent Bench](../works/dft-agent-bench.md)
+- [EvalAlloc](../works/evalalloc.md)
 - [RobotAgentBench](../works/robotagentbench.md)
 - [Astro2Method](../works/astro2method.md)
 - [Agent4Sci](../works/agent4sci.md)
+- [Auto-Research Arena](../works/auto-research-arena.md)
 - [EvoHarnessBench](../works/evoharnessbench.md)
 - [HarnessDev](../works/harnessdev.md)
 - [Evo-Bench](../works/evo-bench.md)

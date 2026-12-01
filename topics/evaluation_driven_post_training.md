@@ -23,6 +23,8 @@ The useful signal is not just whether the final model is better. It is which mea
 - **Data-policy optimization.** [Curation-Bench](../works/curation-bench.md) narrows intervention to data selection under a fixed model and recipe.
 - **Evaluation-derived supervision.** [SkillCoach](../works/skillcoach.md) turns a validated process rubric into a trajectory filter for supervised fine-tuning.
 - **Judge utility as training reward.** [MobileJudgeBench](../works/mobilejudgebench.md) tests whether offline judge metrics predict downstream on-policy reward usefulness.
+- **Training and harness as competing levers.** [CoEvoBench](../works/coevobench.md) lets one LLM researcher fine-tune a 9B base model, rewrite its harness, or both, within 24 hours and four GPUs, and scores the frozen pair once on held-out tasks. On coding, GPT-6 Astra trained in every run but submitted the base weights all six times, because each trained checkpoint scored below base on the selection set.
+- **Calibrated environments as a training signal.** [Openhagen Worlds](../works/openhagen-worlds.md) runs on-policy expert iteration on its discovery environments, whose levels are admitted only if shortcut policies fail. A 9B model rises from 0.090 to 0.148 on twelve trained families, with four held-out families and GPQA Diamond as guards.
 
 ## Comparison
 
@@ -34,6 +36,8 @@ The useful signal is not just whether the final model is better. It is which mea
 | SkillCoach | Agent model via SFT | Trajectory selection | Process-quality filter | Validation-gated rubric evolution |
 | MobileJudgeBench | Mobile agent via RL | Reward evaluator choice | Judge as on-policy reward | Human-grounded judge benchmark |
 | [ScienceIDE](../works/scienceide.md) | Qwen-based models (4B, 9B, 72B) on scientific code | SFT on verifier-filtered demonstrations; RL on repair tasks | Numerical verifier filters demonstrations and supplies RL reward; also scores agents | Private references; admission requires a passing witness and baseline headroom; RL held-out tasks share training environments |
+| [CoEvoBench](../works/coevobench.md) | Qwen3.5-9B-Base and its harness, submitted as one frozen pair | Fine-tuning, harness rewriting, or both; teacher-model data within $100 | Selection-set scores choose the submission; one held-out test evaluation scores it | Visible, selection, and test splits; integrity audit rescoring confirmed violations |
+| [Openhagen Worlds](../works/openhagen-worlds.md) | 9B language model | On-policy expert iteration on core-tier families | Deterministic verifier reward; held-out families measure transfer | Levels calibrated so shortcut policies fail; four held-out families; GPQA Diamond guard |
 
 ## Open Questions
 
@@ -45,6 +49,8 @@ The useful signal is not just whether the final model is better. It is which mea
 
 ## Related Works
 
+- [CoEvoBench](../works/coevobench.md)
+- [Openhagen Worlds](../works/openhagen-worlds.md)
 - [ScienceIDE](../works/scienceide.md)
 - [AI4AI-Bench](../works/ai4ai-bench.md)
 - [MobileJudgeBench](../works/mobilejudgebench.md)

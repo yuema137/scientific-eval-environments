@@ -44,6 +44,11 @@ Materials characterization and computational materials science, spanning physica
 | SCI-AGENT-EXAM | 2026 | Materials-science workflow tasks within a cross-field suite. | 10 of 120 tasks; offline Docker, answer, code, and report per task. | Programmatic checks rerun on hidden inputs, plus a GPT-5.6 Sol rubric judge on the report. | [→](../works/sci-agent-exam.md) |
 | AutoSciBench | 2026 | Materials-science questions generated from MatTools seeds that require using computational materials tools on raw data. | 50 generated tasks per generator; ten solver models. | Exact match to a single reference answer; task quality rated by LLM judges. | [→](../works/autoscibench.md) |
 | Autonomous Science Bench | 2026 | Budgeted closed-loop materials discovery: find standout oxygen-evolution-reaction catalysts across composition libraries and map the two coercivity peaks of a Co–Fe–Ni thin-film composition spread, then learn a predictive model of each design space. | 2 of 6 campaigns, both replaying recorded measurements: OER 4 rounds × 48 from a 3,419-design pool, Coercivity 4 × 16 from 604 (10 seed compositions); the agent orders batches through a lab CLI and submits a sandboxed `predict(design)` function. | Two deterministic gates, both required: discovery (≥55 standouts with ≤28 per library for OER; two-peak score ≥ 0.60 for Coercivity) and learning (NDCG@100 ≥ 0.55; NDCG@20 ≥ 0.65) on 5,039 and 307 held-out designs; Coercivity was the hardest campaign (5/30 trials resolved). | [→](../works/autonomous-science-bench.md) |
+| DFT-Agent Bench | 2026 | Compute material properties of solids from first principles with density-functional theory in Quantum ESPRESSO: variable-cell relaxation, band structure and DOS, Birch–Murnaghan equation of state, and elastic tensors, across elemental/binary solids, large-cell oxides and complex compounds, and an exploratory magnetic d-electron tier. | 245 unique task IDs (described as 200+ tasks) crossing material tiers with four QE pipelines; up to 100 tool-calling turns and 7,200 s per task; baseline and engineered scaffold compared on two models. | Graded tolerance against the authors' converged QE reference runs (cross-validated at about 1% against public references), gated by a four-flag execution-provenance audit that zeroes runs whose QE jobs did not run or complete. | [→](../works/dft-agent-bench.md) |
+| PaperBenchX | 2026 | Reproduce one key computational-materials-science result from a published paper using the field's own simulation stack. | 4 of 93 paper-reproduction tasks; the agent receives the paper, a task specification, a domain-native environment and an editable starter submission, and must deliver a `reproduce.sh` package. | Clean replay in a fresh container with outputs removed and network off; regenerated evidence scored against a hidden expert rubric (Modeling, Execution, Validation leaves) by deterministic schema/unit/tolerance checks plus a GPT-5.6-sol judge for interpretive leaves; full reproduction only when R > 0.9. | [→](../works/paperbenchx.md) |
+| SciResearch-Eval | 2026 | Estimate thermal material properties — conductivity, volumetric heat capacity and rear heat-transfer coefficient, each with a 95% interval — of a plate from agent-designed heat-conduction experiments, while judging whether the supplied simulator silently omits physics. | 93 held-out tasks (2,511 episodes over 9 models), each with up to four experiments; about 30% are controls with nothing wrong. | Proper interval score and coverage against exact hidden values from a finer, richer simulation; LLM judges label diagnosis only and do not enter the score. | [→](../works/sciresearch-eval.md) |
+| SciWorkBench | 2026 | Carry real materials and chemistry analyses from raw data to a defensible conclusion, for example deciding which candidate model explains stability differences in acidic oxygen evolution on RuO2. | Chemistry/Materials group of 98 tasks from peer-reviewed studies or private expert projects; offline Docker, scripts, figures and a report per task. Per-domain counts given only graphically. | Expert-authored rubrics applied by a single LLM evaluator (Codex with GPT-5.6 Sol) on anonymized trajectories; no human–evaluator agreement reported. | [→](../works/sciworkbench.md) |
+| TwinLab-Bench | 2026 | Decide which experiments to run on a real materials-science-and-engineering lab record cut at a point in time, and reach the conclusion the post-cut results support. | 5 of 52 tasks; budgeted experiment requests answered by a TwinLab agent running deterministic calculators built on the lab's data; final report. | Vision-language-model judge against hidden post-cut results with a rubric whose core items gate the score; judge repeatability and inter-judge agreement (κ = 0.83) reported. | [→](../works/twinlab-bench.md) |
 
 ## Capability Matrix
 
@@ -90,10 +95,12 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | ResearchClawBench | GEN | ✔ | ✔ | ◐ | ✔ | ✔ | ✔ | ✔ | **6.5** | ◐ | ✔ | ◐ | 0 | ? | 3 | **5** |
 | Autonomous Science Bench | DISC, METAL | ◐ | ◐ | ✔ | ✘ | ✔ | ✔ | ✔ | **5** | ◐ | ✘ | ◐ | 3 | 0 | 3 | **7** |
 | Imaging-101 | CHAR, COMP | ? | ◐ | ◐ | ✔ | ✔ | ✔ | ✔ | **5** | ◐ | ✔ | ✘ | 2 | ? | 3 | **6.5** |
+| TwinLab-Bench | GEN | ? | ◐ | ✔ | ? | ✔ | ✔ | ✔ | **4.5** | ? | ✔ | ◐ | 1 | 0 | 4 | **6.5** |
 | AutoResearchEval | STRUCT, COMP | ◐ | ✔ | ✘ | ? | ◐ | ? | ✔ | **3** | ◐ | ✔ | ◐ | 1 | 1 | 3 | **7** |
 | Agentic Self-Driving Microscopy Benchmarks | INSTR, CHAR | ✘ | ✘ | ✔ | ◐ | ✘ | ◐ | ✔ | **3** | ✘ | ✘ | ✘ | 3 | 1 | 3 | **7** |
 | AFMBench | INSTR, CHAR | ? | ✘ | ◐ | ◐ | ✘ | ✔ | ✔ | **3** | ✘ | ✘ | ✘ | 0 | 2 | 4 | **6** |
 | Science Edge Evaluation (SEE) | CHAR, STRUCT | ◐ | ✘ | ✘ | ✔ | ✘ | ✔ | ◐ | **3** | ✘ | ✘ | ◐ | 2 | ? | 3 | **5.5** |
+| SciWorkBench | GEN | ✘ | ✘ | ? | ◐ | ◐ | ✔ | ✔ | **3** | ◐ | ✔ | ◐ | 0 | ? | 2 | **4** |
 | AutoMat | COMP, INFO | ? | ✘ | ✘ | ◐ | ✔ | ✘ | ✔ | **2.5** | ◐ | ✔ | ✘ | 1 | 1 | 3 | **6.5** |
 | MatCha | CHAR | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ✘ | **2** | ✔ | ✘ | ◐ | 3 | 3 | 4 | **11.5** |
 | ChemX | NANO, INFO | ? | ✘ | ✘ | ◐ | ✘ | ✔ | ◐ | **2** | ✘ | ✘ | ✘ | 3 | 3 | 2 | **8** |
@@ -102,13 +109,16 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | SCI-AGENT-EXAM | GEN | ✘ | ✘ | ✔ | ✘ | ? | ? | ✔ | **2** | ◐ | ✔ | ◐ | 2 | 1 | 3 | **8** |
 | AlchemyBench | SYN | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | ✘ | **2** | ◐ | ✔ | ✔ | 1 | 3 | 1 | **7.5** |
 | MatQnA | CHAR | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ✘ | **2** | ✘ | ✘ | ✘ | 3 | 3 | 1 | **7** |
+| PaperBenchX | COMP | ? | ✘ | ✘ | ? | ✔ | ✘ | ✔ | **2** | ◐ | ✔ | ◐ | 2 | 0 | 3 | **7** |
 | MaCBench | CHAR, INSTR | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ✘ | **2** | ✘ | ✘ | ✘ | 2 | ? | 4 | **6** |
 | Into the Unknown | COMP | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **2** | ✘ | ✔ | ✔ | 1 | 0 | 3 | **6** |
 | AgentActionBench | GEN | ? | ✘ | ? | ? | ✔ | ? | ✔ | **2** | ◐ | ◐ | ? | 0 | ? | 3 | **4** |
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ✘ | ✘ | ? | ✔ | **2** | ✘ | ✘ | ✘ | 3 | ? | 0 | **3** |
 | CASCADE | COMP, INFO | ◐ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1.5** | ✘ | ✘ | ✘ | 3 | 2 | 4 | **9** |
+| SciResearch-Eval | CHAR, THERMO | ? | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ✘ | ✘ | ✔ | 3 | 1 | 4 | **9** |
 | Materials Hypothesis Generation | DISC | ✘ | ◐ | ✘ | ✘ | ✔ | ✘ | ✘ | **1.5** | ◐ | ✔ | ✔ | 1 | 1 | 1 | **5.5** |
 | AutoDFT / VASPBench | COMP | ? | ✘ | ✘ | ✘ | ◐ | ✘ | ✔ | **1.5** | ✘ | ✘ | ✘ | 3 | 1 | 1 | **5** |
+| DFT-Agent Bench | COMP | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ◐ | ✘ | ✘ | 3 | 2 | 3 | **8.5** |
 | MatTools | COMP, INFO | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ✘ | ✘ | ✘ | 3 | 3 | 1 | **7** |
 | AutoSciBench | COMP, INFO | ? | ✘ | ? | ? | ✘ | ? | ✔ | **1** | ? | ✘ | ✔ | 3 | 1 | 1 | **6** |
 | SciConvBench | COMP | ? | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ✘ | ✔ | ◐ | 1 | ? | 3 | **5.5** |
@@ -128,6 +138,11 @@ Repository note: AutoResearchEval counts follow the paper's source-domain labels
 
 ## Related Works
 
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [SciWorkBench](../works/sciworkbench.md)
+- [SciResearch-Eval](../works/sciresearch-eval.md)
+- [DFT-Agent Bench](../works/dft-agent-bench.md)
+- [PaperBenchX](../works/paperbenchx.md)
 - [SCI-AGENT-EXAM](../works/sci-agent-exam.md)
 - [Autonomous Science Bench](../works/autonomous-science-bench.md)
 - [Into the Unknown](../works/into-the-unknown.md)

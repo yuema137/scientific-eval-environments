@@ -18,6 +18,7 @@
 | OntoLearner | 2026 | 为生态与环境——它的本体集合覆盖的 22 个领域之一——构建本体结构：给术语定类型、恢复类型之间的 is-a 层级、抽取非分类关系。 | 覆盖 22 个领域的 180 个机器可读本体，为三项本体学习任务备好可直接接入流水线的 train/dev/test 切分；共评测 22 个检索模型与 12 个 LLM，设定是单次结构化预测而非 agentic 循环。 | 以归一化的成对与三元组匹配对照金标准本体结构计算 precision、recall 与 F1；卡片中逐领域、逐模型的分数为 `TODO(reference)`，因论文的结果章节无法获取。 | [→](../works/ontolearner.md) |
 | [AgentActionBench](../works/agentactionbench.md) | 2026 | 复现Environmental Science的已发表实验 | 从论文重建代码并执行；属于 30 篇 AI4Science 论文的一部分；未报告本领域数量 | 模型依据读取、写入及命令输出记录判断各阶段 rubric | [AgentActionBench](../works/agentactionbench.md) |
 | Agent4Sci | 2026 | 改进已发表的 ML 模型：碳通量预测（CarbonGlobe）和枯死树分割（TreeFinder）。 | 20 个 benchmark 中的 2 个；8 块 H200、12 小时。 | 由独立的评测 agent 在封存测试集上计算相对于复现出的已发表最佳结果的提升；LLM 审查作弊。 | [→](../works/agent4sci.md) |
+| Unsatz | 2026 | 在程序化生成（并非真实）的世界里，通过购买实验和提出方程，找出一个隐藏生态模型的结构，例如由隐藏资源库驱动的实测种群。 | 20 个领域共 80 个世界中的 4 个生态世界；实验从固定预算中扣费，提交的是用一种建模语言写的程序，系数由 benchmark 拟合。 | 取超出范围的条件、干预和更长运行这几类保留情形上最差的归一化误差；确定性世界在 E < 0.1 时算解出。 | [→](../works/unsatz.md) |
 
 ## Capability Matrix
 
@@ -61,6 +62,7 @@
 跨领域套件的行按本领域的切片来写，与上面的 Comparison 表一致。
 | Work | Domain | Net | E2E | Cost | MM | Repro | Real | Inter | Cov | Human | Rubric | Contam | Verif | Scale | Fail | Rig |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Unsatz | ECO | ✘ | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ | **3** | ? | ✘ | ✔ | 3 | 0 | 4 | **8** |
 | GeoNatureAgent Benchmark | GEO, CARB, SOIL, ECO | ✘ | ✘ | ◐ | ◐ | ✘ | ✔ | ✔ | **3** | ✘ | ✘ | ✘ | 3 | 1 | 3 | **7** |
 | Agent4Sci | CARB, ECO | ? | ✘ | ✘ | ? | ◐ | ✔ | ✔ | **2.5** | ◐ | ✘ | ◐ | 2 | 0 | 3 | **6** |
 | AgentActionBench | GEN | ? | ✘ | ? | ? | ✔ | ? | ✔ | **2** | ◐ | ◐ | ? | 0 | ? | 3 | **4** |
@@ -74,6 +76,7 @@ Repository note: 跨领域套件的总题数不能代替本领域数量。Termin
 
 ## Related Works
 
+- [Unsatz](../works/unsatz.md)
 - [Agent4Sci](../works/agent4sci.md)
 - [OntoLearner](../works/ontolearner.md)
 - [GeoNatureAgent Benchmark](../works/geonatureagent-benchmark.md)

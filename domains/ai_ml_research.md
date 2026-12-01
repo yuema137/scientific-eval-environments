@@ -49,6 +49,9 @@ AI and machine learning as the science under study: reproducing, rediscovering, 
 | SciΠvot | 2026 | Judge the next step in AI and machine-learning research projects run by LLM agents, where a PI corrected the agent. | 59 of 248 cases from 9 projects. | Binary choice scored against the human-corrected plan, both option orders averaged; 13-person human baseline. | [→](../works/scipivot.md) |
 | Expenditure Horizon | 2026 | Speed up language-model training — minimize wall-clock time for NanoGPT to reach validation loss 3.28 on FineWeb on 8× H100 — and compare agent and human returns per dollar spent. | 1 optimization task (modded-nanogpt speedrun, starting from record #78 at 85.56 s); six high-expenditure agent runs of up to $10,000 and 5 days each. | A protected runner times training and a protected validator computes loss from logits; claimed gains are re-run 40+ times; agent returns are compared with a human returns curve estimated from the speedrun's 82-record history (about $2,500 per 1% improvement). | [→](../works/expenditure-horizon.md) |
 | AIS-Bench | 2026 | Automated machine-learning research split into phases: reconstruct a published ML paper's idea from its context, implement it as code, and report findings from specified evidence. | 753 <Context, Idea, Code, Paper> quadruplets with executable reference implementations, built from 3,174 machine-learning papers; 13 prompting strategies, specialized systems, and end-to-end agents. | Phase-specific metrics against each quadruplet's own references, with judge-based components validated against held-out human judgments; implementation scores lowest of the three phases. | [→](../works/ais-bench.md) |
+| Auto-Research Arena | 2026 | Improve one of nine efficiency targets of a shared language-model pretraining codebase — parameters, training tokens, optimizer updates, training FLOPs, peak memory, training time, KV-cache memory, decode latency, long-prompt latency — without losing model quality. | 9 objectives in one environment; 100 charged experiments per search, each candidate trained for up to 600 s on one A100; six LLM harnesses and a non-agentic TPE baseline under two foundation models. | Admissibility gate (validation BPB < 1.05 plus resource and correctness limits), then the best measured target value; Elo ratings from pairwise harness comparisons across the nine objectives. | [→](../works/auto-research-arena.md) |
+| CoEvoBench | 2026 | Develop an agentic system as an AI researcher: fine-tune a 9B base model, rewrite its harness, or both, and submit one frozen model–harness pair. | 5 target agentic domains (SWE-bench Verified, TB-Lite, AppWorld, τ²-bench Telecom, BFCL-V4) with visible, selection and test splits; 24 hours, four GPUs and a $100 teacher-model budget per run; five LLM researchers, three runs each. | The frozen submission is scored once on held-out test tasks by each domain's execution metric and reported as the fraction of the base-to-reference gap closed; flagged runs audited manually and violations rescored. | [→](../works/coevobench.md) |
+| OWE-Bench | 2026 | Improve a working machine-learning artifact so it performs on conditions the agent never saw. | 6 of 26 tasks are machine learning; 4–18 hours per task (median 8), 8 trials per model. | The frozen artifact is scored by execution or simulation on hidden conditions, normalized between a baseline and a ceiling; no LLM judge. | [→](../works/owe-bench.md) |
 
 ## Capability Matrix
 
@@ -112,13 +115,16 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | AI4AI-Bench | LM, CV, RL, MLE | ? | ✘ | ✔ | ◐ | ✘ | ✔ | ✔ | **3.5** | ✘ | ✘ | ✘ | 3 | 1 | 4 | **8** |
 | DSBench | DS | ? | ◐ | ◐ | ◐ | ✘ | ✔ | ✔ | **3.5** | ✔ | ✘ | ✘ | 2 | 2 | 2 | **7** |
 | MLGym | CV, LM, RL, GT | ✔ | ◐ | ◐ | ✘ | ✘ | ◐ | ✔ | **3.5** | ✘ | ✘ | ✘ | 3 | 1 | 3 | **7** |
+| CoEvoBench | MLE | ? | ◐ | ✔ | ? | ✘ | ✔ | ✔ | **3.5** | ◐ | ✘ | ◐ | 3 | 0 | 3 | **7** |
 | SUPER | CODE | ◐ | ✘ | ✘ | ✘ | ◐ | ✔ | ✔ | **3** | ◐ | ✘ | ✘ | 3 | 3 | 3 | **9.5** |
 | MLE-Dojo | MLE | ✘ | ◐ | ◐ | ✘ | ✘ | ✔ | ✔ | **3** | ✔ | ✘ | ✘ | 3 | 1 | 3 | **8** |
 | DA-Code | DS | ? | ◐ | ✘ | ◐ | ✘ | ✔ | ✔ | **3** | ✘ | ✘ | ✘ | 3 | 2 | 3 | **8** |
 | HarnessDev | GEN | ? | ✘ | ✔ | ? | ✘ | ✔ | ✔ | **3** | ◐ | ✘ | ◐ | 3 | 1 | 3 | **8** |
 | MLAgentBench | MLE | ✘ | ◐ | ◐ | ? | ✘ | ✔ | ✔ | **3** | ✘ | ◐ | ✔ | 2 | 1 | 3 | **7.5** |
 | Expenditure Horizon | LM, SYS | ? | ◐ | ✔ | ? | ✘ | ◐ | ✔ | **3** | ◐ | ✘ | ✔ | 3 | 0 | 2 | **6.5** |
+| Auto-Research Arena | LM, SYS | ? | ◐ | ◐ | ? | ✘ | ✔ | ✔ | **3** | ◐ | ✘ | ? | 3 | 0 | 3 | **6.5** |
 | RE-Bench | SYS, MLE | ? | ◐ | ✔ | ? | ✘ | ◐ | ✔ | **3** | ✔ | ✘ | ✔ | 2 | 0 | 2 | **6** |
+| OWE-Bench | MLE | ◐ | ✘ | ✔ | ? | ✘ | ✘ | ✔ | **2.5** | ✘ | ✘ | ✔ | 3 | 0 | 3 | **7** |
 | ResearchCodeBench | CODE | ? | ✘ | ✘ | ? | ✔ | ✔ | ✘ | **2** | ◐ | ✘ | ✔ | 3 | 2 | 3 | **9.5** |
 | BLADE | DS | ? | ◐ | ✘ | ✘ | ✘ | ✔ | ◐ | **2** | ◐ | ◐ | ✘ | 2 | 1 | 3 | **7** |
 | IdeaBench | IDEA | ✘ | ✘ | ✘ | ? | ✔ | ✔ | ✘ | **2** | ◐ | ◐ | ✔ | 0 | 3 | 2 | **7** |
@@ -136,10 +142,13 @@ Repository note: the unknowns cluster in two columns. `Net` is `?` on 16 of the 
 
 ## Related Works
 
+- [OWE-Bench](../works/owe-bench.md)
+- [CoEvoBench](../works/coevobench.md)
 - [AlphaIdeaBench](../works/alphaideabench.md)
 - [SciΠvot](../works/scipivot.md)
 - [AutoDataBench](../works/autodatabench-auto-research.md)
 - [EurekaBench](../works/eurekabench.md)
+- [Auto-Research Arena](../works/auto-research-arena.md)
 - [AIS-Bench](../works/ais-bench.md)
 - [SAEScientist-Bench](../works/saescientist-bench.md)
 - [HarnessDev](../works/harnessdev.md)

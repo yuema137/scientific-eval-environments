@@ -33,6 +33,7 @@
 | PhysRSI-eval | 2026 | 物理递归自我改进：控制双臂机器人的 LLM agent 在失败后修改自己的策略代码、工具、技能和笔记，能否把操作任务越做越好。 | 18 个 RoboDojo 双臂任务（D1–D6 每个难度层三个），每个任务一次首次尝试，加最多 17 轮完整物理尝试的改进；6 个系统跑全部任务，Gemini 4 跑 10 个。 | RoboDojo 原生评分器（[0, 1] 分数加成功判据），没有评审模型；五维画像由各轮分数算出。Repository note: 仅在仿真中评测。 | [→](../works/physrsi-eval.md) |
 | SimuVerity | 2026 | 把机器人系统建成可执行的 Simulink 模型。 | 101 个任务中的 10 个（机器人）。 | 先过可执行性和专家资格门槛，再在不公开的场景下原生仿真打分。 | [→](../works/simuverity.md) |
 | SciΠvot | 2026 | 在由 LLM agent 推进的机器人与控制项目里判断下一步该怎么走，这些节点上 PI 曾纠正过 agent。 | 248 个案例中的 58 个，来自 4 个项目。 | 二选一，以人工纠正的计划为准，两种选项顺序取平均；有 13 人的人类基线。 | [→](../works/scipivot.md) |
+| PaperBenchX | 2026 | 用领域自己的仿真器或软件栈，复现一篇已发表论文中的一个关键机器人与具身智能结果。 | 93 个论文复现任务中的 6 个；agent 拿到论文、任务说明、领域原生环境和一份可编辑的起始提交，最后要交一个 `reproduce.sh` 包。 | 在全新容器里删掉已有输出、断网后重新运行；重新生成的证据按隐藏的专家 rubric（Modeling、Execution、Validation 叶节点）打分，用确定性的 schema、单位和容差检查，解释性叶节点交给 GPT-5.6-sol judge；R > 0.9 才算完整复现。 | [→](../works/paperbenchx.md) |
 
 ## Capability Matrix
 
@@ -88,6 +89,7 @@
 | AHA | DIAG, MANIP | ✘ | ✘ | ✘ | ✔ | ✘ | ◐ | ◐ | **2** | ✘ | ✘ | ◐ | 2 | 3 | 2 | **7.5** |
 | RoboSpatial | PERC, MANIP | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ✘ | **2** | ✘ | ✘ | ◐ | 3 | 3 | 1 | **7.5** |
 | RoCo / RoCoBench | MULTI, MANIP | ✘ | ✘ | ◐ | ✘ | ✘ | ◐ | ✔ | **2** | ✘ | ✘ | ✘ | 3 | 2 | 2 | **7** |
+| PaperBenchX | GEN | ? | ✘ | ✘ | ? | ✔ | ✘ | ✔ | **2** | ◐ | ✔ | ◐ | 2 | 0 | 3 | **7** |
 | REFLECT / RoboFail | DIAG, MANIP | ✘ | ✘ | ✘ | ✔ | ✘ | ◐ | ◐ | **2** | ✘ | ◐ | ✘ | 2 | 2 | 2 | **6.5** |
 | Labference | LAB, MANIP, VLA | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ | ✔ | **2** | ✘ | ✘ | ◐ | 3 | 0 | 2 | **5.5** |
 | PhysBench | PERC | ✘ | ✘ | ✘ | ✔ | ✘ | ◐ | ✘ | **1.5** | ✔ | ✘ | ✔ | 3 | 3 | 3 | **11** |
@@ -102,6 +104,7 @@
 
 ## Related Works
 
+- [PaperBenchX](../works/paperbenchx.md)
 - [Labference](../works/labference.md)
 - [RobotAgentBench](../works/robotagentbench.md)
 - [PhysRSI-eval](../works/physrsi-eval.md)

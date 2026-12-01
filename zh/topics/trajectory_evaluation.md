@@ -75,6 +75,8 @@ Trajectory-evaluation 贡献大致可归为六条设计线。前四条是任务�
 
 [ATLAS](../works/atlas-agent-strategies.md) 不给单条 trace 打分，而是把很多条 trace 汇总起来。它把每一步抽象成一个 action-observation 符号，学出一条带成功标签状态的 Markov chain，于是多次运行中反复出现的失败循环和各分支的概率都能看出来。
 
+[Agent Evaluation Without Ground Truth](../works/agent-evaluation-without-ground-truth.md)处理的问题是：没有标签告诉我们哪些决策是对的，这时怎样给 trajectory 里的决策打分。每个决策都从运行中采集的测量里收集支持和反对它正确的 e-value，加权求和后，得到正确决策加权比例的上下界和置信集。即使决策之间相互依赖、运行可以自适应停止、权重在运行之后才选，这些界仍然有效；但它们只能框住质量的范围，不能确定质量具体是多少。[Beyond Accuracy](../works/beyond-accuracy-experiment-planning.md)记录实验规划 agent 在设计空间里的采样位置，并由 judge 给每一轮的推理打分。这样同样是最终选对，靠铺满空间选对的和靠区分性实验选对的就能分开。[Verification Transport](../works/verification-transport.md)检查的是：同一次执行改用宏步骤或委托结果来呈现以后，verifier 对这条 trajectory 的结论还站不站得住。
+
 ## 方法对比
 
 | Work | Year | Trajectory 指标 | Domain | Card |
@@ -143,6 +145,9 @@ Trajectory-evaluation 贡献大致可归为六条设计线。前四条是任务�
 | TRACE for Tool-Augmented Agents | 2025 | 无需参考的效率（最小支撑 evidence / 完整 evidence bank）、幻觉（没有已有 evidence 支撑的 thought），以及 tool call 失败后的适应性 | 通用 tool use（GTA、m&m's） | [→](../works/trace-tool-augmented-agents.md) |
 | What Process Evaluation of Coding Agents Actually Measures | 2026 | 把 action 级预测、任务级重放方差和从重放 prefix 得到的 step 级效应（SCAE）分开；审计全 trace judge | Coding agent 的文件定位 | [→](../works/coding-agent-process-evaluation-levels.md) |
 | ATLAS | 2026 | 在抽象的（action, observation）符号上学出的 Markov chain，状态带成功标签和转移概率，跨多次运行汇总 | 在有漏洞的 Linux 机器上做 penetration testing 的 agent | [→](../works/atlas-agent-strategies.md) |
+| Agent Evaluation Without Ground Truth | 2026 | 正确决策的加权计数，由序贯 e-value 给出上下界，置信集在决策相互依赖和自适应停止时仍然有效 | 提出 NetworkX 运行时间优化的 coding agent（案例研究） | [→](../works/agent-evaluation-without-ground-truth.md) |
+| Beyond Accuracy: Hypothesis-Driven Experiment Planning | 2026 | 每一轮的采样位置（占据熵、角落质量），以及由 judge 评的信念更新、区分、设计和预测 | 化学动力学机理识别 | [→](../works/beyond-accuracy-experiment-planning.md) |
+| Verification Transport | 2026 | 原本判对的 verifier 结论，在 trajectory 被宏步骤抽象、委托或补回来源信息后是否仍然正确 | 来自四个 benchmark 的 agent 执行 | [→](../works/verification-transport.md) |
 
 ## 还没解决的问题
 
@@ -155,6 +160,9 @@ Trajectory-evaluation 贡献大致可归为六条设计线。前四条是任务�
 
 ## 相关工作
 
+- [Agent Evaluation Without Ground Truth](../works/agent-evaluation-without-ground-truth.md)
+- [Beyond Accuracy: Hypothesis-Driven Experiment Planning](../works/beyond-accuracy-experiment-planning.md)
+- [Verification Transport](../works/verification-transport.md)
 - [SCI-AGENT-EXAM](../works/sci-agent-exam.md)
 - [OSWorld-Pro](../works/osworld-pro.md)
 - [FORESIGHT-9](../works/foresight-9.md)

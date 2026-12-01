@@ -30,6 +30,10 @@ Electrical and electronic engineering.
 | EngDesign | 2025 | Electrical and electronic design posed as specifications with goals, constraints and performance requirements — control design, digital hardware design, analog IC design and signal processing. | Control Design (18), Signal Processing (18), Digital Hardware Design (17) and Analog IC Design (5) within 101 design tasks carrying 473 gradable items across nine engineering areas; 48 of the 101 tasks require proprietary domain software such as MATLAB or Cadence. | Structured model output executed by a task-specific script running the relevant simulator (MATLAB, SPICE/Cadence), returning a binary pass/fail, a 0–100 partial-credit score and an evaluation log; analog IC design is reported as the weakest of the nine areas. | [→](../works/engdesign.md) |
 | EngiWorld | 2026 | Produce circuit and board designs in professional EDA software. | EDA tasks in Cadence OrCAD, EAGLE, Altium Designer, and KiCad within 1,301; per-domain counts not stated. | Programmatic verifiers on the design files, including design-rule compliance and connectivity. | [→](../works/engiworld.md) |
 | SimuVerity | 2026 | Model power-electronics and control systems and communication systems as executable Simulink models. | 18 of 101 tasks (power electronics & control 9, communication systems 9). | Native simulation over withheld scenarios behind executability and expert qualification gates. | [→](../works/simuverity.md) |
+| Openhagen Worlds | 2026 | Locate faults in electrical circuits, infer impedance-network topology, and identify a control plant through budgeted experiments in procedurally generated worlds with a hidden truth. | 3 of 27 families (circuit fault, impedance topology, control plant), each with 3 core levels of 24 final instances plus harder frontier rungs; the agent runs one experiment per turn, then commits an answer. | Deterministic verifier against the hidden truth (exact match or published tolerance); a level is admitted only if a scripted oracle succeeds at least 0.75 of the time while naive and shortcut policies stay at or below 0.25 and 0.35. | [→](../works/openhagen-worlds.md) |
+| PaperBenchX | 2026 | Reproduce one key result of a published electromagnetics paper — RF antennas and arrays, RF metasurfaces and scattering, RF filters and frequency-selective surfaces — in the field's own simulator, such as HFSS. | 21 of 93 paper-reproduction tasks (antennas and arrays 10, metasurfaces and scattering 6, filters and FSS 5); the agent builds and runs the native simulation workflow and submits a `reproduce.sh` package. | Clean replay in a fresh offline container, then a hidden expert rubric: deterministic schema, unit, finite-value and tolerance checks plus an LLM judge for interpretive leaves, with no judge–human agreement reported. | [→](../works/paperbenchx.md) |
+| PhysDesignBench | 2026 | Turn an engineering specification into a working integrated-photonics device or circuit — waveguide bends, microring modulators and add-drop filters, MZI meshes, WDM channelizers — accounting for coupled optical, electrical and thermal effects and fabrication rules. | 26 tasks: 16 Design (14 of them multiphysics) and 10 Reimplementation of published devices; the agent edits code and layout files, runs simulations, and may spend up to 40 evaluator probes within 120 minutes. | The evaluator rebuilds the submission and runs design-rule and layout-versus-schematic checks (KLayout, SiEPIC EBeam PDK), operating-limit and simulation-validity checks, then a normalized simulated objective; an engineering pass needs at least 95% of every target; no LLM judge. | [→](../works/physdesignbench.md) |
+| TwinLab-Bench | 2026 | Decide which experiments to run to reach a laboratory's recorded conclusion in electrical and computer engineering, starting from a real lab record cut at a point in time. | 3 of 52 tasks; the agent requests experiments under a lab-unit budget from a TwinLab agent that answers from the record and calculators built on that lab's data, then submits a report. | Vision-language-model judge scores the report against a rubric of core items and the hidden post-cut results (missing any core item scores 0); repeat-judgment and cross-judge agreement reported (Cohen's κ = 0.83). | [→](../works/twinlab-bench.md) |
 
 ## Capability Matrix
 
@@ -39,7 +43,7 @@ A checklist view of the same works: what each one does and does not put under ev
 
 **`Domain`** names the electrical engineering subfields the work actually evaluates in, taken from the card's `## Domains` prose. This vocabulary is specific to this page — each domain page defines its own, since one domain's subfields have nothing to say to another's.
 
-`DIG` digital design & RTL code generation · `VER` hardware verification & assertions · `HLS` high-level synthesis · `EDA` EDA tooling & VLSI physical design · `ANA` analog & mixed-signal circuit design · `SS` signals, systems & signal processing · `COMM` communications & telecommunications · `CTRL` control systems · `GEN` curriculum-wide or unspecified, no single subfield
+`DIG` digital design & RTL code generation · `VER` hardware verification & assertions · `HLS` high-level synthesis · `EDA` EDA tooling & VLSI physical design · `ANA` analog & mixed-signal circuit design · `SS` signals, systems & signal processing · `COMM` communications & telecommunications · `CTRL` control systems · `EM` electromagnetics, RF & microwave devices · `PHOT` integrated photonics & optoelectronic devices · `CIRC` circuit analysis & fault diagnosis · `GEN` curriculum-wide or unspecified, no single subfield
 
 **Two scores, not one.** The columns split into **coverage** — what the evaluation setup puts under test — and **rigor** — how far you can trust what it reports. They are summed separately because they pull against each other: a benchmark can put everything under test and verify none of it carefully, and a deliberately narrow one can be the most trustworthy thing on the page. Rows are ordered by `Cov`, highest first, and by `Rig` within equal coverage; remaining ties keep Comparison-table order. Coverage leads because it is the axis a reader scans for — *does this benchmark even put my problem under test* — and `Rig` then says how far to trust what it reports.
 
@@ -73,8 +77,12 @@ Three cautions. A `?` costs exactly what a `✘` costs, so both scores are floor
 For multi-domain suites the row describes this domain's slice, as in the Comparison table.
 | Work | Domain | Net | E2E | Cost | MM | Repro | Real | Inter | Cov | Human | Rubric | Contam | Verif | Scale | Fail | Rig |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TwinLab-Bench | GEN | ? | ◐ | ✔ | ? | ✔ | ✔ | ✔ | **4.5** | ? | ✔ | ◐ | 1 | 0 | 4 | **6.5** |
 | PDAgent-Bench | EDA | ✘ | ✘ | ◐ | ◐ | ✘ | ✔ | ✔ | **3** | ✘ | ✔ | ◐ | 2 | 2 | 3 | **8.5** |
+| Openhagen Worlds | CIRC, CTRL | ? | ✔ | ◐ | ? | ✘ | ✘ | ✔ | **2.5** | ◐ | ✘ | ✔ | 3 | 2 | 3 | **9.5** |
+| PhysDesignBench | PHOT, EM | ? | ◐ | ◐ | ? | ◐ | ✘ | ✔ | **2.5** | ◐ | ✘ | ◐ | 3 | 1 | 3 | **8** |
 | EngiWorld | EDA | ? | ✘ | ✔ | ◐ | ✘ | ✘ | ✔ | **2.5** | ? | ✘ | ? | 3 | ? | 3 | **6** |
+| PaperBenchX | EM | ? | ✘ | ✘ | ? | ✔ | ✘ | ✔ | **2** | ◐ | ✔ | ◐ | 2 | 1 | 3 | **8** |
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ✘ | ✘ | ? | ✔ | **2** | ✘ | ✘ | ✘ | 3 | ? | 0 | **3** |
 | EngDesign | CTRL, DIG, ANA, SS | ✘ | ✘ | ✘ | ◐ | ✘ | ✘ | ✔ | **1.5** | ✘ | ◐ | ✔ | 3 | 1 | 3 | **8.5** |
 | AnalogXpert | ANA | ✘ | ✘ | ✘ | ✘ | ✘ | ◐ | ✔ | **1.5** | ✘ | ✘ | ✘ | 3 | 3 | 2 | **8** |
@@ -96,6 +104,10 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 
 ## Related Works
 
+- [PhysDesignBench](../works/physdesignbench.md)
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [Openhagen Worlds](../works/openhagen-worlds.md)
+- [PaperBenchX](../works/paperbenchx.md)
 - [SimuVerity](../works/simuverity.md)
 - [EngiWorld](../works/engiworld.md)
 - [PDAgent-Bench](../works/pdagent-bench.md)

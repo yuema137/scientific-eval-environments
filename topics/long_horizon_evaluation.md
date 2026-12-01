@@ -79,6 +79,8 @@ Long-horizon benchmarks differ along several axes: the environment substrate, th
 - **Subgoal chains in desktop tasks.** [OSWorld-Pro](../works/osworld-pro.md) keeps only computer-use tasks whose subgoals depend on each other in sequence (9.2 per task on average, trajectories averaging 55.1 steps) and requires every feasible subgoal to be completed, so a run that stops one subgoal short fails while the step labels show how far it got.
 - **Multi-round experiment campaigns.** [Autonomous Science Bench](../works/autonomous-science-bench.md) runs three or four design-build-test-learn rounds in which each batch ordered depends on measurements returned from earlier ones, under an 8-hour limit per trial, and scores discovery and the final predictive model as separate gates.
 - **Multi-day optimization runs priced in dollars.** [Expenditure Horizon](../works/expenditure-horizon.md) runs agents for up to 5 days and $10,000 on the NanoGPT speedrun and plots re-validated improvement against cumulative spend, so the horizon is read as a budget rather than a step count.
+- **Depth instead of turn count.** [DEPTH](../works/depth-terminal-tasks.md) separates a task's work, the operations it needs, from its depth, the turns that must happen in sequence because each command depends on the previous output, and estimates depth as the smallest turn cap under which a model still passes. In an audit of six synthetic terminal datasets, 94% of solved tasks have depth at most 3, and once depth is known, turn count no longer predicts pass rates. Its generator writes each segment's checks only after executing that segment.
+- **Hours-long work scored after the session.** [OWE-Bench](../works/owe-bench.md) gives 4 to 18 hours to improve a working engineering artifact and then scores it on hidden conditions; [FrontierPhysics](../works/frontierphysics.md) gives up to 10 hours to carry a physics project from proposal to manuscript, with a pass requiring both deterministic tests and every blocker rubric item.
 
 ## Comparison
 
@@ -154,6 +156,9 @@ Long-horizon benchmarks differ along several axes: the environment substrate, th
 | OSWorld-Pro | 2026 | 305 tasks with 2–27 sequentially dependent subgoals (9.2 on average); trajectories average 55.1 steps, maximum 149 | Linux desktops across multiple distributions and window managers, multi-application tasks | [→](../works/osworld-pro.md) |
 | Autonomous Science Bench | 2026 | 3–4 experiment rounds per campaign, each batch chosen after earlier measurements; 8-hour limit per trial | Lab service on an internal network (replay or digital-twin backend) driven through an `asb` CLI | [→](../works/autonomous-science-bench.md) |
 | Expenditure Horizon | 2026 | Runs up to 5 days and $10,000; improvement tracked against cumulative dollars spent | NanoGPT speedrun on 4 H100 nodes with protected timer and validator | [→](../works/expenditure-horizon.md) |
+| DEPTH | 2026 | Depth D = smallest passing turn cap in {1, 2, 3, 5, 10, 20, 40, 80}; 278 of 296 solved audited tasks have D ≤ 3; no model passes half of the 105 DEPTH tasks | Terminal containers | [→](../works/depth-terminal-tasks.md) |
+| FrontierPhysics | 2026 | 10-hour timeout per rollout; literature review, planning, computation, and manuscript | Vendor CLIs in Daytona sandboxes or GPU Docker VMs | [→](../works/frontierphysics.md) |
+| OWE-Bench | 2026 | 4–18 hours per task (median 8); 257 agent-hours per suite pass; time-limit sweep | Harbor tasks on Modal; Proximus harness fork with dated web snapshot | [→](../works/owe-bench.md) |
 
 ## Open Questions
 
@@ -164,6 +169,9 @@ Long-horizon benchmarks differ along several axes: the environment substrate, th
 
 ## Related Works
 
+- [OWE-Bench](../works/owe-bench.md)
+- [FrontierPhysics](../works/frontierphysics.md)
+- [DEPTH: Measuring and Synthesizing Depth in Terminal Tasks](../works/depth-terminal-tasks.md)
 - [RobotAgentBench](../works/robotagentbench.md)
 - [Agent4Sci](../works/agent4sci.md)
 - [Autonomous Science Bench](../works/autonomous-science-bench.md)

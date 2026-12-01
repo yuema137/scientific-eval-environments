@@ -105,10 +105,18 @@
 | ScienceIDE | 2026 | 修复科学模拟代码模块里被注入的缺陷，或重新实现被删掉的部分 | 来自 27 个代码库的 64 个环境；难题子集 85 题，每题限时一小时 | 数值输出在私有参考值的容差范围内；严格成功率最高 67.1%（Fable 5.1） | [卡片](../works/scienceide.md) |
 | ORBIT-Q | 2026 | 编写 `run_solution(config)` 量子程序，使用指定框架原生的可微功能，不能绕过框架 | 12 个容器化任务；200 行上限、禁用部分 import、运行时间上限 300 秒 | 通过全部 verifier 层级；运行时间与专家写的 TensorCircuit-NG 代码对比（最佳配置的几何平均慢约 2.2 倍） | [卡片](../works/orbit-q.md) |
 | AIS-Bench | 2026 | 对照可执行的参考实现，把论文的 idea 实现成代码（三个分别打分的阶段之一） | 753 组 context-idea-code-paper 四元组，来自机器学习论文 | 实现阶段的专门得分；三个阶段中实现得分最低 | [卡片](../works/ais-bench.md) |
+| Auto-Research Arena | 2026 | 对一个共享的语言模型预训练代码库提出并运行代码修改 | 九个效率目标；每个目标 100 次计费 GPU 实验；七个 harness | 可准入的程序（验证集 BPB < 1.05，外加资源和正确性检查），且记录到的目标值最佳 | [卡片](../works/auto-research-arena.md) |
+| HEP-Ex-Bench | 2026 | 搭建一条粒子物理分析 pipeline，由 evaluator 冻结后离线在私有伪数据上重跑 | 4 个 CMS Open Data 任务；每个任务 10-40 个封存 world，探测器配置各不相同 | Pipeline 在每个封存 world 上都给出测量结果；分数相对专家参考分析计算 | [卡片](../works/hep-ex-bench.md) |
+| NIBench | 2026 | 运行或重建神经影像 pipeline（AFNI、ANTs、FreeSurfer、FSL、MRtrix3 等），分别在给出和不给 protocol 的条件下进行 | 56 个执行任务：单工具、多步骤、组分析和输入有问题的任务；有指导和无说明两种条件成对出现 | 输出在形状、仿射、Dice >= 0.95 和数值容差上与参考文件一致；Claude Opus 5.5 有指导时 0.994，无说明时 0.949 | [卡片](../works/nibench.md) |
+| OWE-Bench | 2026 | 从一个能运行的起始方案出发，改进软件和 ML 产物（8 个软件任务、6 个 ML 任务） | 在 Modal 上运行的 Harbor 任务；预算 4-18 小时；七个任务提供 H100 或 B300 GPU | 先看在隐藏工作负载上的功能正确性，再看效率（时间、大小或指令数） | [卡片](../works/owe-bench.md) |
 
 ## Related Works
 
+- [OWE-Bench](../works/owe-bench.md)
+- [HEP-Ex-Bench](../works/hep-ex-bench.md)
+- [NIBench](../works/nibench.md)
 - [SCI-AGENT-EXAM](../works/sci-agent-exam.md)
+- [Auto-Research Arena](../works/auto-research-arena.md)
 - [AIS-Bench](../works/ais-bench.md)
 - [ScienceIDE](../works/scienceide.md)
 - [HarnessDev](../works/harnessdev.md)

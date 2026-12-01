@@ -50,6 +50,8 @@ Two boundaries matter. Against **Physics**, the test is the object of study rath
 | Astro2Method | 2026 | Choose the better machine-learning method for a published astronomy problem, e.g. which network gives lower error when estimating stellar surface gravity from light curves; topics include stellar astrophysics, galaxy photometric redshift, and high-energy and time-domain astronomy. | 500 binary questions from 346 papers published 2024-01 to 2026-06 (376 Easy, 124 Hard by completeness of the source explanation); five models direct, three under RAG, agent and web-search settings. Per-topic counts are given only in a figure. | Exact match against the source paper's comparison, kept only if the gap is ≥ 2σ or, without uncertainties, ≥ 10% relative improvement; every question human-reviewed. | [→](../works/astro2method.md) |
 | EurekaBench | 2026 | Explain observed properties of galaxies, galaxy environments, gravitational waves, the Milky Way, baryonic feedback, and warm-dark-matter merger trees and populations with mechanisms that respect known astrophysical constraints. | 7 of 26 problems on the CAMELS and DREAMS simulation suites; up to 4 h on one H100; mechanism as prose, code, and experiment log. | Constraint tests gate the score; predictive accuracy on held-out simulation data; insight questions judged by two agentic LLM judges. | [→](../works/eurekabench.md) |
 | Agent4Sci | 2026 | Improve published ML models for transient classification (ATAT), Mars terrain segmentation and cone detection (Mars-Bench), and cosmology regression and prediction (CosmoBench). | 3 of 20 benchmarks (6 tasks); 12 hours on 8 H200 GPUs per run. | Relative improvement over the reproduced published best on a sequestered test set, run by a separate evaluation agent; LLM audit for misconduct. | [→](../works/agent4sci.md) |
+| STEMBench | 2026 | Solar spectropolarimetric inversion — recovering Milne–Eddington atmospheric parameters from Stokes spectra, simulated and real Hinode/SOT-SP — and photometric classification of Type Ia supernovae on PLAsTiCC. | 3 of 12 tasks (10,000 simulated spectra, 2 real rasters, 317 objects); an offline agent submits predictions on withheld splits against a no-domain-knowledge floor and a reimplemented published method. | Field metrics computed host-side: probabilistic parameter recovery with a forward-resynthesis consistency term for the Stokes tasks, classification score for SN Ia; some model's mean exceeds the expert anchor on all three. | [→](../works/stembench.md) |
+| FrontierPhysics | 2026 | End-to-end physics research projects contributed by working physicists from their own research, from proposal to manuscript; astrophysics is one of nine named primary domains. | 6 Astrophysics tasks of 56; the agent gets a PI-style prompt and a proposal, works up to 10 hours in a sandbox, and returns computed artifacts and a `paper.pdf`. | Deterministic verifier tests plus agentic grading (GPT-5.6 Sol) against expert-written rubrics whose blocker items gate a pass; contributors' own manuscripts score 96.2% under the rubrics. | [→](../works/frontierphysics.md) |
 
 ## Capability Matrix
 
@@ -108,6 +110,7 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | AI's Capability in Assisting Scientific Research I: Literature Review | COS, GAL, GW | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | ◐ | **2.5** | ✔ | ✘ | ✔ | 2 | 0 | 4 | **8** |
 | VESTA / DAWN | STEL, GW | ✘ | ◐ | ✘ | ✔ | ✘ | ✘ | ✔ | **2.5** | ◐ | ✘ | ✔ | 3 | 2 | 1 | **7.5** |
 | First head-to-head comparison of agentic AI applied to the analysis of simulated data of the Einstein Telescope | GW | ? | ✘ | ✔ | ◐ | ✘ | ✘ | ✔ | **2.5** | ✘ | ✘ | ◐ | 3 | 0 | 4 | **7.5** |
+| FrontierPhysics | GEN | ? | ◐ | ◐ | ? | ◐ | ? | ✔ | **2.5** | ◐ | ✔ | ◐ | 2 | 0 | 3 | **7** |
 | ScienceBoard | CEL | ? | ✘ | ✘ | ✔ | ✘ | ◐ | ✔ | **2.5** | ✘ | ✘ | ✘ | 3 | ? | 2 | **5** |
 | gammapyGPT | HEA | ✘ | ✘ | ◐ | ✘ | ✘ | ✔ | ✔ | **2.5** | ✘ | ✘ | ✘ | 3 | 0 | 1 | **4** |
 | Enhancing Agentic Autonomous Scientific Discovery with Vision-Language Model Capabilities | COS, ACHEM | ? | ◐ | ✘ | ✔ | ✘ | ✘ | ✔ | **2.5** | ✘ | ◐ | ✔ | 0 | 0 | 1 | **2.5** |
@@ -124,6 +127,7 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | AgentActionBench | GEN | ? | ✘ | ? | ? | ✔ | ? | ✔ | **2** | ◐ | ◐ | ? | 0 | ? | 3 | **4** |
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ✘ | ✘ | ? | ✔ | **2** | ✘ | ✘ | ✘ | 3 | ? | 0 | **3** |
 | CosmoPaperQA | COS | ◐ | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | **1.5** | ✘ | ✘ | ✘ | 3 | 2 | 2 | **7** |
+| STEMBench | STEL, TD | ✘ | ✘ | ✘ | ? | ✘ | ◐ | ✔ | **1.5** | ◐ | ✘ | ◐ | 3 | 0 | 3 | **7** |
 | AstroMLab 1 | GEN | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | **1** | ✘ | ✘ | ✘ | 3 | 3 | 3 | **9** |
 | gwBenchmarks | GW | ? | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ◐ | ✘ | ✘ | 3 | 0 | 3 | **6.5** |
 | SciVQR | GEN | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | **1** | ✘ | ✔ | ✘ | 2 | ? | 3 | **6** |
@@ -136,9 +140,11 @@ Repository note: a suite-wide total does not establish this domain’s item coun
 
 ## Related Works
 
+- [FrontierPhysics](../works/frontierphysics.md)
 - [Astro2Method](../works/astro2method.md)
 - [Agent4Sci](../works/agent4sci.md)
 - [EurekaBench](../works/eurekabench.md)
+- [STEMBench](../works/stembench.md)
 - [AI's Capability in Assisting Scientific Research II: Project Planning and Proposal Evaluation](../works/ai-assisting-research-ii-project-planning.md)
 - [AI's Capability in Assisting Scientific Research I: Literature Review](../works/ai-assisting-research-i-literature-review.md)
 - [Imaging-101](../works/imaging-101.md)

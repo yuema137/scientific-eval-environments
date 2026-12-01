@@ -6,9 +6,37 @@ Sorted by `First appeared`, newest first; titles provide a stable tie-breaker wi
 
 | First appeared | Work | Source |
 |---|---|---|
+| 2026-11-29 | [PhysDesignBench](./works/physdesignbench.md) | [arXiv initial submission](https://arxiv.org/abs/2611.40007) |
+| 2026-11-26 | [Harness Tax for GUI Agents](./works/harness-tax.md) | [arXiv initial submission](https://arxiv.org/abs/2611.36377) |
+| 2026-11-25 | [Crucible Bench](./works/crucible-bench.md) | [arXiv initial submission](https://arxiv.org/abs/2611.34254) |
+| 2026-11-24 | [RecurSciBench](./works/recurscibench.md) | [arXiv initial submission](https://arxiv.org/abs/2611.32508) |
+| 2026-11-23 | [Transport-Safe Evaluation of LLM Agents](./works/transport-safe-evaluation.md) | [arXiv initial submission](https://arxiv.org/abs/2611.30742) |
+| 2026-11-23 | [OWE-Bench](./works/owe-bench.md) | [arXiv initial submission](https://arxiv.org/abs/2611.30017) |
+| 2026-11-23 | [Agent Evaluation Without Ground Truth](./works/agent-evaluation-without-ground-truth.md) | [arXiv initial submission](https://arxiv.org/abs/2611.31539) |
+| 2026-11-22 | [Beyond Accuracy: Hypothesis-Driven Experiment Planning](./works/beyond-accuracy-experiment-planning.md) | [arXiv initial submission](https://arxiv.org/abs/2611.29467) |
+| 2026-11-20 | [CoEvoBench](./works/coevobench.md) | [arXiv initial submission](https://arxiv.org/abs/2611.27116) |
+| 2026-11-19 | [TwinLab-Bench](./works/twinlab-bench.md) | [arXiv initial submission](https://arxiv.org/abs/2611.26248) |
+| 2026-11-19 | [HEP-Ex-Bench](./works/hep-ex-bench.md) | [Official repository release](https://github.com/hep-ex-bench/hep-ex-bench) |
+| 2026-11-18 | [Openhagen Worlds](./works/openhagen-worlds.md) | [arXiv initial submission](https://arxiv.org/abs/2611.24711) |
+| 2026-11-17 | [SciWorkBench](./works/sciworkbench.md) | [arXiv initial submission](https://arxiv.org/abs/2611.22490) |
+| 2026-11-16 | [SciResearch-Eval](./works/sciresearch-eval.md) | [arXiv initial submission](https://arxiv.org/abs/2611.21541) |
+| 2026-11-13 | [Verification Transport](./works/verification-transport.md) | [arXiv initial submission](https://arxiv.org/abs/2611.18471) |
+| 2026-11-11 | [NIBench](./works/nibench.md) | [arXiv initial submission](https://arxiv.org/abs/2611.15831) |
+| 2026-11-10 | [ARE-bench](./works/are-bench.md) | [arXiv initial submission](https://arxiv.org/abs/2611.14364) |
+| 2026-11-10 | [Agent Benchmarks Stop Ranking Before They Run Out of Tasks](./works/agent-benchmarks-stop-ranking.md) | [arXiv initial submission](https://arxiv.org/abs/2611.13541) |
+| 2026-11-07 | [TrialAgentBench](./works/trialagentbench.md) | [Official repository release commit (TrialAgentBench 1.1.0)](https://github.com/BradSegal/TrialAgentBench/commit/59e101a) |
+| 2026-11-07 | [DFT-Agent Bench](./works/dft-agent-bench.md) | [arXiv initial submission](https://arxiv.org/abs/2611.10629) |
+| 2026-11-04 | [FrontierPhysics](./works/frontierphysics.md) | [arXiv initial submission](https://arxiv.org/abs/2611.06910) |
+| 2026-10-31 | [Unsatz](./works/unsatz.md) | [arXiv initial submission](https://arxiv.org/abs/2611.03713v1) |
+| 2026-10-30 | [What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks?](./works/what-are-llm-agents-actually-learning-on-low-budge.md) | [arXiv initial submission](https://arxiv.org/abs/2611.08522) |
+| 2026-10-30 | [q-devBench](./works/q-devbench.md) | [arXiv initial submission](https://arxiv.org/abs/2610.41717) |
+| 2026-10-29 | [PaperBenchX](./works/paperbenchx.md) | [arXiv initial submission](https://arxiv.org/abs/2610.39744) |
+| 2026-10-27 | [Identity or Evidence?](./works/identity-or-evidence.md) | [arXiv initial submission](https://arxiv.org/abs/2610.36510) |
+| 2026-10-27 | [EvalAlloc](./works/evalalloc.md) | [arXiv initial submission](https://arxiv.org/abs/2610.37276) |
 | 2026-10-26 | [SlowLab](./works/slowlab.md) | [arXiv initial submission](https://arxiv.org/abs/2610.34644) |
 | 2026-10-26 | [RobotAgentBench](./works/robotagentbench.md) | [arXiv initial submission](https://arxiv.org/abs/2610.34649) |
 | 2026-10-26 | [Labference](./works/labference.md) | [arXiv initial submission](https://arxiv.org/abs/2610.35252) |
+| 2026-10-26 | [DEPTH: Measuring and Synthesizing Depth in Terminal Tasks](./works/depth-terminal-tasks.md) | [Official repository release](https://github.com/AlanRosston/Depth) |
 | 2026-10-25 | [AgentProofBench](./works/agentproofbench.md) | [arXiv initial submission](https://arxiv.org/abs/2610.34634) |
 | 2026-10-24 | [AlphaIdeaBench](./works/alphaideabench.md) | [arXiv initial submission](https://arxiv.org/abs/2610.33644) |
 | 2026-10-23 | [SCI-AGENT-EXAM](./works/sci-agent-exam.md) | [arXiv initial submission](https://arxiv.org/abs/2610.32441) |
@@ -19,6 +47,7 @@ Sorted by `First appeared`, newest first; titles provide a stable tie-breaker wi
 | 2026-10-19 | [PhysRSI-eval](./works/physrsi-eval.md) | [arXiv initial submission](https://arxiv.org/abs/2610.26848) |
 | 2026-10-15 | [SciΠvot](./works/scipivot.md) | [arXiv initial submission](https://arxiv.org/abs/2610.21082) |
 | 2026-10-15 | [PhysClosureBench](./works/physclosurebench.md) | [arXiv initial submission](https://arxiv.org/abs/2610.21767) |
+| 2026-10-15 | [Benchmarks' Last Exam](./works/benchmarks-last-exam.md) | [Project report list (GDP.pdf Review Report, earliest dated report)](https://benchmarks-last-exam.com/benchmarks/) |
 | 2026-10-13 | [Into the Unknown](./works/into-the-unknown.md) | [arXiv initial submission](https://arxiv.org/abs/2610.19159) |
 | 2026-10-13 | [Autonomous Science Bench](./works/autonomous-science-bench.md) | [arXiv initial submission](https://arxiv.org/abs/2610.18449) |
 | 2026-10-09 | [EmbodiedCLBench](./works/embodiedclbench.md) | [arXiv initial submission](https://arxiv.org/abs/2610.13021) |
@@ -31,6 +60,8 @@ Sorted by `First appeared`, newest first; titles provide a stable tie-breaker wi
 | 2026-09-29 | [Predictive Credit](./works/predictive-credit.md) | [arXiv initial submission](https://arxiv.org/abs/2610.00314) |
 | 2026-09-29 | [EngiWorld](./works/engiworld.md) | [arXiv initial submission](https://arxiv.org/abs/2609.37686) |
 | 2026-09-27 | [DISCERN](./works/discern.md) | [arXiv initial submission](https://arxiv.org/abs/2609.33357) |
+| 2026-09-25 | [STEMBench](./works/stembench.md) | [Zenodo dataset release v1](https://zenodo.org/doi/10.5281/zenodo.22960135) |
+| 2026-09-24 | [Auto-Research Arena](./works/auto-research-arena.md) | [Official repository initial commit](https://github.com/Auto-Research-Arena/auto-research-arena/commit/a0dc51c39206c34f1c28e5c10a86bb64d295d53f) |
 | 2026-09-21 | [OSWorld-Pro](./works/osworld-pro.md) | [arXiv initial submission](https://arxiv.org/abs/2609.24890) |
 | 2026-09-18 | [AIS-Bench](./works/ais-bench.md) | [OpenReview submission](https://openreview.net/forum?id=RT78MFtfKQ) |
 | 2026-09-16 | [ScienceIDE](./works/scienceide.md) | [arXiv initial submission](https://arxiv.org/abs/2609.19134) |
@@ -214,6 +245,7 @@ Sorted by `First appeared`, newest first; titles provide a stable tie-breaker wi
 | 2026-03-18 | [VCoT-Bench](./works/vcot-bench.md) | [arXiv initial submission](https://arxiv.org/abs/2603.18334) |
 | 2026-03-15 | [AgentProcessBench](./works/agentprocessbench.md) | [arXiv initial submission](https://arxiv.org/abs/2603.14465) |
 | 2026-03-11 | [SimulCost](./works/simulcost.md) | [arXiv initial submission](https://arxiv.org/abs/2603.20253) |
+| 2026-03-11 | [Benchmarks as Software](./works/benchmarks-as-software.md) | [Terminal-Bench 2.1 task-revision pull request (public diff and discussion)](https://github.com/harbor-framework/terminal-bench-2/pull/53) |
 | 2026-03-09 | [PostTrainBench](./works/posttrainbench.md) | [arXiv initial submission](https://arxiv.org/abs/2603.08640) |
 | 2026-03-02 | [CeProBench](./works/ceprobench.md) | [arXiv initial submission](https://arxiv.org/abs/2603.01654) |
 | 2026-02-25 | [VeRO / VeRO-Bench](./works/vero.md) | [arXiv initial submission](https://arxiv.org/abs/2602.22480) |

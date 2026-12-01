@@ -39,6 +39,8 @@ Evaluator 把一次 agent run 变成分数、排名或 reward。它可以是确�
 
 [AgentAbstain](../works/agentabstain.md) 在 200 条由三位标注者标注的回答上检验它的弃权 judge（Fleiss' κ = 0.865）。Judge 与人工多数意见不一致的有 4 条，全部是假阳性；对操作类任务，还要求一个确定性的 commit-tool 检查也给出相同结论。[AIS-Bench](../works/ais-bench.md) 在比较构思、实现和撰写三个阶段之前，先用留出的人工判断验证各阶段指标里依赖 judge 的部分。
 
+另有两项新增工作关心的是：judge 读的内容变了以后，原先的验证还算不算数。[Transport-Safe Evaluation of LLM Agents](../works/transport-safe-evaluation.md)分析了一种常见的修正做法：用一个校准集上测出的 sensitivity 和 specificity，去修正每个 agent 被 judge 判出的成功率。如果 judge 的错误率随 trajectory 特征（例如长度或工具调用次数）变化，trajectory 不同的 agent 就会拿到有偏的修正；论文推导出了这种偏差在什么条件下会让排名倒转。在它的半合成 benchmark 里，这种单一数值的修正在 250 次重复中一次也没能恢复完整排名；而随机抽样的人工审核配合 AIPW，偏差保持在 0.003 以下。真实 agent 配在线 judge 的情况没有测。[Verification Transport](../works/verification-transport.md)把每次执行冻结，只改 verifier 看到的视图。在原始 trajectory 上判对的结论，换成宏步骤抽象的视图后有 31.0% 变错或给不出结论，换成委托视图后是 30.9%；把来源信息补回去，这些失败里有 85.5% 能恢复。[Benchmarks' Last Exam](../works/benchmarks-last-exam.md)把 grader 当作每个任务三个组成部分之一来审查，发现确认的缺陷大多是让合规的解法拿不到分，而不是放过捷径。
+
 ## 方法对比
 
 | Work | 被检验的 evaluator | Ground truth | 可靠性信号 | 下游验证 |
@@ -69,6 +71,9 @@ Evaluator 把一次 agent run 变成分数、排名或 reward。它可以是确�
 | [What Process Evaluation of Coding Agents Actually Measures](../works/coding-agent-process-evaluation-levels.md) | 判断步骤重要性的全 trace LLM judge（gpt-5.5、qwen3.6-plus、qwen3-coder-plus） | 基于重放的步骤效应估计（SCAE）；是否触及 gold 文件 | 展示后续步骤时，70 个 episode 中有 59 个判定后移；选中触及 gold 文件的步骤的比例为 0.900，baseline 为 0.413 | 得出结论：过程 judge 跟踪的是语义相关性，而不是经过证实的因果贡献 |
 | [AgentAbstain](../works/agentabstain.md) | 读取最终回答的 GPT-5.4 弃权 judge，配合确定性的 commit-tool 检查 | 三位标注者标注的 200 条回答 | 标注者之间 Fleiss' κ = 0.865；judge 与多数意见在 200 条中有 4 条不一致（全部为假阳性） | 对 17 个模型做成对 accuracy 打分 |
 | [AIS-Bench](../works/ais-bench.md) | 构思、实现和撰写各阶段指标中依赖 judge 的部分 | 留出的人工判断 | 一致性统计 TODO(reference) | 比较 13 个 AI Scientist 系统在各阶段的表现 |
+| [Benchmarks' Last Exam](../works/benchmarks-last-exam.md) | 任务的 grader（测试脚本和 rubric judge），对照 prompt 和环境检查 | 审查者对八个 benchmark 中 749 个任务的结论 | Accepted / Doubtful / Refused 的比例；确认缺陷的失败方向 | 评分架构能预测有效性和失败方向；没有测排名变化 |
+| [Transport-Safe Evaluation of LLM Agents](../works/transport-safe-evaluation.md) | Sensitivity 和 specificity 随 trajectory 协变量变化的 LLM judge | 校准样本和随机审核样本上的专家成功标签 | 直接套用到其他 agent 上的 Rogan–Gladen 修正的精确偏差，以及排名倒转的条件 | 半合成实验：单一数值修正的最大偏差 0.245，250 次重复中 0 次恢复完整排名；经审核的 AIPW 偏差 < 0.003 |
+| [Verification Transport](../works/verification-transport.md) | 四种验证协议下的七个 LLM verifier backbone | 来自四个 benchmark 的 2,203 次冻结执行的 ground truth | 迁移失败率 31.0%（宏步骤抽象）和 30.9%（委托）；补回来源信息后恢复 85.5% | 把错误结论和覆盖损失分开；更谨慎的协议因为弃权丢掉的结论更多 |
 
 ## 还没解决的问题
 
@@ -80,9 +85,12 @@ Evaluator 把一次 agent run 变成分数、排名或 reward。它可以是确�
 
 ## 相关工作
 
+- [Transport-Safe Evaluation of LLM Agents](../works/transport-safe-evaluation.md)
+- [Verification Transport](../works/verification-transport.md)
 - [AgentProofBench](../works/agentproofbench.md)
 - [AlphaIdeaBench](../works/alphaideabench.md)
 - [QFT-Bench](../works/qft-bench.md)
+- [Benchmarks' Last Exam](../works/benchmarks-last-exam.md)
 - [Into the Unknown](../works/into-the-unknown.md)
 - [EvalResearchBench](../works/evalresearchbench.md)
 - [SimuVerity](../works/simuverity.md)

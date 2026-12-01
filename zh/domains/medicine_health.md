@@ -37,6 +37,11 @@
 | [AgentActionBench](../works/agentactionbench.md) | 2026 | 复现Medicine & Health的已发表实验 | 从论文重建代码并执行；属于 30 篇 AI4Science 论文的一部分；未报告本领域数量 | 模型依据读取、写入及命令输出记录判断各阶段 rubric | [AgentActionBench](../works/agentactionbench.md) |
 | AutoSciBench | 2026 | 以 MedCTA 为种子生成的临床影像题。 | 每个生成器 50 题；十个求解模型。 | 单个参考答案；种子 benchmark 由 LLM 评估器打分；任务质量由 LLM judge 评分。 | [→](../works/autoscibench.md) |
 | OSWorld-Science | 2026 | 在 QuPath 里分析病理切片，在 Weasis 和 3D Slicer 里查看医学影像。 | 146 个任务中的 26 个（QuPath 23 个）；GUI 或 CLI 操作。 | 任务专属评测器检查保存下来的软件状态和文件；结果做精确匹配或按容差判断，可得部分分；不用 judge。 | [→](../works/osworld-science.md) |
+| Identity or Evidence? | 2026 | agent 预测药物靶点的临床结果（一个完成了 II 期的项目是否继续往后推进）时，依据的是所给的人类遗传学证据，还是对题目里点名的基因和适应症的记忆。 | 审计，不新增任务：286 个靶点–适应症实例（286 个基因、183 个适应症），以成对 prompt 运行，分别保留或遮蔽身份信息，并保留、删除、替换或隐去证据；另加一个无证据的记忆探针。 | 对照记录的项目结果算准确率：原始题面为 0.783，遮蔽身份后为 0.531（多数类 baseline 为 0.521），只给名称时为 0.836。 | [→](../works/identity-or-evidence.md) |
+| NIBench | 2026 | 临床神经影像：用标准工具生态处理结构、弥散和功能 MRI 以及 PET，并根据未经筛选的 ADNI 队列表格判断已发表的阿尔茨海默病结论。 | 56 个执行任务（单工具、多步流水线、组分析、输入有问题），每个分别在给定 protocol 和不给 protocol 两种条件下运行；一个 28/28 的skill 演化划分；以及来自三项已发表阿尔茨海默病研究的 36 条结论，基于 5,029 名参与者的 ADNI 表格；19 个模型。 | 确定性评分器，不用语言模型（形状和仿射变换一致、mask Dice ≥ 0.95、数值容差）；结论题按三方面打分：与专家参考分析的结论是否一致（两个主要模型都是 73.1%）、证据能否复现、分析路线是否合理。 | [→](../works/nibench.md) |
+| TrialAgentBench | 2026 | 临床试验分析与药物开发：从杂乱的试验记录中估计治疗效应，并在预算和时间限制下推进多期药物研发项目；试验是仿真的，真实效应在产生任何数据之前就已固定。 | 约 3,500 个公开任务，包括 420 个 TrialEval 分析（17 个临床问题、21 个场景、五个上下文层级）和 384 个项目上的 3,072 个 TrialDev 任务；另有 68 个保留任务；TrialEval 评测 24 个模型，TrialDev 评测 10 个。 | 保存下来的分析代码在 30 个重复试验上重新运行，以标准误为单位计算与真实效应的误差（最佳为 0.93，考虑数据生成过程的分析为 0.90）；TrialDev 按项目的货币价值占 oracle 的比例打分（最佳为 48%，基于规则的开发者为 58%）。 | [→](../works/trialagentbench.md) |
+| TwinLab-Bench | 2026 | 面对一份按时间截断的真实实验记录，决定该做哪些实验。这里是一个覆盖物理、生命和工程科学的 52 任务套件中的医学部分。 | 52 个任务中有 4 个属于医学；agent 在预算内向 TwinLab agent 提交实验请求，后者根据记录和基于这个实验室数据的计算器作答，最后 agent 交一份报告。 | 视觉语言模型 judge 对照隐藏的截断后结果给最终报告打分，rubric 中的核心条目决定能否得分（漏掉一个核心条目就得 0 分）；报告了 judge 的可重复性和 judge 之间的一致性（Cohen's κ = 0.83）。 | [→](../works/twinlab-bench.md) |
+| What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks? | 2026 | 药物发现中的分子优化：低预算 LLM agent 在性质 oracle（PMO）和基于对接的先导优化 benchmark 上的得分，到底来自 oracle 反馈，还是来自可检索到的任务身份和已知活性化合物。 | 全部 23 个 PMO 任务，每个 50 次 oracle 调用，分五种 prompt 信息条件；另加 ProteinLeadOpt-50：10 个蛋白靶点上的 50 组（靶点，起始分子），每组 30 次 AutoDock Vina 调用。 | oracle 分数：PMO 的 top-1 AUC 之和（完整信息为 14.44，完全遮蔽为 4.85；一个不用 LLM 的检索方案能到 12.16），以及对接 + QED 综合分，与一个每次只改一处的随机游走下限比较。 | [→](../works/what-are-llm-agents-actually-learning-on-low-budge.md) |
 
 ## Capability Matrix
 
@@ -82,6 +87,8 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | CORE-Bench | GEN | ✘ | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ | **5** | ✘ | ✘ | ✘ | 3 | 1 | 3 | **7** |
 | Imaging-101 | IMG | ? | ◐ | ◐ | ✔ | ✔ | ✔ | ✔ | **5** | ◐ | ✔ | ✘ | 2 | ? | 3 | **6.5** |
+| NIBench | IMG, BSTAT | ✘ | ◐ | ◐ | ✔ | ◐ | ✔ | ✔ | **4.5** | ◐ | ◐ | ? | 2 | 1 | 4 | **8** |
+| TwinLab-Bench | GEN | ? | ◐ | ✔ | ? | ✔ | ✔ | ✔ | **4.5** | ? | ✔ | ◐ | 1 | 0 | 4 | **6.5** |
 | AgentClinic | CLIN, EHR | ✔ | ✔ | ✘ | ◐ | ✘ | ✔ | ✔ | **4.5** | ✘ | ✘ | ✘ | 0 | 3 | 3 | **6** |
 | MedBrowseComp | PHARM, HPOL | ✔ | ✘ | ◐ | ◐ | ✘ | ✔ | ✔ | **4** | ✘ | ✘ | ✔ | 1 | 3 | 3 | **8** |
 | OSWorld-Science | IMG | ◐ | ✘ | ✔ | ✔ | ✘ | ◐ | ✔ | **4** | ? | ✘ | ◐ | 3 | 1 | 3 | **7.5** |
@@ -93,6 +100,7 @@
 | SciVisAgentBench | IMG | ? | ✘ | ◐ | ✔ | ✘ | ✔ | ✔ | **3.5** | ✘ | ✘ | ✘ | 2 | ? | 1 | **3** |
 | MetaSyn | EPI | ✘ | ◐ | ✘ | ✘ | ✔ | ✔ | ◐ | **3** | ◐ | ✘ | ◐ | 2 | 2 | 3 | **8** |
 | MedAgentGym | EHR, BMOD | ? | ✘ | ◐ | ✘ | ✘ | ✔ | ✔ | **2.5** | ? | ✘ | ✔ | 3 | 3 | 4 | **11** |
+| TrialAgentBench | BSTAT, PHARM | ✘ | ◐ | ✔ | ✘ | ✘ | ✘ | ✔ | **2.5** | ◐ | ✘ | ✔ | 3 | 3 | 3 | **10.5** |
 | Agents Catching Agents | CLIN, IMG | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ◐ | **2.5** | ✘ | ✘ | ✘ | 3 | 2 | 4 | **9** |
 | Fisher-R1 / P-Bench | BSTAT | ✘ | ✘ | ✘ | ✘ | ◐ | ✔ | ✔ | **2.5** | ◐ | ✘ | ✔ | 3 | ? | 2 | **6.5** |
 | MolClaw | DRUG | ? | ◐ | ✘ | ✘ | ✘ | ◐ | ✔ | **2** | ✘ | ✔ | ✘ | 2 | 2 | 3 | **8** |
@@ -102,7 +110,9 @@
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ✘ | ✘ | ? | ✔ | **2** | ✘ | ✘ | ✘ | 3 | ? | 0 | **3** |
 | AutoSciBench | IMG | ? | ✘ | ? | ✔ | ✘ | ? | ✔ | **2** | ? | ✘ | ✔ | ? | 1 | 1 | **3** |
 | BiomedSQL | PHARM | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ◐ | **1.5** | ✔ | ✘ | ✘ | 2 | 2 | 4 | **9** |
+| What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks? | DRUG | ? | ✘ | ◐ | ? | ✘ | ✘ | ✔ | **1.5** | ? | ✘ | ✔ | 3 | 1 | 4 | **9** |
 | MedHELM | CLIN, EHR, HPOL | ? | ✘ | ◐ | ✘ | ✘ | ✔ | ✘ | **1.5** | ✘ | ✔ | ◐ | 2 | 2 | 1 | **6.5** |
+| Identity or Evidence? | PHARM | ✘ | ✘ | ? | ✘ | ✘ | ✔ | ? | **1** | ? | ✘ | ✔ | 3 | 2 | 4 | **10** |
 | MiraMind | PSY | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | **1** | ✘ | ✔ | ◐ | 2 | 2 | 3 | **8.5** |
 | RubricsTree | PH, CLIN | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | **1** | ✘ | ✔ | ✘ | 1 | 2 | 3 | **7** |
 | AgentIdeaBench | GEN | ◐ | ✘ | ✘ | ✘ | ✘ | ✘ | ◐ | **1** | ◐ | ✔ | ◐ | 0 | 0 | 4 | **6** |
@@ -114,6 +124,11 @@ Repository note: AutoResearchEval 的数量按论文原始领域标签统计。�
 
 ## Related Works
 
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [NIBench](../works/nibench.md)
+- [TrialAgentBench](../works/trialagentbench.md)
+- [What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks?](../works/what-are-llm-agents-actually-learning-on-low-budge.md)
+- [Identity or Evidence?](../works/identity-or-evidence.md)
 - [AutoSciBench](../works/autoscibench.md)
 - [OSWorld-Science](../works/osworld-science.md)
 - [AgentIdeaBench](../works/agentideabench.md)

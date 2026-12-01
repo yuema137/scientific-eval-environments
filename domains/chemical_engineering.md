@@ -22,6 +22,7 @@ Chemical process engineering — the design, simulation, optimization, operation
 | PEOA | 2024 | Chemical and process engineering problem-solving: mass and energy balances, thermodynamics, heat transfer, reaction kinetics, fluid mechanics, separation processes, and process control. | Two datasets compiled from scholarly sources under a 70/15/15 split — ChemProc (7,000+ chemical-engineering QA pairs) and the supporting MathComp (8,500+ modeling and numerical-methods pairs) — each item solved as a multi-step tool-integrated trajectory. | Stage-decomposed tool-learning scoring: task planning against gold-standard plans, tool selection by Recall@K / NDCG@K / COMP@K against a ground-truth tool set, tool calling by parameter-extraction correctness and error handling, and response generation by BLEU, ROUGE-L, and exact match. | [→](../works/peoa.md) |
 | Using Large Language Models for Solving Thermodynamic Problems | 2025 | Chemical-engineering thermodynamics: closed and open systems, single and multi-step changes of state, cyclic processes, and processes involving liquids as well as gases. | 22 purpose-written problems (13 simple, 9 advanced), each fully specified in text with a unique numerical solution and presented three times to each of five models. | Trained human experts grade in the manner of academic exam marking, awarding 0.5 points per correctly executed solution step (stated uncertainty typically ±0.5), with means reported separately for the simple and advanced subsets and consistency measured across repetitions. | [→](../works/llm-thermodynamics.md) |
 | ERI Benchmark | 2026 | Chemical engineering as one of nine covered fields, with six subdomains: mass and energy balances, chemical thermodynamics, reaction engineering, separation processes, process control, and transport phenomena. | 57,750 instruction–response records generated over a controlled field × subdomain × intent × difficulty cross-product (1,155 cells, 50 pairs per cell); the chemical-engineering slice covers 126 cells, roughly 6,300 records, and is scored separately. | Automatic checks for refusals, missing final answers, and machine-parsable constraint violations, beneath rubric scoring by a three-provider judge panel (Claude Haiku 4.5, GPT-4.1 Mini, Mistral Small 3) averaged per item, with means reported per field. | [→](../works/eri-benchmark.md) |
+| TwinLab-Bench | 2026 | Decide which experiments to run against a time-cut real lab record in chemical engineering, reaching the conclusion recorded after the cut. | 1 of 52 tasks; experiment requests answered by a TwinLab agent running calculators on the lab's data, under a budget in lab units. | Vision-language-model judge scores the report against a rubric with gating core items, against the hidden post-cut results; repeated and cross-judge agreement reported (κ = 0.83). | [→](../works/twinlab-bench.md) |
 
 ## Capability Matrix
 
@@ -65,6 +66,7 @@ Three cautions. A `?` costs exactly what a `✘` costs, so both scores are floor
 For multi-domain suites the row describes this domain's slice, as in the Comparison table.
 | Work | Domain | Net | E2E | Cost | MM | Repro | Real | Inter | Cov | Human | Rubric | Contam | Verif | Scale | Fail | Rig |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TwinLab-Bench | GEN | ? | ◐ | ✔ | ? | ✔ | ✔ | ✔ | **4.5** | ? | ✔ | ◐ | 1 | 0 | 4 | **6.5** |
 | CeProBench | FLOW, OPT, DES | ✔ | ✘ | ◐ | ✔ | ✘ | ◐ | ◐ | **3.5** | ✘ | ✔ | ✘ | 2 | 2 | 2 | **7** |
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ? | ◐ | ◐ | ✔ | **3** | ✘ | ✘ | ✔ | 3 | ? | 0 | **4** |
 | Can Large Language Models Automate the HAZOP Process Without Human Intervention? | SAFE | ✘ | ✘ | ✔ | ✔ | ✘ | ◐ | ✘ | **2.5** | ◐ | ✘ | ✘ | 2 | 0 | 3 | **5.5** |
@@ -82,6 +84,7 @@ Repository note: a suite-wide total does not establish this domain’s item coun
 
 ## Related Works
 
+- [TwinLab-Bench](../works/twinlab-bench.md)
 - [CRAFTS](../works/crafts.md)
 - [A Tutorial on Autonomous Fault-Tolerant Control Using Knowledge-Grounded LLM Agents](../works/ctrl-alt-recover.md)
 - [Autonomous Action Execution (AAE) Framework](../works/aae-framework.md)

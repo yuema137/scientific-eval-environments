@@ -58,6 +58,15 @@
 | OSWorld-Science | 2026 | 在 ChemDraw 里画分子结构，在 ASKCOS 里做逆合成规划，都要通过软件界面完成。 | 146 个任务中的 43 个（ChemDraw 21、ASKCOS 21）；评测 12 个视觉语言模型，最好的模型在本领域约 44%。 | 任务专属评测器检查保存下来的软件状态和文件；结果做精确匹配或按容差判断，可得部分分；不用 judge。 | [→](../works/osworld-science.md) |
 | Agent4Sci | 2026 | 改进已发表的 ML 模型：混合物的气味相似度、燃料辛烷值和聚合物电导率（CheMixHub），以及根据质谱检索分子（MassSpecGym）。 | 20 个 benchmark 中的 2 个（4 个任务）；8 块 H200、12 小时。 | 由独立的评测 agent 在封存测试集上计算相对于复现出的已发表最佳结果的提升；LLM 审查作弊。 | [→](../works/agent4sci.md) |
 | Autonomous Science Bench | 2026 | 在已发表的化学实验数据上，按预算做闭环发现：为一个丙烯 campaign 和一个 Suzuki 偶联 campaign 找出 hit，并学出预测模型。 | 6 个 campaign 中的 2 个：Propylene 用 digital twin（3 轮 × 20，设计池 736 个），Suzuki 回放已记录的测量（4 × 48，设计池 2,764 个）；agent 通过实验室 CLI 下单每批实验，并提交一个在沙箱中运行的 `predict(design)` 函数。 | 两道确定性门槛，必须都过：discovery（Propylene 要求 ≥7 个 hit；Suzuki 要求 ≥32 个突出结果）和 learning（在 244 和 1,844 个留出设计上 NDCG@20 ≥ 0.52、NDCG@100 ≥ 0.37）。 | [→](../works/autonomous-science-bench.md) |
+| Beyond Accuracy: Hypothesis-Driven Experiment Planning | 2026 | 通过五轮带噪声的实验，选择底物、催化剂和产物的初始浓度，找出 20 个候选催化动力学机理（M1–M20）中是哪一个生成了隐藏的反应体系。 | 200 个仿真反应体系（COPASI），每个最多五轮；在 40 个体系的子集上做推理分析；十个 LLM agent 与拉丁超立方和贝叶斯优化 baseline 对比。 | 确定性评分：对所有候选机理重新拟合后，真实机理的负对数似然最低的概率；四步推理探针由多个 LLM 交叉评判，并在 60 条 trace上与两位化学专家的判断核对。 | [→](../works/beyond-accuracy-experiment-planning.md) |
+| Crucible Bench | 2026 | 在 design-make-test-analyze 循环中使用真实的化学工具：带约束的分子设计、逆合成、反应条件与产率、从实验步骤到自动化 protocol、有预算的反应优化、量子化学和分子动力学模拟、结构解析和仪器数据分析。 | 12 个任务族共 1,078 个测试任务，取自 18 个已发表数据集；ReAct agent 每个任务调用 10–100 次工具，工具来自七个 MCP 工具服务器（75 个领域工具）；14 个模型，分别在有工具和无工具条件下评测。 | 每个任务族都有在 sandbox 中运行的确定性评分器（能量误差 ≤ 1.0 kcal/mol、InChIKey 连接关系匹配、与专利路线匹配、产率误差在 10 个百分点以内、Opentrons/PyLabRobot 可执行性、按随机搜索归一化的产率）；不用 LLM judge。 | [→](../works/crucible-bench.md) |
+| Openhagen Worlds | 2026 | 在程序化生成的化学世界里做实验推理：结构解析、滴定平衡、动力学、工艺设计、色谱方法、电化学机理，以及反应网络发现。 | ChemistryWorld 的任务族（正文说五个，图中列了六个）加上反应网络发现世界，每个都有 3 个核心难度级别，每级 24 个保留的最终实例；agent 在预算内做实验，最后提交一个答案。 | 确定性 verifier 对照隐藏的真值打分（精确匹配或公布的容差）；每个难度级别都经过校准，保证脚本化的 oracle 能做对，而朴素 policy 和走捷径的 policy做不对。 | [→](../works/openhagen-worlds.md) |
+| PaperBenchX | 2026 | 用领域自己的仿真器或软件栈，复现一篇已发表计算化学论文中的一个关键实验。 | 93 个由专家构建的论文复现任务中的 8 个；agent 修改一份带 `reproduce.sh` 的起始提交，时限中位数为 7 小时。 | 断网重新运行后，先做确定性检查（schema、单位、有限值、容差），再由 GPT-5.6-sol judge 按隐藏的专家 rubric 打分；R > 0.9 才算完整复现。 | [→](../works/paperbenchx.md) |
+| RecurSciBench | 2026 | 从原始科学数据集构建的数据驱动化学建模与分析任务，用来检验一个自我改进的研究 agent 演化出的状态能否迁移到保留任务上。 | 9 个化学演化任务族（18 个相互关联的建模和分析任务）和 5 个保留的化学建模任务；四个基于 GLM-5.3-Flash 的自我改进系统，每次运行限时六小时。 | 在保留目标上计算提交结果的指标，对照一个经执行验证的参考解归一化（参考解 = 0.5，最优 = 1）；演化提升是按任务成对比较相对初始状态的变化。 | [→](../works/recurscibench.md) |
+| SciWorkBench | 2026 | 把真实的化学或材料分析从原始数据一路做到站得住的结论，例如判断哪个候选模型能解释 RuO2 上酸性析氧反应中的稳定性差异，或者做一个 PCET HEOM 模拟。 | 98 个任务中的化学/材料组，任务来自同行评审研究或私有的专家项目（各领域题数只在图中给出）；离线 Docker，每个任务交出脚本、图和一份报告；13 个模型与 harness 组合的 agent。 | 由 Codex/GPT-5.6 Sol evaluator 按专家撰写的 rubric 给匿名化的 trajectory打分；没有报告 evaluator 与人类的一致性。化学/材料组最高分为 67.59。 | [→](../works/sciworkbench.md) |
+| TwinLab-Bench | 2026 | 面对一份按时间截断的真实实验记录，决定该做哪些化学实验，并得出截断之后记录下来的结论。 | 52 个任务中的 7 个（结论审查、故障排查、研究 campaign）；实验请求由 TwinLab agent 用基于这个实验室数据的计算器作答，预算以实验室单位计。 | 视觉语言模型 judge 对照隐藏的截断后结果，按带核心门槛条目的 rubric 给报告打分；报告了重复评判和跨 judge 的一致性（κ = 0.83）。 | [→](../works/twinlab-bench.md) |
+| Unsatz | 2026 | 针对仿真的化学动力学和反应–扩散体系，构想出隐藏模型的结构形式，而不只是拟合系数。 | 80 个生成世界中的 8 个（动力学 4 个，反应–扩散 4 个）；agent 从固定预算中购买实验，用一种小型建模语言提交程序。 | 确定性评分：系数由 benchmark 拟合，取三组保留条件（超出范围的条件、干预、更长的运行）上最差的归一化 RMSE；E < 0.1 即算解出。 | [→](../works/unsatz.md) |
+| What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks? | 2026 | 在低预算分子优化中，LLM agent 的提升到底来自在线的「提出–打分」循环，还是来自可检索到的任务身份和参考活性化合物。 | 全部 23 个 PMO 任务，每个 50 次 oracle 调用，分五种 prompt 遮蔽条件；另加 ProteinLeadOpt-50（10 个靶点、50 组靶点与起始分子，每组 30 次 AutoDock Vina 调用）。 | 确定性的 oracle 分数：PMO 上为 top-1 AUC 之和，对照一个只靠检索、不用 LLM 的 baseline 和 REINVENT；对接综合分对照一个每次只改一处的随机游走下限。 | [→](../works/what-are-llm-agents-actually-learning-on-low-budge.md) |
 
 ## Capability Matrix
 
@@ -106,6 +115,7 @@
 | Imaging-101 | ANAL, NANO | ? | ◐ | ◐ | ✔ | ✔ | ✔ | ✔ | **5** | ◐ | ✔ | ✘ | 2 | ? | 3 | **6.5** |
 | EurekaBench | ORG | ✔ | ✔ | ✔ | ✘ | ◐ | ✘ | ✔ | **4.5** | ◐ | ✔ | ◐ | 2 | 0 | 3 | **7** |
 | Autonomous Science Bench | ORG | ◐ | ◐ | ✔ | ✘ | ✔ | ◐ | ✔ | **4.5** | ◐ | ✘ | ◐ | 3 | 0 | 3 | **7** |
+| TwinLab-Bench | GEN | ? | ◐ | ✔ | ? | ✔ | ✔ | ✔ | **4.5** | ? | ✔ | ◐ | 1 | 0 | 4 | **6.5** |
 | PhySciBench | GEN | ◐ | ◐ | ◐ | ✔ | ✘ | ✔ | ✔ | **4.5** | ✘ | ✔ | ✘ | 2 | 2 | 1 | **6** |
 | OSWorld-Science | SYN, CHEMINF | ◐ | ✘ | ✔ | ✔ | ✘ | ◐ | ✔ | **4** | ? | ✘ | ◐ | 3 | 1 | 3 | **7.5** |
 | MolQuest | ANAL | ? | ◐ | ✔ | ✘ | ✘ | ✔ | ✔ | **3.5** | ✘ | ✘ | ✔ | 3 | 2 | 3 | **9** |
@@ -114,22 +124,30 @@
 | SciVisAgentBench | MD | ? | ✘ | ◐ | ✔ | ✘ | ✔ | ✔ | **3.5** | ✘ | ✘ | ✘ | 2 | ? | 1 | **3** |
 | SMDD-Bench | MED | ✘ | ✘ | ✔ | ◐ | ✘ | ◐ | ✔ | **3** | ✘ | ✘ | ✔ | 3 | 2 | 2 | **8** |
 | Model Discovery Agent | GEN | ✘ | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ | **3** | ✘ | ✘ | ✘ | 3 | 1 | 4 | **8** |
+| Unsatz | GEN | ✘ | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ | **3** | ? | ✘ | ✔ | 3 | 0 | 4 | **8** |
 | AutoResearchEval | QC, BIOCHEM | ◐ | ✔ | ✘ | ? | ◐ | ? | ✔ | **3** | ◐ | ✔ | ◐ | 1 | 1 | 3 | **7** |
 | MolClaw | MED, MOLDES | ✔ | ◐ | ✘ | ✘ | ✘ | ◐ | ✔ | **3** | ✘ | ✔ | ✘ | 2 | 2 | 2 | **7** |
 | Science Edge Evaluation (SEE) | ANAL | ◐ | ✘ | ✘ | ✔ | ✘ | ✔ | ◐ | **3** | ✘ | ✘ | ◐ | 2 | ? | 4 | **6.5** |
 | DrBencher | BIOCHEM | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | **3** | ✘ | ✘ | ✔ | 3 | 1 | 1 | **6** |
 | CASCADE | CHEMINF, NANO | ✔ | ◐ | ✘ | ✘ | ✘ | ◐ | ✔ | **3** | ✘ | ✘ | ✘ | 3 | ? | 1 | **4** |
+| SciWorkBench | GEN | ✘ | ✘ | ? | ◐ | ◐ | ✔ | ✔ | **3** | ◐ | ✔ | ◐ | 0 | ? | 2 | **4** |
 | ChemCost | SYN | ✘ | ✘ | ◐ | ✘ | ✘ | ✔ | ✔ | **2.5** | ✔ | ✘ | ✘ | 3 | 3 | 4 | **11** |
+| Crucible Bench | MOLDES, SYN, QC, MD, ANAL | ? | ✘ | ◐ | ◐ | ✘ | ◐ | ✔ | **2.5** | ? | ✘ | ? | 3 | 3 | 4 | **10** |
+| Openhagen Worlds | ANAL, ORG | ? | ✔ | ◐ | ? | ✘ | ✘ | ✔ | **2.5** | ◐ | ✘ | ✔ | 3 | 2 | 3 | **9.5** |
 | ChemX | NANO, MED | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ◐ | **2.5** | ✘ | ✘ | ✘ | 3 | 3 | 2 | **8** |
+| RecurSciBench | GEN | ? | ✘ | ◐ | ? | ✘ | ✔ | ✔ | **2.5** | ✘ | ✘ | ◐ | 3 | 1 | 3 | **7.5** |
 | MDArena | MD, BIOCHEM | ✔ | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **2.5** | ◐ | ✔ | ✘ | 2 | 1 | 2 | **6.5** |
 | MOOSE-Chem | GEN | ✘ | ◐ | ✘ | ✘ | ✔ | ✔ | ✘ | **2.5** | ◐ | ◐ | ✔ | 1 | 1 | 2 | **6** |
 | Agent4Sci | CHEMINF, ANAL | ? | ✘ | ✘ | ? | ◐ | ✔ | ✔ | **2.5** | ◐ | ✘ | ◐ | 2 | 0 | 3 | **6** |
 | SCI-AGENT-EXAM | GEN | ✘ | ✘ | ✔ | ✘ | ? | ? | ✔ | **2** | ◐ | ✔ | ◐ | 2 | 1 | 3 | **8** |
+| PaperBenchX | GEN | ? | ✘ | ✘ | ? | ✔ | ✘ | ✔ | **2** | ◐ | ✔ | ◐ | 2 | 0 | 3 | **7** |
 | MaCBench | ANAL, NANO | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ✘ | **2** | ✘ | ✘ | ◐ | 2 | ? | 4 | **6.5** |
 | Into the Unknown | QC | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **2** | ✘ | ✔ | ✔ | 1 | 0 | 3 | **6** |
 | AgentActionBench | GEN | ? | ✘ | ? | ? | ✔ | ? | ✔ | **2** | ◐ | ◐ | ? | 0 | ? | 3 | **4** |
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ✘ | ✘ | ? | ✔ | **2** | ✘ | ✘ | ✘ | 3 | ? | 0 | **3** |
+| Beyond Accuracy: Hypothesis-Driven Experiment Planning | ORG | ? | ✘ | ◐ | ? | ✘ | ✘ | ✔ | **1.5** | ? | ◐ | ✔ | 2 | 2 | 4 | **9.5** |
 | HiSciBench | GEN | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ◐ | **1.5** | ✘ | ✔ | ✘ | 2 | 3 | 3 | **9** |
+| What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks? | MED, MOLDES | ? | ✘ | ◐ | ? | ✘ | ✘ | ✔ | **1.5** | ? | ✘ | ✔ | 3 | 1 | 4 | **9** |
 | MolLangBench | CHEMINF, MOLDES | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | **1** | ✘ | ✘ | ✔ | 3 | 3 | 3 | **10** |
 | ChemCensor / CREED | SYN | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | **1** | ◐ | ✘ | ✔ | 3 | 3 | 2 | **9.5** |
 | MolPuzzle | ANAL, ORG | ✘ | ✘ | ✘ | ✔ | ✘ | ? | ✘ | **1** | ✔ | ✘ | ✘ | 3 | 3 | 2 | **9** |
@@ -156,6 +174,15 @@ Repository note: AutoResearchEval 的数量按论文原始领域标签统计。�
 
 ## Related Works
 
+- [Crucible Bench](../works/crucible-bench.md)
+- [RecurSciBench](../works/recurscibench.md)
+- [Beyond Accuracy: Hypothesis-Driven Experiment Planning](../works/beyond-accuracy-experiment-planning.md)
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [Openhagen Worlds](../works/openhagen-worlds.md)
+- [SciWorkBench](../works/sciworkbench.md)
+- [Unsatz](../works/unsatz.md)
+- [What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks?](../works/what-are-llm-agents-actually-learning-on-low-budge.md)
+- [PaperBenchX](../works/paperbenchx.md)
 - [SCI-AGENT-EXAM](../works/sci-agent-exam.md)
 - [Agent4Sci](../works/agent4sci.md)
 - [Autonomous Science Bench](../works/autonomous-science-bench.md)

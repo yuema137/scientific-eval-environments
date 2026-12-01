@@ -33,6 +33,10 @@ Building and verifying software as engineering: code generation on real reposito
 | [HarnessDev](../works/harnessdev.md) | 2026 | Build and maintain coding-agent execution software | 731 SWE-Pro + 89 Terminal-Bench tasks; Evolution has separate feedback/hidden sets | Native execution checks on repository diffs or final environment state | [HarnessDev](../works/harnessdev.md) |
 | STAIR | 2026 | Repository-level bug repair in Python projects, reusing earlier repair trajectories abstracted into multi-level plan trees. | SWE-bench Verified, 500 instances from 12 repositories; abstraction-level ablation on a 125-instance subset. | Pass@1 against the benchmark's provided tests (81.2% with Lingxi + STAIR on MiniMax M2.5 vs. 74.6% for Lingxi alone). | [→](../works/stair.md) |
 | What Process Evaluation of Coding Agents Actually Measures | 2026 | Which steps of a coding agent's trajectory causally change the outcome when locating the files relevant to a GitHub issue, and what process judges actually track. | 499 file-localization episodes from SWE-bench Verified across 12 Python repositories; 7,616 decision points for action-level analysis and 190 replay-estimated prefixes for step attribution. | Recall over the gold file set from replayed agent continuations; LLM judges audited by hiding versus showing downstream steps (verdict moves later in 59 of 70 episodes). | [→](../works/coding-agent-process-evaluation-levels.md) |
+| Agent Evaluation Without Ground Truth | 2026 | Bound the proportion of correct decisions when a coding agent proposes runtime optimizations to an open-source Python library (NetworkX) and no label says which changes actually helped. | Case study, not a benchmark: two agents each propose up to 50 localized optimizations, applied sequentially; each change is timed for at most 150 measurement pairs. | Sequential e-values from runtime measurements on graphs generated from seeds the agents could not see, giving upper and lower estimators and confidence sets with at least 1 − α coverage; no labels and no judge. | [→](../works/agent-evaluation-without-ground-truth.md) |
+| DEPTH | 2026 | Whether long-horizon Linux terminal tasks — building, configuring and administering installed software packages — actually require long chains of dependent steps, and how to generate tasks that do. | 105 generated tasks (98 with six segments; median 45 turns) from 136 seed environments, evaluated on six models, plus a depth audit of 734 tasks from six existing datasets. | Per-segment checks that query the running system and must fail both before the segment and without its key step; a task is accepted only if its reference solution replays in a fresh offline container; pass@1. | [→](../works/depth-terminal-tasks.md) |
+| Openhagen Worlds | 2026 | Trace debugging: find a hidden fault in a procedurally generated software world through budgeted experiments, then commit an answer. | 1 of 27 families, with 3 core levels of 24 final instances plus frontier rungs; one experiment per turn. | Deterministic verifier against the hidden truth (exact match or published tolerance); a level is admitted only if a scripted oracle succeeds at least 0.75 of the time while naive and shortcut policies stay at or below 0.25 and 0.35. | [→](../works/openhagen-worlds.md) |
+| OWE-Bench | 2026 | Improve a working software artifact so it stays functionally correct and becomes more efficient on workloads the agent never saw. | 8 of 26 tasks are software engineering; 4–18 hours per task (median 8), 8 trials per model. | Functional correctness on hidden workloads, then efficiency (execution time, size or instruction count), normalized between a baseline and a ceiling; no LLM judge. | [→](../works/owe-bench.md) |
 
 ## Capability Matrix
 
@@ -80,7 +84,9 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | DiscoveryBench | REQ, EMP | ? | ◐ | ✘ | ✘ | ✔ | ✔ | ✔ | **3.5** | ◐ | ✘ | ✔ | 1 | 1 | 3 | **6.5** |
 | Long-Horizon-Terminal-Bench | GEN | ? | ✘ | ◐ | ◐ | ◐ | ◐ | ✔ | **3** | ✘ | ✔ | ◐ | 3 | 1 | 3 | **8.5** |
 | FrontierCode | MAINT, TEST | ✔ | ✘ | ✔ | ? | ✘ | ✘ | ✔ | **3** | ◐ | ✔ | ✔ | 2 | 2 | 0 | **6.5** |
+| Openhagen Worlds | MAINT | ? | ✔ | ◐ | ? | ✘ | ✘ | ✔ | **2.5** | ◐ | ✘ | ✔ | 3 | 1 | 3 | **8.5** |
 | AgentLens | TEST, MAINT, HAI | ✔ | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **2.5** | ✘ | ✔ | ◐ | 2 | 1 | 3 | **7.5** |
+| OWE-Bench | MAINT | ◐ | ✘ | ✔ | ? | ✘ | ✘ | ✔ | **2.5** | ✘ | ✘ | ✔ | 3 | 0 | 3 | **7** |
 | HarnessDev | MAINT, TEST | ? | ✘ | ✔ | ? | ✘ | ✘ | ✔ | **2** | ◐ | ✘ | ◐ | 3 | 2 | 4 | **10** |
 | Enconda-bench | CFG | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **2** | ◐ | ✘ | ✔ | 2 | 3 | 3 | **9.5** |
 | LoopsBench | FEAT, PROC | ✘ | ✘ | ◐ | ✘ | ◐ | ✘ | ✔ | **2** | ◐ | ✘ | ✔ | 3 | 2 | 3 | **9.5** |
@@ -91,6 +97,7 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | PTA-IRT | MAINT | ? | ✘ | ✔ | ? | ✘ | ? | ◐ | **1.5** | ? | ✘ | ? | 3 | 3 | 4 | **10** |
 | SWE-Bench ProMax | MAINT | ✘ | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ◐ | ✘ | ✔ | 3 | 2 | 3 | **9.5** |
 | SWE-RPG | MAINT, FEAT, REQ | ? | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ◐ | ✔ | ◐ | 2 | 2 | 3 | **9** |
+| DEPTH | CFG, OS | ✘ | ✘ | ◐ | ? | ✘ | ✘ | ✔ | **1.5** | ? | ✘ | ✔ | 3 | 2 | 3 | **9** |
 | EngDesign | OS, ARCH | ✘ | ✘ | ✘ | ◐ | ✘ | ✘ | ✔ | **1.5** | ✘ | ✔ | ◐ | 3 | 1 | 3 | **8.5** |
 | RACE-Bench | FEAT | ✘ | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ◐ | ◐ | ✘ | 2 | 2 | 3 | **8** |
 | Plan Compliance in Programming Agents | MAINT, PROC | ? | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ◐ | ✘ | ◐ | 3 | 2 | 4 | **10** |
@@ -99,11 +106,16 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | AInsteinBench | SCISW, MAINT | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ◐ | ✘ | ✘ | 3 | 2 | 2 | **7.5** |
 | SWE-bench | MAINT | ✘ | ✘ | ✘ | ◐ | ✘ | ✘ | ✘ | **0.5** | ◐ | ✘ | ◐ | 3 | 3 | 3 | **10** |
 | VCoT-Bench | FV | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | **0** | ✘ | ✘ | ◐ | 2 | 3 | 3 | **8.5** |
+| Agent Evaluation Without Ground Truth | MAINT | ? | ✘ | ? | ? | ✘ | ✘ | ? | **0** | ? | ✘ | ? | 3 | 1 | 0 | **4** |
 
 Repository note: FrontierCode’s official methodology establishes the 150/100-task counts, and its leaderboard compares cost and speed. This refresh updates Cost and Scale; MM remains unverified.
 
 ## Related Works
 
+- [Agent Evaluation Without Ground Truth](../works/agent-evaluation-without-ground-truth.md)
+- [OWE-Bench](../works/owe-bench.md)
+- [Openhagen Worlds](../works/openhagen-worlds.md)
+- [DEPTH: Measuring and Synthesizing Depth in Terminal Tasks](../works/depth-terminal-tasks.md)
 - [HarnessDev](../works/harnessdev.md)
 - [PTA-IRT](../works/pta-irt.md)
 - [What Process Evaluation of Coding Agents Actually Measures](../works/coding-agent-process-evaluation-levels.md)

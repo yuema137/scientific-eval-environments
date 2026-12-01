@@ -75,13 +75,29 @@
 | SCI-AGENT-EXAM | 2026 | 完成数据分析，对照其他解释检验假设，并在证据允许的范围内解读结果（End-to-End Analysis 25 道、Hypothesis Validation 16 道、Result Interpretation 10 道） | 离线 Docker 任务包，附可见数据；设有陷阱，比如由有泄漏的流程生成的现成看板 | 结构化答案、代码和报告；隐藏输入重跑加细则 judge；最高最终分 80.9（GPT-6 Astra） | [卡片](../works/sci-agent-exam.md) |
 | AutoSciBench | 2026 | 回答需要处理原始数据、解读中间结果并整合证据的生成题 | 计算生物学、材料科学和临床影像，每个领域每个生成器 50 题；十个求解模型 | 单个答案与参考答案精确匹配；平均准确率 57.4%（Opus 生成），计算生物学种子上为 79.8% | [卡片](../works/autoscibench.md) |
 | OSWorld-Science | 2026 | 在科学软件里分析病理图像、统计数据、EEG 记录和 GIS 图层 | 按领域构建的 Ubuntu 镜像中的 146 个任务；用 pyautogui 操作 GUI，任务允许时可用 CLI | 软件状态和产出文件通过任务专属检查；可得部分分 | [卡片](../works/osworld-science.md) |
+| Crucible Bench | 2026 | 解析结构并解读仪器数据（ANA-1、ANA-2） | 270 个 ANA 任务；带 20 个工具的 ANA MCP server | 按任务确定性评分；ANA-1 的第一个候选必须与参考连接方式一致 | [卡片](../works/crucible-bench.md) |
+| HEP-Ex-Bench | 2026 | 从对撞机数据测量 Higgs 质量、宽度和信号强度，并刻度轻子和喷注响应 | 4 个 CMS Open Data 任务（13 TeV）；标称配置加 12 种修改过的探测器配置；三档 prompt | 对照注入真值的精度和 pull，以专家参考的百分比表示；最佳平均 60%（Gemini 4 Argon） | [卡片](../works/hep-ex-bench.md) |
+| NIBench | 2026 | 基于未经筛选的 ADNI 表格，判断 36 条已发表的阿尔茨海默病论断 | 覆盖 5,029 名参与者的 ADNI 表格；每个问题运行三次 | 给出支持、反驳或无法确定的标签，附决定性的数值和代码；Claude Opus 5.5 和 GPT-6-astra 的一致率为 73.1% | [卡片](../works/nibench.md) |
+| q-devBench | 2026 | 从凝聚态实测数据中提取物理量、选择模型并进行物理推理 | 37 个任务；只做分析的消融实验，提供干净的参考 CSV | 0-4 rubric 中的分析标准；满足率从 28%（Haiku 4.5）到 46%（Opus 4.6） | [卡片](../works/q-devbench.md) |
+| SciResearch-Eval | 2026 | 用模拟器拟合带噪声的平板读数，报告三个材料性质及其 95% 区间，并察觉模拟器悄悄漏掉的物理效应 | 93 个留出任务，约 30% 为对照；噪声 0.02-0.1 K | 对照隐藏真值的 interval score 加覆盖率；最佳 0.020，覆盖率 99%（Claude Fable 5.2） | [卡片](../works/sciresearch-eval.md) |
+| SciWorkBench | 2026 | 从原始数据出发完成一项科学分析，产出脚本、图和报告并得出结论 | 生物、化学、材料科学和物理领域的 98 个任务；离线 Docker | 由 Codex/GPT-5.6 Sol evaluator 应用专家 rubric；最佳平均分 57.38 | [卡片](../works/sciworkbench.md) |
+| STEMBench | 2026 | 用领域指标分析开放研究数据，例如新物理异常搜索、Higgs 信号强度不确定度、BOLD 反卷积 | HEP、天体物理和神经科学的 12 个任务；预置数据 0.1-1212 GB；离线沙箱 | 在留出集上算社区通用指标，并对照无领域知识下限和专家锚点来读 | [卡片](../works/stembench.md) |
+| TrialAgentBench | 2026 | 根据申办方的原始记录分析一项模拟临床试验（TrialEval） | 五档上下文下的 420 个任务；保存的脚本在 30 次重复上重跑 | 离真实效应多少个标准误；最佳 0.93，考虑数据生成过程的分析为 0.90 | [卡片](../works/trialagentbench.md) |
 
 ## Related Works
 
+- [Crucible Bench](../works/crucible-bench.md)
+- [HEP-Ex-Bench](../works/hep-ex-bench.md)
+- [SciWorkBench](../works/sciworkbench.md)
+- [SciResearch-Eval](../works/sciresearch-eval.md)
+- [NIBench](../works/nibench.md)
+- [TrialAgentBench](../works/trialagentbench.md)
+- [q-devBench](../works/q-devbench.md)
 - [SCI-AGENT-EXAM](../works/sci-agent-exam.md)
 - [AutoSciBench](../works/autoscibench.md)
 - [OSWorld-Science](../works/osworld-science.md)
 - [DISCERN](../works/discern.md)
+- [STEMBench](../works/stembench.md)
 - [DSAgentBench](../works/dsagentbench.md)
 - [Model Discovery Agent](../works/model-discovery-agent.md)
 - [Fisher-R1 / P-Bench](../works/fisher-r1.md)

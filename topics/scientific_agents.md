@@ -220,6 +220,12 @@ Four additions grade research that has no single reference answer, each with a d
 
 Three additions split a scientific result into parts that can fail independently. [Autonomous Science Bench](../works/autonomous-science-bench.md) has the agent order experiment batches from published screens and resolves a trial only if the measured batches contain enough hits and the submitted predictor ranks held-out designs well; of 129 unresolved trials, 29 miss only discovery and 34 only learning. [ORBIT-Q](../works/orbit-q.md) rejects numerically correct quantum programs that bypass the required framework, using static checks, an LLM source audit, and expert review, then times passed solutions against expert implementations; with the agent fixed, passes fall from 10/12 on TensorCircuit-NG to 4/12 on TorchQuantum and MindQuantum. [AIS-Bench](../works/ais-bench.md) scores idea reconstruction, code implementation, and reporting separately on 753 quadruplets derived from machine-learning papers, and implementation receives the lowest phase score.
 
+Four additions score a frozen deliverable on conditions the agent never saw while it worked. [HEP-Ex-Bench](../works/hep-ex-bench.md) reruns the submitted particle-physics analysis offline on private pseudodata worlds with injected signals and withheld detector profiles, so a pipeline that is accurate on the public world but biased or overconfident under shifted detector conditions loses score. [OWE-Bench](../works/owe-bench.md) scores a frozen engineering artifact on hidden cases with the same formula it applies to the provided cases; final artifacts score 18 points higher on the provided ones. [PaperBenchX](../works/paperbenchx.md) reruns the submission's `reproduce.sh` in a fresh container with generated outputs removed and the network off, and grades only the regenerated evidence. [TrialAgentBench](../works/trialagentbench.md) reruns the agent's saved trial-analysis script on 30 new replications of the same simulated trial and measures its error in standard errors from the known effect. Each design withholds credit from a result that holds only on what the agent could inspect. The cost is infrastructure that must stay private: sealed worlds, hidden cases, or a replication generator.
+
+Four additions let the agent choose its own experiments against a hidden truth and then ask whether those choices could separate hypotheses. [Beyond Accuracy](../works/beyond-accuracy-experiment-planning.md) refits 20 candidate kinetic mechanisms after each round and scores the reasoning trace on belief update, hypothesis discrimination, experiment design, and prediction; across models, identification accuracy tracks discriminative design at Spearman ρ = 0.92. [TwinLab-Bench](../works/twinlab-bench.md) cuts a real lab record at a point in time and has a second agent answer each experiment request from the record and from calculators built on that lab's data. [Unsatz](../works/unsatz.md) makes the agent write the model structure itself; refitting the true program on the experiments each failed agent bought passes 55% of the failures, which places them in structure-finding rather than data collection. [SciResearch-Eval](../works/sciresearch-eval.md) hides a flaw in the agent's simulator and scores 95% intervals against exact values, so a confident fit through missing physics costs more than an honest wide interval. The truth in all four comes from a simulator or a recorded experiment, so they test the decision step, not physical execution.
+
+Three additions run the same tasks with one input removed to locate where a score comes from. [NIBench](../works/nibench.md) runs each neuroimaging execution task with and without the protocol; withholding it lowers scores for all 19 models and cuts the tasks solved by every compared model from 29 to 2 of 56. [Crucible Bench](../works/crucible-bench.md) runs chemistry tasks with and without its MCP tool environments, and removing tools roughly halves overall scores. [q-devBench](../works/q-devbench.md) hands agents clean measurement data instead of virtual instruments, and analysis scores rise by +0.26 on a 0–1 scale, which the authors say closes about two-thirds of the gap. Each paired condition isolates one step only within that suite's tasks and tools.
+
 ## Comparison
 
 | Benchmark | Year | Task source | Scientific scope | Verification | Card |
@@ -500,6 +506,29 @@ Three additions split a scientific result into parts that can fail independently
 | Autonomous Science Bench | 2026 | Six budgeted campaigns built on published experimental screens with fully measured design pools | Biology, chemistry, materials science | Discovery gate (hits in measured batches vs. calibrated threshold) and learning gate (NDCG@k of a sandboxed predictor on held-out designs); both must pass | [→](../works/autonomous-science-bench.md) |
 | ORBIT-Q | 2026 | 12 framework-neutral tasks condensed from variational and differentiable quantum workflows, run in four frameworks | Quantum physics and quantum computing | Numerical tests and static policy checks, GPT-5.5 source audit for framework bypass, expert review of borderline cases; runtime vs. expert reference | [→](../works/orbit-q.md) |
 | AIS-Bench | 2026 | 753 (context, idea, code, paper) quadruplets with executable reference code, from 3,174 machine-learning papers | Machine-learning research | Phase-specific metrics for idea reconstruction, implementation, and reporting; judge components validated against held-out human judgments | [→](../works/ais-bench.md) |
+| ARE-bench | 2026 | 75 tasks cut from recruited researchers' real agent sessions at one user request; workspace replayed to the cut point without cleanup | Researchers' own projects (field breakdown TODO(reference)); seven research stages | GLM-5.3 judge on binary checklist items covering delivery, prior decisions, and workspace use; task solved only if every item passes | [→](../works/are-bench.md) |
+| Auto-Research Arena | 2026 | One language-model pretraining codebase with nine efficiency targets; 100 charged experiments per search | Machine-learning research: pretraining and inference efficiency | Admission gate (validation BPB < 1.05 plus the target's resource and correctness limits), best admitted target value, cross-target Elo | [→](../works/auto-research-arena.md) |
+| Beyond Accuracy: Hypothesis-Driven Experiment Planning | 2026 | 200 simulated reaction systems, each hidden among 20 candidate mechanisms; five rounds of noisy experiments | Chemical kinetics | Probability that the true mechanism has the lowest NLL; LLM-judged four-step reasoning probes, checked by two chemistry experts on 60 traces | [→](../works/beyond-accuracy-experiment-planning.md) |
+| CoEvoBench | 2026 | Five agentic domains (SWE-bench Verified, TB-Lite, AppWorld, τ²-bench Telecom, BFCL-V4) split into visible, selection, and test sets | Machine-learning research: training and harness engineering of a 9B base model in 24 hours | Frozen model–harness pair scored once on the test split as fraction of gap closed to an instruct model with a reference harness; manual integrity audit | [→](../works/coevobench.md) |
+| Crucible Bench | 2026 | 1,078 test tasks in 12 families built from 18 published datasets, served through seven MCP tool environments | Chemistry across design, make, test, and analyze | Deterministic sandboxed graders, no LLM judge; runs with and without tools | [→](../works/crucible-bench.md) |
+| DFT-Agent Bench | 2026 | 245 unique Quantum ESPRESSO task IDs (described as 200+) over four pipelines and material tiers | Computational materials science (DFT) | Graded tolerance against the authors' converged QE references; a four-flag execution audit zeroes runs that did not actually complete | [→](../works/dft-agent-bench.md) |
+| FrontierPhysics | 2026 | 56 projects from 42 physicists' own research (from 182 submissions), proposal to manuscript | Nine physics subfields, from condensed matter to high-energy physics | Deterministic verifier tests plus an expert rubric whose blocker items gate the score, graded by a GPT-5.6 Sol agent | [→](../works/frontierphysics.md) |
+| HEP-Ex-Bench | 2026 | Four analyses built from CMS Open Data | Experimental high-energy physics: Higgs measurements, lepton and jet calibration | One frozen pipeline rerun on private sealed worlds with injected signals and 13 detector profiles; pull-and-precision score as a percentage of an expert reference; no LLM judge | [→](../works/hep-ex-bench.md) |
+| Identity or Evidence? | 2026 | Existing agentic life-science benchmarks, including LitQA2, rewritten into paired prompt variants | Life science: genes, indications, traits | Each benchmark's recorded outcome compared across identity-blinded and evidence-deleted, swapped, or redacted variants; synthetic positive control | [→](../works/identity-or-evidence.md) |
+| NIBench | 2026 | 56 execution tasks run with and without the protocol; 28 acquisition and 28 held-out skill tasks; 36 claims from three Alzheimer's studies | Neuroimaging (MRI, PET, multimodal) and ADNI evidence appraisal | Deterministic graders (shape and affine, mask Dice ≥ 0.95, numeric tolerance), no LLM; judgment scored on conclusion, reproducibility, and route against an expert reference | [→](../works/nibench.md) |
+| Openhagen Worlds | 2026 | 27 procedurally generated environment families, 178 calibrated levels | Experimental-reasoning puzzles, physics, chemistry, circuits, control | Deterministic verifier against hidden truth; a level is admitted only if an oracle succeeds and non-deductive and shortcut policies fail | [→](../works/openhagen-worlds.md) |
+| OWE-Bench | 2026 | 26 expert-authored tasks, each with a working starting artifact and 4–18 hours | Software, physical engineering, machine learning, scientific computing | Frozen artifact scored on hidden conditions by execution, geometric comparison, or simulation; no LLM judge; development-versus-hidden gap reported | [→](../works/owe-bench.md) |
+| PaperBenchX | 2026 | 93 expert-built tasks, one key experiment per published paper; 12 public, 81 hidden | Electromagnetics, photonics, chemistry, materials, biology, robotics in 10 native environments | Clean replay of `reproduce.sh`; deterministic checks plus a GPT-5.6-sol judge on hidden rubric leaves | [→](../works/paperbenchx.md) |
+| PhysDesignBench | 2026 | 26 tasks: 16 design-from-specification and 10 reimplementations of published devices | Integrated photonics with coupled optical, electrical, and thermal effects | Hidden evaluator rebuilds the submission; design-rule, connectivity, operating-limit, and simulation-validity gates; normalized objective; pass at ≥ 95% of every target | [→](../works/physdesignbench.md) |
+| q-devBench | 2026 | 37 recorded condensed-matter experiments rebuilt as virtual QCoDeS instruments behind an MCP server | Quantum transport, scanning probe imaging, instrument calibration | Two-stage GPT-5.2 judge on a 0–4 rubric split into measurement and analysis criteria; second-judge audit on 207 runs | [→](../works/q-devbench.md) |
+| RecurSciBench | 2026 | 58 generated task families (modeling plus analysis) from raw scientific datasets; 38 for evolution, 20 for test | Physics, chemistry, Earth and space sciences, life sciences | Execution-checked tasks scored against a reference solution; gain of the frozen evolved state over the initial state on held-out tasks | [→](../works/recurscibench.md) |
+| SciResearch-Eval | 2026 | Generated 1-D heat-conduction tasks with hidden simulator flaws; 93 held-out tasks | Heat transfer and thermal property estimation | Interval score of reported 95% intervals against exact hidden values; LLM judges label diagnosis only, outside the score | [→](../works/sciresearch-eval.md) |
+| SciWorkBench | 2026 | 98 tasks from peer-reviewed studies or private expert projects (from 647 submissions) | Biology, chemistry, materials science, physics | Expert-authored rubrics applied by a Codex GPT-5.6 Sol evaluator over anonymized trajectories; tasks mapped to an eight-stage analysis framework | [→](../works/sciworkbench.md) |
+| STEMBench | 2026 | 12 open research-data problems with withheld splits | High-energy physics, astrophysics, neuroscience | The field's own metric computed host-side; each score read against a measured no-domain-knowledge floor and an expert reimplementation anchor | [→](../works/stembench.md) |
+| TrialAgentBench | 2026 | About 3,500 tasks from a clinical-trial simulation compiler with fixed true effects | Clinical trials and drug development | TrialEval: saved script rerun on 30 replications, error in standard errors from the truth; TrialDev: programme value against an oracle and a rule-based developer | [→](../works/trialagentbench.md) |
+| TwinLab-Bench | 2026 | 52 tasks cut from real lab records (from about 375 candidate sources) | Physical sciences, life sciences, engineering | Vision-language judge scores the report against hidden post-cut results with a core-item gate; experiments answered by a TwinLab agent under a lab-unit budget | [→](../works/twinlab-bench.md) |
+| Unsatz | 2026 | 80 procedurally generated worlds from 20 domains with hidden equations and an experiment budget | Simulated mechanics, kinetics, ecology, networks, transport, waves, and others | Last submitted program refitted and scored on held-out conditions, interventions, and longer runs; solved when worst normalized error E < 0.1 | [→](../works/unsatz.md) |
+| What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks? | 2026 | PMO's 23 tasks at 50 oracle calls; ProteinLeadOpt-50 on AutoDock Vina | Molecular optimization for drug discovery | Top-1 AUC under identity- and reference-ablated prompts; retrieval-only and random-walk floors | [→](../works/what-are-llm-agents-actually-learning-on-low-budge.md) |
 
 ## Open Questions
 
@@ -511,6 +540,27 @@ Three additions split a scientific result into parts that can fail independently
 
 ## Related Works
 
+- [PhysDesignBench](../works/physdesignbench.md)
+- [Crucible Bench](../works/crucible-bench.md)
+- [RecurSciBench](../works/recurscibench.md)
+- [OWE-Bench](../works/owe-bench.md)
+- [Beyond Accuracy: Hypothesis-Driven Experiment Planning](../works/beyond-accuracy-experiment-planning.md)
+- [CoEvoBench](../works/coevobench.md)
+- [HEP-Ex-Bench](../works/hep-ex-bench.md)
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [Openhagen Worlds](../works/openhagen-worlds.md)
+- [SciWorkBench](../works/sciworkbench.md)
+- [SciResearch-Eval](../works/sciresearch-eval.md)
+- [NIBench](../works/nibench.md)
+- [ARE-bench](../works/are-bench.md)
+- [DFT-Agent Bench](../works/dft-agent-bench.md)
+- [TrialAgentBench](../works/trialagentbench.md)
+- [FrontierPhysics](../works/frontierphysics.md)
+- [Unsatz](../works/unsatz.md)
+- [q-devBench](../works/q-devbench.md)
+- [What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks?](../works/what-are-llm-agents-actually-learning-on-low-budge.md)
+- [PaperBenchX](../works/paperbenchx.md)
+- [Identity or Evidence?](../works/identity-or-evidence.md)
 - [Labference](../works/labference.md)
 - [SlowLab](../works/slowlab.md)
 - [AlphaIdeaBench](../works/alphaideabench.md)
@@ -530,6 +580,8 @@ Three additions split a scientific result into parts that can fail independently
 - [OSWorld-Science](../works/osworld-science.md)
 - [EngiWorld](../works/engiworld.md)
 - [DISCERN](../works/discern.md)
+- [STEMBench](../works/stembench.md)
+- [Auto-Research Arena](../works/auto-research-arena.md)
 - [AIS-Bench](../works/ais-bench.md)
 - [ScienceIDE](../works/scienceide.md)
 - [CADWorld](../works/cadworld.md)

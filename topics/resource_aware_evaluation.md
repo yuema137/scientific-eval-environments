@@ -49,6 +49,9 @@ Two distinctions keep different claims apart:
 - **Experiment batches as the budget in closed-loop discovery.** [Autonomous Science Bench](../works/autonomous-science-bench.md) charges a fixed number of experiment rounds and batch sizes against a lab service, so each campaign's budget covers 1.9% to 10.6% of the design pool. Dollar cost per resolved trial is reported beside resolution, from $1.38 to $14.63 across models.
 - **Runtime against an expert reference as part of the score.** [ORBIT-Q](../works/orbit-q.md) times each passed quantum-programming solution against an expert implementation and removes runtime credit past 180 s. It reports agent-side tokens and cost per pass separately; a performance-checklist prompt keeps 10/12 passes while cutting tokens from 14.2M to 8.2M.
 - **Cost inside the improvement objective.** [SkillLens](../works/skilllens.md) evolves its skill-routing rules by correctness minus normalized cost, and compares adaptation strategies on time and tokens: 16.41M tokens for its mixed-granularity routing against 115.51M for rewriting every retrieved skill on MuLocbench.
+- **The evaluation budget as the allocated resource.** [EvalAlloc](../works/evalalloc.md) counts evaluation cells, one scaffold run on one benchmark item, during scaffold evolution. It scores most candidates on a 60-item subset completed by a response model and spends full confirmation only on finalists through paired successive halving, using roughly half the cells of full evaluation; token savings are smaller than cell savings.
+- **Resources as the target, quality as the gate.** [Auto-Research Arena](../works/auto-research-arena.md) asks a harness to cut one of nine resources (parameters, tokens, updates, FLOPs, memory, time, cache memory, latencies) in a pretraining program, and admits a candidate only if validation BPB stays below 1.05 and the other resource limits hold. Loosening the gate to BPB < 2.0 lets one harness shrink a model to 0.69 M parameters against 18.94 M under the real gate, which shows why admission is kept separate from improvement.
+- **Time limits as part of the measurement.** [Benchmarks as Software](../works/benchmarks-as-software.md) finds that the wall-clock limit changes conclusions on Terminal-Bench and treats resource budgets as part of the measurement specification. [OWE-Bench](../works/owe-bench.md) runs six models at limits from 1/128 of the task limit up to the full limit; every model scores higher with more time, and GPT models use about 95% of whatever limit they are given. [Agent Benchmarks Stop Ranking](../works/agent-benchmarks-stop-ranking.md) keeps cost as a separate meter because, the authors argue, a composite quality–cost score would mostly rank cost.
 
 ### A gap: budgets are given, not predicted
 
@@ -105,6 +108,11 @@ Neither yields what a planner would need to choose between plans: a per-action, 
 | Autonomous Science Bench | 2026 | Experiment rounds × batch size from a candidate pool; dollar cost per trial reported | Enforced hard constraint on ordered experiments; cost per resolved trial reported, not scored | Six closed-loop biology, chemistry, and materials campaigns against a replay or digital-twin lab service | [→](../works/autonomous-science-bench.md) |
 | ORBIT-Q | 2026 | Solution runtime relative to an expert reference; agent tokens and dollars | Runtime scored (credit lost past 180 s, zero at 300 s); tokens and cost per pass reported | 12 research-level quantum programming tasks across four frameworks | [→](../works/orbit-q.md) |
 | SkillLens | 2026 | Tokens and wall-clock time of skill adaptation | Normalized cost subtracted from correctness in the evolution objective; cost compared across adaptation strategies | Skill reuse on MuLocbench and ALFWorld | [→](../works/skilllens.md) |
+| Agent Benchmarks Stop Ranking | 2026 | Run cost | Separate axis beside the graded score, deliberately not folded into it | Re-scored released runs of eight benchmarks plus a Terminal-Bench re-run | [→](../works/agent-benchmarks-stop-ranking.md) |
+| Auto-Research Arena | 2026 | Parameters, training tokens, optimizer updates, training FLOPs, peak memory, training time, KV-cache memory, decode and long-prompt latency; 100 charged experiments | The optimized target, with quality and the other resources capped by an admission gate | Language-model pretraining search, 600 s per candidate on one A100 | [→](../works/auto-research-arena.md) |
+| Benchmarks as Software | 2026 | Wall-clock limit per task | Part of the measurement specification; the authors show that changing it changes conclusions | Terminal-Bench 2.0 and 2.1, 19 agents | [→](../works/benchmarks-as-software.md) |
+| EvalAlloc | 2026 | Evaluation cells (scaffold–item executions); tokens reported | Evaluator-side budget split between sparse search feedback and confirmed final selection | Scaffold evolution with ShinkaEvolve and AdaEvolve on four benchmarks | [→](../works/evalalloc.md) |
+| OWE-Bench | 2026 | Wall-clock time (4–18 h per task; H100 or B300 GPU on seven tasks) | Varied from 1/128 of the task limit to the full limit in a six-model study | 26 engineering tasks scored on hidden conditions | [→](../works/owe-bench.md) |
 
 ## Open Questions
 
@@ -117,11 +125,15 @@ Neither yields what a planner would need to choose between plans: a per-action, 
 
 ## Related Works
 
+- [OWE-Bench](../works/owe-bench.md)
+- [Agent Benchmarks Stop Ranking Before They Run Out of Tasks](../works/agent-benchmarks-stop-ranking.md)
+- [EvalAlloc](../works/evalalloc.md)
 - [SlowLab](../works/slowlab.md)
 - [AlphaIdeaBench](../works/alphaideabench.md)
 - [SCI-AGENT-EXAM](../works/sci-agent-exam.md)
 - [Autonomous Science Bench](../works/autonomous-science-bench.md)
 - [DISCERN](../works/discern.md)
+- [Auto-Research Arena](../works/auto-research-arena.md)
 - [EvoHarnessBench](../works/evoharnessbench.md)
 - [HarnessDev](../works/harnessdev.md)
 - [PTA-IRT](../works/pta-irt.md)
@@ -142,6 +154,7 @@ Neither yields what a planner would need to choose between plans: a per-action, 
 - [ChemCost](../works/chemcost.md) — Reaction-cost computation as the measured task, with judge-free exact pricing ground truth.
 - [SkillLens](../works/skilllens.md)
 - [Frontier-Eng](../works/frontier-eng.md) — Iterative engineering optimization under a fixed simulator-interaction budget.
+- [Benchmarks as Software](../works/benchmarks-as-software.md)
 - [SimulCost](../works/simulcost.md) — Cost-aware physics-simulation parameter tuning across 11 analytically costed simulators, plus a separate EPOCH wall-clock study.
 - [PostTrainBench](../works/posttrainbench.md)
 - [VeRO / VeRO-Bench](../works/vero.md) — Benchmarking coding agents as agent optimizers under a gated evaluation-call budget.

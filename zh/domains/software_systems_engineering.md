@@ -33,6 +33,10 @@
 | [HarnessDev](../works/harnessdev.md) | 2026 | 构建并维护 coding agent 执行软件 | 731 道 SWE-Pro 与 89 道 Terminal-Bench；Evolution 分开反馈集与隐藏集 | 依据仓库 diff 或最终环境状态执行原有检查 | [HarnessDev](../works/harnessdev.md) |
 | STAIR | 2026 | 修复 Python 项目中仓库级的 bug，复用此前抽象成多层 plan tree 的修复 trajectory。 | SWE-bench Verified，来自 12 个仓库的 500 个实例；抽象层级的 ablation 在其中 125 个实例的子集上做。 | 用 benchmark 自带测试计 Pass@1（MiniMax M2.5 上 Lingxi + STAIR 为 81.2%，单用 Lingxi 为 74.6%）。 | [→](../works/stair.md) |
 | What Process Evaluation of Coding Agents Actually Measures | 2026 | 在为 GitHub issue 定位相关文件时，coding agent trajectory 里哪些步骤真正在因果上改变了结果，以及 process judge 实际在追踪什么。 | 来自 SWE-bench Verified、覆盖 12 个 Python 仓库的 499 个文件定位 episode；7,616 个决策点用于 action 层面的分析，190 个 replay 估计的前缀用于步骤归因。 | 从 replay 出的 agent 续跑结果计算 gold 文件集合的 recall；LLM judge 的审计方法是隐藏或展示后续步骤（70 个 episode 中有 59 个的判定往后移）。 | [→](../works/coding-agent-process-evaluation-levels.md) |
+| Agent Evaluation Without Ground Truth | 2026 | coding agent 为一个开源 Python 库（NetworkX）提出运行时优化，但没有标签说明哪些改动真正有用；这项工作要给出正确决策所占比例的上下界。 | 案例研究，不是 benchmark：两个 agent 各提出最多 50 个局部优化，按顺序应用；每个改动最多做 150 对计时测量。 | 在用 agent 看不到的种子生成的图上做运行时测量，由此得到序贯 e-value，给出上下界估计量和覆盖率至少为 1 − α 的置信集；不用标签，也不用 judge。 | [→](../works/agent-evaluation-without-ground-truth.md) |
+| DEPTH | 2026 | 长时程 Linux 终端任务（构建、配置和管理已安装的软件包）是否真的需要很长的相互依赖的步骤链，以及怎样生成真正需要长链的任务。 | 从 136 个种子环境生成的 105 个任务（98 个有六个分段；轮数中位数 45），在六个模型上评测；另对六个现有数据集的 734 个任务做了深度审计。 | 每个分段都有查询运行中系统的检查，这些检查在这个分段开始前必须失败，去掉这个分段的关键步骤后也必须失败；任务的参考解要能在全新的离线容器中重放才会被收录；指标为 pass@1。 | [→](../works/depth-terminal-tasks.md) |
+| Openhagen Worlds | 2026 | Trace 调试：在程序化生成的软件世界里通过有预算的实验找出一个隐藏故障，然后提交答案。 | 27 个任务族中的 1 个，有 3 个核心难度级别，每级 24 个最终实例，另有前沿级别；每轮做一次实验。 | 确定性 verifier 对照隐藏真值打分（精确匹配或公布的容差）；一个难度级别只有在脚本化 oracle 的成功率至少为 0.75、朴素 policy 和走捷径的 policy分别不超过 0.25 和 0.35 时才会被收录。 | [→](../works/openhagen-worlds.md) |
+| OWE-Bench | 2026 | 改进一个已经能用的软件产物，让它在 agent 从没见过的负载上保持功能正确，同时变得更高效。 | 26 个任务中有 8 个属于软件工程；每个任务 4–18 小时（中位数 8 小时），每个模型跑 8 次。 | 先看隐藏负载上的功能正确性，再看效率（执行时间、体积或指令数），在 baseline 和上限之间归一化；不用 LLM judge。 | [→](../works/owe-bench.md) |
 
 ## Capability Matrix
 
@@ -80,7 +84,9 @@
 | DiscoveryBench | REQ, EMP | ? | ◐ | ✘ | ✘ | ✔ | ✔ | ✔ | **3.5** | ◐ | ✘ | ✔ | 1 | 1 | 3 | **6.5** |
 | Long-Horizon-Terminal-Bench | GEN | ? | ✘ | ◐ | ◐ | ◐ | ◐ | ✔ | **3** | ✘ | ✔ | ◐ | 3 | 1 | 3 | **8.5** |
 | FrontierCode | MAINT, TEST | ✔ | ✘ | ✔ | ? | ✘ | ✘ | ✔ | **3** | ◐ | ✔ | ✔ | 2 | 2 | 0 | **6.5** |
+| Openhagen Worlds | MAINT | ? | ✔ | ◐ | ? | ✘ | ✘ | ✔ | **2.5** | ◐ | ✘ | ✔ | 3 | 1 | 3 | **8.5** |
 | AgentLens | TEST, MAINT, HAI | ✔ | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **2.5** | ✘ | ✔ | ◐ | 2 | 1 | 3 | **7.5** |
+| OWE-Bench | MAINT | ◐ | ✘ | ✔ | ? | ✘ | ✘ | ✔ | **2.5** | ✘ | ✘ | ✔ | 3 | 0 | 3 | **7** |
 | HarnessDev | MAINT, TEST | ? | ✘ | ✔ | ? | ✘ | ✘ | ✔ | **2** | ◐ | ✘ | ◐ | 3 | 2 | 4 | **10** |
 | Enconda-bench | CFG | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **2** | ◐ | ✘ | ✔ | 2 | 3 | 3 | **9.5** |
 | LoopsBench | FEAT, PROC | ✘ | ✘ | ◐ | ✘ | ◐ | ✘ | ✔ | **2** | ◐ | ✘ | ✔ | 3 | 2 | 3 | **9.5** |
@@ -91,6 +97,7 @@
 | PTA-IRT | MAINT | ? | ✘ | ✔ | ? | ✘ | ? | ◐ | **1.5** | ? | ✘ | ? | 3 | 3 | 4 | **10** |
 | SWE-Bench ProMax | MAINT | ✘ | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ◐ | ✘ | ✔ | 3 | 2 | 3 | **9.5** |
 | SWE-RPG | MAINT, FEAT, REQ | ? | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ◐ | ✔ | ◐ | 2 | 2 | 3 | **9** |
+| DEPTH | CFG, OS | ✘ | ✘ | ◐ | ? | ✘ | ✘ | ✔ | **1.5** | ? | ✘ | ✔ | 3 | 2 | 3 | **9** |
 | EngDesign | OS, ARCH | ✘ | ✘ | ✘ | ◐ | ✘ | ✘ | ✔ | **1.5** | ✘ | ✔ | ◐ | 3 | 1 | 3 | **8.5** |
 | RACE-Bench | FEAT | ✘ | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ◐ | ◐ | ✘ | 2 | 2 | 3 | **8** |
 | Plan Compliance in Programming Agents | MAINT, PROC | ? | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ◐ | ✘ | ◐ | 3 | 2 | 4 | **10** |
@@ -99,11 +106,16 @@
 | AInsteinBench | SCISW, MAINT | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ◐ | ✘ | ✘ | 3 | 2 | 2 | **7.5** |
 | SWE-bench | MAINT | ✘ | ✘ | ✘ | ◐ | ✘ | ✘ | ✘ | **0.5** | ◐ | ✘ | ◐ | 3 | 3 | 3 | **10** |
 | VCoT-Bench | FV | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | **0** | ✘ | ✘ | ◐ | 2 | 3 | 3 | **8.5** |
+| Agent Evaluation Without Ground Truth | MAINT | ? | ✘ | ? | ? | ✘ | ✘ | ? | **0** | ? | ✘ | ? | 3 | 1 | 0 | **4** |
 
 Repository note: FrontierCode 的官方方法说明已给出 150/100 题的规模，排行榜比较成本与速度；本次修正了 Cost 和 Scale。MM 仍缺少明确证据。
 
 ## Related Works
 
+- [Agent Evaluation Without Ground Truth](../works/agent-evaluation-without-ground-truth.md)
+- [OWE-Bench](../works/owe-bench.md)
+- [Openhagen Worlds](../works/openhagen-worlds.md)
+- [DEPTH: Measuring and Synthesizing Depth in Terminal Tasks](../works/depth-terminal-tasks.md)
 - [HarnessDev](../works/harnessdev.md)
 - [PTA-IRT](../works/pta-irt.md)
 - [What Process Evaluation of Coding Agents Actually Measures](../works/coding-agent-process-evaluation-levels.md)
