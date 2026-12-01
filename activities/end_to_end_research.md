@@ -34,9 +34,15 @@ What distinguishes these from single-stage tasks is that success depends on chai
 | Into the Unknown | 2026 | Carry an author-proposed, unpublished follow-up direction from experiments to a written paper | 15 papers with code and data; no time limit, up to five relaunches, unrestricted internet | Follow-up paper, code, and logs passing every integrity, completeness, and sufficiency node; 0 of 135 valid | [card](../works/into-the-unknown.md) |
 | PhysClosureBench | 2026 | Organize a physics investigation from a stated goal to a supported conclusion: setup, observables, feature identification, mechanism, validation | 50 tasks in network-disabled containers with per-case CPU and wall-time limits; three runs per model | Report reaching RC4 complete closure; best 32.7% of attempts (Claude-Opus-5) | [card](../works/physclosurebench.md) |
 | AIS-Bench | 2026 | Reconstruct the idea from context, implement it as code, and report findings, with each phase scored separately | 753 quadruplets with executable reference code from machine-learning papers; 13 systems | Independent phase scores under a human-calibrated artifact-validity criterion; implementation lowest | [card](../works/ais-bench.md) |
+| ARE-bench | 2026 | Carry out the next requested step of a researcher's ongoing project (survey, design, data, code, execution, analysis, or writing) while respecting earlier decisions and the existing workspace | 75 tasks (67 CPU, 8 GPU) cut from real researcher sessions; workspace replayed without cleanup; Claude Code or Codex | Every binary checklist item passes (ISR); best 66.22% (GPT-6.1-Sol), with Execution and Design the weakest stages | [card](../works/are-bench.md) |
+| CoEvoBench | 2026 | Act as an agent developer: fine-tune a 9B base model, rewrite its harness, or both, and submit one frozen model-harness pair | 24 hours on four GPUs; held-out test sets in five agentic domains (SWE-bench Verified, TB-Lite, AppWorld, τ²-bench Telecom, BFCL-V4) | Weighted fraction of the base-to-reference gap closed; best 31.23% (GPT-6 Astra) vs. 37.42% for the instruct model with reference harness | [card](../works/coevobench.md) |
+| FrontierPhysics | 2026 | Carry a physicist-contributed project from a PI-style prompt and proposal to computed artifacts and a `paper.pdf` | 56 tasks across nine physics areas; sandbox, up to 10 hours per rollout | All verifier tests and blocker rubric items pass, then a weighted rubric score; best Pass@1 27.4% (Claude Opus 5.5) | [card](../works/frontierphysics.md) |
 
 ## Related Works
 
+- [CoEvoBench](../works/coevobench.md)
+- [ARE-bench](../works/are-bench.md)
+- [FrontierPhysics](../works/frontierphysics.md)
 - [PhysClosureBench](../works/physclosurebench.md)
 - [Into the Unknown](../works/into-the-unknown.md)
 - [AIS-Bench](../works/ais-bench.md)

@@ -49,13 +49,19 @@
 | AutoDataBench | 2026 | 只改训练数据，提升一个固定模型的目标指标 | 三个任务（工具调用、检索、知识注入）；一块 A800、24 小时内最多 20 轮训练加评测 | 以分布内得分为反馈，报告隐藏的分布外得分；Overall 最高 60.68，专家 56.89 | [卡片](../works/autodatabench-auto-research.md) |
 | Agent4Sci | 2026 | 在科学 ML benchmark 上改进已发表的最佳预测模型 | 来自 20 个 benchmark 的 25 个任务；8 块 H200、12 小时；测试集由另一个 agent 掌管 | 在封存测试集上相对复现基线的提升；最高平均 10.4%（加 skill 后 20.1%） | [卡片](../works/agent4sci.md) |
 | Autonomous Science Bench | 2026 | 用 agent 自己测得的批次数据学一个设计空间预测器并提交 | 沙箱中的 JavaScript `predict(design)`，每个 campaign 在 307 到 5,039 个留出设计上打分 | 学习门槛：NDCG@k 不低于这个 campaign 的阈值（判定解决还需通过发现门槛） | [卡片](../works/autonomous-science-bench.md) |
+| RecurSciBench | 2026 | 在自我改进系统于源任务上演化之前和之后，为留出的数据驱动科学任务构建预测模型 | 覆盖物理、化学、地球与空间科学、生命科学的 20 个 G-test 建模任务 | 相对参考解的归一化任务分数；演化带来的提升在 -3.34% 到 +2.62% 之间 | [卡片](../works/recurscibench.md) |
+| STEMBench | 2026 | 基于研究数据做预测或分类，例如 top tagging、Stokes 反演、Ia 型超新星分类、神经质量模型参数恢复 | 12 个任务；留出的评测集在宿主机一侧打分 | 社区通用指标，放在下限和专家锚点之间来读；在 12 个任务中的 7 个上，至少有一个模型的平均分超过锚点 | [卡片](../works/stembench.md) |
+| Unsatz | 2026 | 编写模型程序，拟合出的结构必须能预测留出条件、干预和更长的运行 | 80 个 world；最多 16 个拟合参数、400 个表达式节点 | 在每个留出组上归一化误差 E < 0.1；最佳为 80 个中解出 48 个（GPT 6 Astra） | [卡片](../works/unsatz.md) |
 
 ## Related Works
 
+- [RecurSciBench](../works/recurscibench.md)
+- [Unsatz](../works/unsatz.md)
 - [Agent4Sci](../works/agent4sci.md)
 - [Autonomous Science Bench](../works/autonomous-science-bench.md)
 - [AutoDataBench](../works/autodatabench-auto-research.md)
 - [EurekaBench](../works/eurekabench.md)
+- [STEMBench](../works/stembench.md)
 - [HarnessDev](../works/harnessdev.md)
 - [DSAgentBench](../works/dsagentbench.md)
 - [Model Discovery Agent](../works/model-discovery-agent.md)

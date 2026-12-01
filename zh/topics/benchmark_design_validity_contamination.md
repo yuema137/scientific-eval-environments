@@ -34,6 +34,16 @@ Benchmark 可以给出一个很精确的数字，却仍然测错东西。Test se
 
 [FORESIGHT-9](../works/foresight-9.md)构造多种未来路径，代替对同一段已发生行情反复回测。这样可以控制信息边界和情景差异，但不能把这些情景当成经过校准的未来市场概率分布。
 
+- **发布以后继续维护 benchmark。** [Benchmarks as Software](../works/benchmarks-as-software.md)让 agent 收集社区反馈、任务文件和以往的运行 trace，给出缺陷标签和修复方案，再重跑参考解；每一处 diff 都要维护者批准。在 Terminal-Bench 2.0 上，89 个任务里有 28 个有问题；修复以后 accuracy 涨了 10 个百分点以上，排名最多变动三位。[Benchmarks' Last Exam](../works/benchmarks-last-exam.md)审查了来自八个 benchmark 的 749 个任务，逐个检查任务的 prompt、环境和 grader 是否一致。六个多步任务套件只有 29.3% 判为 Accepted；作为对照，那些已经根据公开错误报告修订过的封闭答案套件是 92.5%。确认的缺陷大多会让合规的解法拿不到分。判为 Refused 只说明缺陷存在，不说明它让哪个分数变了多少。
+
+- **先校准难度等级，再决定收不收。** [Openhagen Worlds](../works/openhagen-worlds.md)在 64 个开发实例上检查每个难度等级，只有同时满足三个条件才收：脚本化 oracle 的成功率至少 0.75，最强的非演绎 policy 最多 0.25，每个已知的捷径 policy 最多 0.35。这样 agent 得分低时，可以理解为实验推理没做好，而不是这个等级本来解不了或者能靠猜过关。没人写下来的捷径仍然排除不了。
+
+- **改的是 prompt 透露什么，不是计分规则。** [Identity or Evidence?](../works/identity-or-evidence.md)在 agentic 生命科学 benchmark 里遮住实体名称，并分别删除、替换或隐去题目提供的证据。有一个任务的 prompt 基本只有一个名称和一张候选列表，遮住名称后 accuracy 从 0.742 降到 0.082，而随机猜的水平是 0.093。[What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks?](../works/what-are-llm-agents-actually-learning-on-low-budge.md)对 PMO agent 隐藏任务名称、oracle 描述和参考化合物；一个完全不调用 LLM、只做检索的确定性流程，就能拿到完整 agent 累计 AUC 的 84%。两项审查都说明，agent 答对可能只是因为记得题中点名的实体，而不是被评测的那个 loop 起了作用。
+
+- **分数不再能区分 agent 的时候。** [Agent Benchmarks Stop Ranking Before They Run Out of Tasks](../works/agent-benchmarks-stop-ranking.md)保留每个任务的确定性 gate，但对通过的运行不再只记一个「通过」，而是看它的结果落在 baseline 锚点和参考锚点（都带日期）之间的什么位置，用截断的 log-ratio 打分。在一次 Terminal-Bench 重跑里，四个模型中有三个在通过/失败上打平，但测试实际比较的那些数值相差很大。这种分数不适用于用 rubric 评分的交付物。[DEPTH](../works/depth-terminal-tasks.md)审查的是长度标签。它把任务的深度定义为任务还能通过的最小轮数上限；知道深度以后，轮数就不再能预测通过率，而且已解出的合成终端任务里有 94% 的深度不超过 3。[Harness Tax for GUI Agents](../works/harness-tax.md)说明排名可能取决于固定下来的是哪个 harness：在同样 55 个 OSWorld 任务上，只换 action interface 就让两个模型的先后顺序倒了过来。
+
+- **提供的样例和隐藏样例用同一个公式打分。** [OWE-Bench](../works/owe-bench.md)在两类样例上给同一个冻结的产物打分，部署差距因此成了一个实测的数：平均 18 分，提供的样例附带答案时差距更大。[HEP-Ex-Bench](../works/hep-ex-bench.md)把冻结的分析 pipeline 放到私有 world 上重跑，这些 world 注入了信号，探测器配置也不对外公开。[STEMBench](../works/stembench.md)不只对照一个参考，而是把每个分数放在两个实测锚点之间来读：不用领域知识能达到的下限，以及专家重新实现的结果。[ARE-bench](../works/are-bench.md)从 checklist 一侧看到了同样的高估：在进行中的研究项目上，只检查交付约定和一般规范时 ISR 约为 69%，加上历史要求和工作区要求后降到 28.4% 到 40.0%。
+
 ## 方法对比
 
 | Work | 任务来源 | 有效性措施 | Verification | 刷新方式 |
@@ -56,6 +66,18 @@ Benchmark 可以给出一个很精确的数字，却仍然测错东西。Test se
 | [AgentAbstain](../works/agentabstain.md) | 由 AbstainGen 生成的 MCP 沙箱，配有成对的应当执行 / 应当不执行任务 | 每对只做一处受控扰动；两个变体都通过才记分，一律执行或一律拒绝的 policy 最多拿 50% | Commit-tool 检查加 GPT-5.4 judge，并在 200 条回答上与三位标注者核对 | 用自动生成器产生新环境和新任务对 |
 | [ORBIT-Q](../works/orbit-q.md) | 12 个与框架无关的量子编程任务，按框架分别实例化 | 静态 policy 检查（行数上限、必需和禁止的 import、篡改测试）、LLM 源码审计是否绕过框架、专家复核 | 数值测试；运行时间对比专家参考 | 任务集固定；每个框架的运行由框架 prompt、执行镜像和 verifier policy 确定 |
 | [LLM Agents Are Not Always Faithful Self-Evolvers](../works/faithful-self-evolvers.md) | 四个 self-evolving 框架中的现有环境 | 对原始经验和压缩经验做清空、打乱、换成无关内容、破坏和填充等干预 | 各环境自己的任务分数（success rate 或 exact match） | N/A — 诊断协议 |
+| [Agent Benchmarks Stop Ranking](../works/agent-benchmarks-stop-ranking.md) | 八个 agent benchmark 已发布的运行记录，加一次 Terminal-Bench 重跑 | 把通过/失败的判定换成确定性 gate，再按 baseline 锚点和参考锚点算截断的 log-ratio；成本单独作为一个维度报告 | 先过每个任务的验收 gate，再看原始数值（例如运行时间、竞赛分数） | 锚点按日期冻结，后续版本共用一个尺度 |
+| [ARE-bench](../works/are-bench.md) | 真实研究者的会话，在某一次用户请求处截断 | 不清理就重放工作区；checklist 在交付检查之外加入历史要求和工作区要求 | GLM-5.3 checklist judge；两个 judge 一致率 92.76%（κ 0.717） | 固定的 75 个任务 |
+| [Benchmarks as Software](../works/benchmarks-as-software.md) | Terminal-Bench 2.0（89 个任务） | Agent 协助梳理反馈、任务文件和 trace；每次修复都要维护者批准 | 每次修复后用 `/oracle` 重跑参考解；19 个 agent 在两个版本上各跑一遍 | 在持续验证下发布带版本号的新版（2.0 → 2.1） |
+| [Benchmarks' Last Exam](../works/benchmarks-last-exam.md) | 来自八个已有 benchmark 的 749 个任务 | 逐任务检查 prompt、环境和 grader 是否一致；判为 Accepted、Doubtful 或 Refused，缺陷分五类 | 审查结论与 767 条公开排行榜评测结果对照 | N/A — 审查协议，并为每类问题给出对应的发布前检查 |
+| [DEPTH](../works/depth-terminal-tasks.md) | 六个合成终端数据集中经过审查的 734 个任务；105 个新生成的 DEPTH 任务 | 深度（能通过的最小轮数上限）和工作量分开测；每项检查必须在它对应的片段之前失败，去掉关键步骤后也必须失败 | 依据软件实际行为写出的执行检查 | 逐片段生成的 pipeline |
+| [Harness Tax for GUI Agents](../works/harness-tax.md) | 55 个 OSWorld 任务 | 固定模型和任务，改变 126 种 harness 配置；Harness Index 对跨 harness 的波动扣分 | OSWorld 自带的评测函数 | N/A — 诊断协议 |
+| [HEP-Ex-Bench](../works/hep-ex-bench.md) | 来自 CMS Open Data 的四项分析 | 在公开 world 上开发；冻结的 pipeline 在封存的私有 world 上打分，这些 world 注入了信号，探测器配置不公开 | 对照注入真值的 pull 和精度，按专家参考归一化；不用 LLM judge | 每个任务有一组私有 world（10 到 40 个） |
+| [Identity or Evidence?](../works/identity-or-evidence.md) | 已有的 agentic 生命科学 benchmark，包括 LitQA2 | 成对 prompt：遮住实体身份，或删除、替换、隐去证据；记忆探针；合成的阳性对照 | 各 benchmark 原有的结果记录 | N/A — 诊断协议 |
+| [Openhagen Worlds](../works/openhagen-worlds.md) | 27 个程序化生成的环境族 | 在 64 个开发实例上满足 oracle ≥ 0.75、非演绎 policy ≤ 0.25、每个捷径 ≤ 0.35，难度等级才收录；每条 observation 都写明完整计分规则 | 对照隐藏真值的确定性 verifier | 每个环境族和难度等级都可程序化生成实例 |
+| [OWE-Bench](../works/owe-bench.md) | 26 个专家编写的工程任务 | 提供的样例和隐藏样例用同一个公式打分，部署差距因此可以测出来；联网搜索限定在一个带日期的快照内；canary 字符串 | 执行、几何比对或仿真；不用 LLM judge | 固定任务集 |
+| [STEMBench](../works/stembench.md) | 12 个开放的研究数据问题 | 实测的无领域知识下限和专家重新实现的锚点；验证工具只报告结构问题，从不报告分数 | 在留出集上用这个领域自己的指标打分，在宿主机一侧计算 | 固定的任务约定 |
+| [What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks?](../works/what-are-llm-agents-actually-learning-on-low-budge.md) | PMO（23 个任务）；ProteinLeadOpt-50 | 隐藏任务身份、oracle 描述和参考化合物；设置纯检索和随机游走两个下限 | Oracle top-1 AUC；对接综合分 | N/A — 能排除检索捷径的评测协议 |
 
 ## 还没解决的问题
 
@@ -67,11 +89,22 @@ Benchmark 可以给出一个很精确的数字，却仍然测错东西。Test se
 
 ## 相关工作
 
+- [Harness Tax for GUI Agents](../works/harness-tax.md)
+- [OWE-Bench](../works/owe-bench.md)
+- [HEP-Ex-Bench](../works/hep-ex-bench.md)
+- [Openhagen Worlds](../works/openhagen-worlds.md)
+- [Agent Benchmarks Stop Ranking Before They Run Out of Tasks](../works/agent-benchmarks-stop-ranking.md)
+- [ARE-bench](../works/are-bench.md)
+- [What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks?](../works/what-are-llm-agents-actually-learning-on-low-budge.md)
+- [Identity or Evidence?](../works/identity-or-evidence.md)
+- [DEPTH: Measuring and Synthesizing Depth in Terminal Tasks](../works/depth-terminal-tasks.md)
 - [SlowLab](../works/slowlab.md)
 - [PHYRD](../works/phyrd.md)
+- [Benchmarks' Last Exam](../works/benchmarks-last-exam.md)
 - [AutoSciBench](../works/autoscibench.md)
 - [EvalResearchBench](../works/evalresearchbench.md)
 - [Predictive Credit](../works/predictive-credit.md)
+- [STEMBench](../works/stembench.md)
 - [FORESIGHT-9](../works/foresight-9.md)
 - [AI4AI-Bench](../works/ai4ai-bench.md)
 - [ASI-Bench](../works/asi-bench.md)
@@ -82,6 +115,7 @@ Benchmark 可以给出一个很精确的数字，却仍然测错东西。Test se
 - [FrontierCode](../works/frontiercode.md)
 - [DiscoverPhysics](../works/discoverphysics.md)
 - [PRL-Bench](../works/prl-bench.md)
+- [Benchmarks as Software](../works/benchmarks-as-software.md)
 - [PostTrainBench](../works/posttrainbench.md)
 - [LLM Agents Are Not Always Faithful Self-Evolvers](../works/faithful-self-evolvers.md)
 - [HeurekaBench](../works/heurekabench.md)

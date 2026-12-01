@@ -59,6 +59,11 @@ Life-science evaluation from molecular to population scale. Bioinformatics, geno
 | Agent4Sci | 2026 | Improve published ML models for chromatin activity, antimicrobial-peptide classification, RNA inverse design, link prediction, DMS substitution effects, binding sites, and confocal super-resolution. | 7 of 20 benchmarks (DART-Eval, ESCAPE, gRNAde, MOTIVE, ProteinGym, UniSite, SR-CACO-2); 12 hours on 8 H200 GPUs. | Relative improvement over the reproduced published best on a sequestered test set, run by a separate evaluation agent; LLM audit for misconduct. | [→](../works/agent4sci.md) |
 | SciΠvot | 2026 | Judge the next step in a biological-imaging project run by LLM agents, where a PI corrected the agent. | 21 of 248 cases from 1 project. | Binary choice scored against the human-corrected plan, both option orders averaged; 13-person human baseline. | [→](../works/scipivot.md) |
 | Autonomous Science Bench | 2026 | Budgeted closed-loop discovery on published biology screens: find hits and learn a predictive model of the nuclease and biosensor design spaces. | 2 of 6 campaigns, both replaying recorded measurements: Nuclease 4 rounds × 96 from a 20,000-design pool, Biosensor 3 × 10 from 677; the agent orders batches through a lab CLI and submits a sandboxed `predict(design)` function. | Two deterministic gates, both required: discovery (≥190 hits and ≥175 families for Nuclease; ≥21 selective hits for Biosensor) and learning (NDCG@100 ≥ 0.42; NDCG@20 ≥ 0.70) on 5,000 and 332 held-out designs. | [→](../works/autonomous-science-bench.md) |
+| Identity or Evidence? | 2026 | Whether agentic life-science benchmarks measure reasoning over supplied evidence or recall of the named gene, indication or trait: human-genetics evidence for drug-target clinical outcomes, GWAS causal-gene identification, sequence and database questions, gene screens, and biomedical literature QA. | Audit, no new benchmark: 286 target–indication instances, LAB-Bench/Biomni slices (21 SeqQA, 35 DbQA, 50 screen gene retrieval, 147 GWAS causal gene) and 96 LitQA2 questions, each run as paired identity-kept/blinded and evidence-kept/deleted/swapped/redacted variants. | Accuracy against recorded outcomes and benchmark answers, compared across paired variants with chance and majority baselines, a no-evidence recall probe, positive controls, and retrieval telemetry. | [→](../works/identity-or-evidence.md) |
+| PaperBenchX | 2026 | Reproduce one key computational-biology or bioinformatics result from a published paper using the field's own software stack. | 5 of 93 paper-reproduction tasks; the agent receives the paper, a task specification, a domain-native environment and an editable starter submission, and must deliver a `reproduce.sh` package. | Clean replay in a fresh container with outputs removed and network off; regenerated evidence scored against a hidden expert rubric (Modeling, Execution, Validation leaves) by deterministic schema/unit/tolerance checks plus a GPT-5.6-sol judge for interpretive leaves; full reproduction only when R > 0.9. | [→](../works/paperbenchx.md) |
+| RecurSciBench | 2026 | Whether a self-improving research agent's accumulated experience transfers to held-out data-driven life-science modeling tasks (examples include leaf chlorophyll estimation and identifying speech tasks from patient recordings). | Life sciences: 9 evolution families (18 linked modeling and analysis tasks) and 5 held-out modeling test tasks, generated from raw datasets by an LLM-agent pipeline. | Task metric normalised against an execution-validated reference solution (reference 0.5, optimum 1); paired per-task gain of the evolved over the initial state. | [→](../works/recurscibench.md) |
+| SciWorkBench | 2026 | Carry real biology analyses from raw data to a defensible conclusion; appendix cases include gRNA valve design, PBMC doublet identification and cryo-EM particle extraction. | Biology group of 98 tasks from peer-reviewed studies or private expert projects; offline Docker, scripts, figures and a report per task. Per-domain counts given only graphically. | Expert-authored rubrics applied by a single LLM evaluator (Codex with GPT-5.6 Sol) on anonymized trajectories; no human–evaluator agreement reported. | [→](../works/sciworkbench.md) |
+| TwinLab-Bench | 2026 | Decide which experiments to run on real marine-biology and molecular-and-cell-biology lab records cut at a point in time, and reach the conclusion the post-cut results support — for example tracing why an oyster sugar assay reads about 30% low. | 16 of 52 tasks (Marine Biology 9, Molecular and Cell Biology 7); budgeted experiment requests answered by a TwinLab agent running deterministic calculators built on the lab's data; final report. | Vision-language-model judge against hidden post-cut results with a rubric whose core items gate the score; judge repeatability and inter-judge agreement (κ = 0.83) reported. | [→](../works/twinlab-bench.md) |
 
 ## Capability Matrix
 
@@ -109,6 +114,7 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | FlyAOC | GENOM, CURA | ✘ | ◐ | ✔ | ✘ | ✔ | ✔ | ✔ | **4.5** | ◐ | ✘ | ✘ | 3 | 2 | 4 | **9.5** |
 | scBench | SCB | ✔ | ✘ | ◐ | ✘ | ✔ | ✔ | ✔ | **4.5** | ✘ | ✘ | ✔ | 3 | 2 | 3 | **9** |
 | ScienceAgentBench | BIOINF | ✘ | ✘ | ✔ | ◐ | ✔ | ✔ | ✔ | **4.5** | ◐ | ✔ | ✔ | 2 | 1 | 2 | **7.5** |
+| TwinLab-Bench | ECOEV, MOLB | ? | ◐ | ✔ | ? | ✔ | ✔ | ✔ | **4.5** | ? | ✔ | ◐ | 1 | 1 | 4 | **7.5** |
 | OSWorld-Science | STRB, DRUG | ◐ | ✘ | ✔ | ✔ | ✘ | ◐ | ✔ | **4** | ? | ✘ | ◐ | 3 | 1 | 3 | **7.5** |
 | Apodex Discovery | PROT | ? | ◐ | ◐ | ✘ | ✔ | ✔ | ✔ | **4** | ◐ | ✔ | ◐ | 2 | 0 | 3 | **7** |
 | AstaBench | GEN | ◐ | ✘ | ✔ | ✘ | ◐ | ✔ | ✔ | **4** | ✘ | ◐ | ◐ | 2 | ? | 2 | **5** |
@@ -130,9 +136,11 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | ScienceBoard | STRB | ? | ✘ | ✘ | ✔ | ✘ | ✔ | ✔ | **3** | ✔ | ✘ | ✘ | 3 | ? | 3 | **7** |
 | Science Edge Evaluation (SEE) | STRB, IMG | ◐ | ✘ | ✘ | ✔ | ✘ | ✔ | ◐ | **3** | ✘ | ✘ | ✔ | 2 | ? | 3 | **6** |
 | DrBencher | MOLB | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | **3** | ✘ | ✘ | ✔ | 3 | ? | 1 | **5** |
+| SciWorkBench | MOLB, SCB, STRB | ✘ | ✘ | ? | ◐ | ◐ | ✔ | ✔ | **3** | ◐ | ✔ | ◐ | 0 | ? | 2 | **4** |
 | BioAgent Bench | BIOINF, GENOM | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | **3** | ✘ | ◐ | ✘ | 0 | 0 | 3 | **3.5** |
 | LAB-Bench | GEN | ◐ | ✘ | ✘ | ✔ | ✘ | ✔ | ✘ | **2.5** | ✔ | ✘ | ✔ | 3 | 3 | 1 | **9** |
 | SCI-AGENT-EXAM | BIOINF, GEN | ✘ | ✘ | ✔ | ✘ | ◐ | ? | ✔ | **2.5** | ◐ | ✔ | ◐ | 2 | 1 | 3 | **8** |
+| RecurSciBench | GEN | ? | ✘ | ◐ | ? | ✘ | ✔ | ✔ | **2.5** | ✘ | ✘ | ◐ | 3 | 1 | 3 | **7.5** |
 | Aviary | MOLB, PROT | ✘ | ✘ | ✔ | ✘ | ✘ | ◐ | ✔ | **2.5** | ✔ | ✘ | ✘ | 3 | 2 | 1 | **7** |
 | MDArena | STRB | ✔ | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **2.5** | ✘ | ✔ | ✘ | 2 | 1 | 3 | **7** |
 | Agent4Sci | GENOM, PROT, STRB, IMG | ? | ✘ | ✘ | ? | ◐ | ✔ | ✔ | **2.5** | ◐ | ✘ | ◐ | 2 | 0 | 3 | **6** |
@@ -140,8 +148,10 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | SciGym | SYSB | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | **2** | ✘ | ✘ | ✘ | 3 | 2 | 3 | **8** |
 | BioKGBench | CURA | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | **2** | ✘ | ✘ | ✘ | 3 | 3 | 2 | **8** |
 | BAISBench | SCB | ? | ✘ | ✘ | ✘ | ✔ | ✔ | ✘ | **2** | ✔ | ✘ | ✘ | 3 | 2 | 1 | **7** |
+| PaperBenchX | BIOINF | ? | ✘ | ✘ | ? | ✔ | ✘ | ✔ | **2** | ◐ | ✔ | ◐ | 2 | 0 | 3 | **7** |
 | AgentActionBench | GEN | ? | ✘ | ? | ? | ✔ | ? | ✔ | **2** | ◐ | ◐ | ? | 0 | ? | 3 | **4** |
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ✘ | ✘ | ? | ✔ | **2** | ✘ | ✘ | ✘ | 3 | ? | 0 | **3** |
+| Identity or Evidence? | GENOM, DRUG, BIOINF | ✘ | ✘ | ? | ✘ | ✘ | ✔ | ◐ | **1.5** | ? | ✘ | ✔ | 3 | 2 | 4 | **10** |
 | GeneBench-Pro | GENOM | ✘ | ◐ | ✘ | ✘ | ✘ | ✘ | ✔ | **1.5** | ✘ | ✘ | ✔ | 3 | 2 | 3 | **9** |
 | BiomedSQL | GENOM | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ◐ | **1.5** | ✔ | ✘ | ✘ | 2 | 2 | 4 | **9** |
 | SciΠvot | IMG | ? | ✘ | ? | ? | ✘ | ✔ | ✘ | **1** | ✔ | ✘ | ◐ | 3 | 1 | 4 | **9.5** |
@@ -158,6 +168,11 @@ Repository note: AutoResearchEval counts follow the paper's source-domain labels
 
 ## Related Works
 
+- [RecurSciBench](../works/recurscibench.md)
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [SciWorkBench](../works/sciworkbench.md)
+- [PaperBenchX](../works/paperbenchx.md)
+- [Identity or Evidence?](../works/identity-or-evidence.md)
 - [SCI-AGENT-EXAM](../works/sci-agent-exam.md)
 - [Agent4Sci](../works/agent4sci.md)
 - [SciΠvot](../works/scipivot.md)

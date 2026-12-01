@@ -50,6 +50,8 @@
 | Astro2Method | 2026 | 为已发表的天文问题挑出更好的机器学习方法，例如根据光变曲线估计恒星表面重力时，哪种网络误差更低；主题包括恒星天体物理、星系测光红移以及高能与时域天文。 | 500 道二选一题，来自 2024-01 至 2026-06 发表的 346 篇论文（按原论文解释是否完整，分为 Easy 376 题、Hard 124 题）；五个模型直接作答，三个模型在 RAG、agent 和联网搜索设置下测试。各主题题量只在图中给出。 | 与原论文的对比结果精确匹配；只保留差距 ≥ 2σ 的对比，没有不确定度时要求相对提升 ≥ 10%；每道题都经过人工审阅。 | [→](../works/astro2method.md) |
 | EurekaBench | 2026 | 用符合已知天体物理约束的机制解释星系、星系环境、引力波、银河系、重子反馈，以及温暗物质并合树和星系族群的观测性质。 | 26 道题中的 7 道，基于 CAMELS 和 DREAMS 模拟套件；一块 H100、最多 4 小时；提交机制说明、代码和实验日志。 | 约束测试作为得分门槛；在保留的模拟数据上测预测准确度；洞见问题由两个 agent 形式的 LLM judge 评判。 | [→](../works/eurekabench.md) |
 | Agent4Sci | 2026 | 改进已发表的 ML 模型：暂现源分类（ATAT）、火星地形分割和锥体检测（Mars-Bench）、宇宙学回归和预测（CosmoBench）。 | 20 个 benchmark 中的 3 个（6 个任务）；每次运行 8 块 H200、12 小时。 | 由独立的评测 agent 在封存测试集上计算相对于复现出的已发表最佳结果的提升；LLM 审查作弊。 | [→](../works/agent4sci.md) |
+| STEMBench | 2026 | 太阳偏振光谱反演，即从 Stokes 光谱（包括仿真光谱和真实的 Hinode/SOT-SP 数据）中恢复 Milne–Eddington 大气参数；以及在 PLAsTiCC 上对 Ia 型超新星做测光分类。 | 12 个任务中的 3 个（10,000 条仿真光谱、2 幅真实扫描图、317 个天体）；离线 agent 在保留 split 上提交预测，对照一个不用领域知识的下限和一个重新实现的已发表方法。 | 领域指标在宿主机一侧计算：Stokes 任务用概率式参数恢复，外加正向重新合成的一致性项；SN Ia 用分类得分。三个任务上都有模型的均值超过专家锚点。 | [→](../works/stembench.md) |
+| FrontierPhysics | 2026 | 由在职物理学家从自己的研究中贡献的端到端物理研究项目，从 proposal 一直做到论文稿；天体物理是论文点名的九个主要领域之一。 | 56 个任务中有 6 个属于天体物理；agent 拿到一份 PI 口吻的 prompt 和一份 proposal，在 sandbox 里最多工作 10 小时，交回计算产物和一份 `paper.pdf`。 | 确定性的 verifier 测试，再由 GPT-5.6 Sol 以 agent 方式按专家撰写的 rubric 评分，rubric 中的 blocker 条目决定能否通过；贡献者自己的论文稿在这套 rubric 下得 96.2%。 | [→](../works/frontierphysics.md) |
 
 ## Capability Matrix
 
@@ -108,6 +110,7 @@
 | AI's Capability in Assisting Scientific Research I: Literature Review | COS, GAL, GW | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | ◐ | **2.5** | ✔ | ✘ | ✔ | 2 | 0 | 4 | **8** |
 | VESTA / DAWN | STEL, GW | ✘ | ◐ | ✘ | ✔ | ✘ | ✘ | ✔ | **2.5** | ◐ | ✘ | ✔ | 3 | 2 | 1 | **7.5** |
 | First head-to-head comparison of agentic AI applied to the analysis of simulated data of the Einstein Telescope | GW | ? | ✘ | ✔ | ◐ | ✘ | ✘ | ✔ | **2.5** | ✘ | ✘ | ◐ | 3 | 0 | 4 | **7.5** |
+| FrontierPhysics | GEN | ? | ◐ | ◐ | ? | ◐ | ? | ✔ | **2.5** | ◐ | ✔ | ◐ | 2 | 0 | 3 | **7** |
 | ScienceBoard | CEL | ? | ✘ | ✘ | ✔ | ✘ | ◐ | ✔ | **2.5** | ✘ | ✘ | ✘ | 3 | ? | 2 | **5** |
 | gammapyGPT | HEA | ✘ | ✘ | ◐ | ✘ | ✘ | ✔ | ✔ | **2.5** | ✘ | ✘ | ✘ | 3 | 0 | 1 | **4** |
 | Enhancing Agentic Autonomous Scientific Discovery with Vision-Language Model Capabilities | COS, ACHEM | ? | ◐ | ✘ | ✔ | ✘ | ✘ | ✔ | **2.5** | ✘ | ◐ | ✔ | 0 | 0 | 1 | **2.5** |
@@ -124,6 +127,7 @@
 | AgentActionBench | GEN | ? | ✘ | ? | ? | ✔ | ? | ✔ | **2** | ◐ | ◐ | ? | 0 | ? | 3 | **4** |
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ✘ | ✘ | ? | ✔ | **2** | ✘ | ✘ | ✘ | 3 | ? | 0 | **3** |
 | CosmoPaperQA | COS | ◐ | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | **1.5** | ✘ | ✘ | ✘ | 3 | 2 | 2 | **7** |
+| STEMBench | STEL, TD | ✘ | ✘ | ✘ | ? | ✘ | ◐ | ✔ | **1.5** | ◐ | ✘ | ◐ | 3 | 0 | 3 | **7** |
 | AstroMLab 1 | GEN | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | **1** | ✘ | ✘ | ✘ | 3 | 3 | 3 | **9** |
 | gwBenchmarks | GW | ? | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ◐ | ✘ | ✘ | 3 | 0 | 3 | **6.5** |
 | SciVQR | GEN | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | **1** | ✘ | ✔ | ✘ | 2 | ? | 3 | **6** |
@@ -136,9 +140,11 @@ Repository note: 跨领域套件的总题数不能代替本领域数量。Termin
 
 ## Related Works
 
+- [FrontierPhysics](../works/frontierphysics.md)
 - [Astro2Method](../works/astro2method.md)
 - [Agent4Sci](../works/agent4sci.md)
 - [EurekaBench](../works/eurekabench.md)
+- [STEMBench](../works/stembench.md)
 - [AI's Capability in Assisting Scientific Research II: Project Planning and Proposal Evaluation](../works/ai-assisting-research-ii-project-planning.md)
 - [AI's Capability in Assisting Scientific Research I: Literature Review](../works/ai-assisting-research-i-literature-review.md)
 - [Imaging-101](../works/imaging-101.md)

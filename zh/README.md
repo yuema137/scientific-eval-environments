@@ -134,30 +134,30 @@ Domain 页回答的问题更具体：受评工作发生在哪个学科？一个�
 
 | Domain | Works |
 |---|--:|
-| [Physics](./domains/physics.md) | 60 |
-| [Chemistry](./domains/chemistry.md) | 48 |
-| [Biology](./domains/biology.md) | 49 |
-| [Materials Science](./domains/materials_science.md) | 34 |
-| [AI & Machine Learning Research](./domains/ai_ml_research.md) | 39 |
+| [Physics](./domains/physics.md) | 72 |
+| [Chemistry](./domains/chemistry.md) | 57 |
+| [Biology](./domains/biology.md) | 54 |
+| [Materials Science](./domains/materials_science.md) | 39 |
+| [AI & Machine Learning Research](./domains/ai_ml_research.md) | 42 |
 | [Mathematics](./domains/mathematics.md) | 22 |
-| [Medicine & Health](./domains/medicine_health.md) | 27 |
-| [Neuroscience & Cognitive Science](./domains/neuroscience_cognitive_science.md) | 15 |
-| [Astronomy](./domains/astronomy.md) | 38 |
-| [Earth Science](./domains/earth_science.md) | 18 |
+| [Medicine & Health](./domains/medicine_health.md) | 32 |
+| [Neuroscience & Cognitive Science](./domains/neuroscience_cognitive_science.md) | 17 |
+| [Astronomy](./domains/astronomy.md) | 40 |
+| [Earth Science](./domains/earth_science.md) | 21 |
 | [Computer Science](./domains/computer_science.md) | 9 |
-| [Environmental Science](./domains/environmental_science.md) | 8 |
+| [Environmental Science](./domains/environmental_science.md) | 9 |
 
 **工程**
 
 | Domain | Works |
 |---|--:|
-| [Electrical Engineering](./domains/electrical_engineering.md) | 20 |
-| [Robotics](./domains/robotics.md) | 23 |
-| [Software & Systems Engineering](./domains/software_systems_engineering.md) | 23 |
-| [Mechanical & Aerospace Engineering](./domains/mechanical_aerospace_engineering.md) | 15 |
+| [Electrical Engineering](./domains/electrical_engineering.md) | 24 |
+| [Robotics](./domains/robotics.md) | 24 |
+| [Software & Systems Engineering](./domains/software_systems_engineering.md) | 27 |
+| [Mechanical & Aerospace Engineering](./domains/mechanical_aerospace_engineering.md) | 18 |
 | [Energy Systems](./domains/energy_systems.md) | 6 |
 | [Civil & Structural Engineering](./domains/civil_structural_engineering.md) | 31 |
-| [Chemical Engineering](./domains/chemical_engineering.md) | 12 |
+| [Chemical Engineering](./domains/chemical_engineering.md) | 13 |
 
 更细的领域折并入这些规范化 domain（bioinformatics → Biology、GIS → Earth Science、psychology → Neuroscience & Cognitive Science 等），一份工作也可出现在多个 domain。web/UI agent、computer use 与纯评估方法学不属于科学或工程领域，不在此列出。
 
@@ -171,16 +171,16 @@ Activity 页跟着 agent 实际完成的工作走。它是在搜文献、跑 sim
 | Activity | 涵盖内容 | Works |
 |---|---|--:|
 | [科学问题求解与推理](./activities/scientific_problem_solving_reasoning.md) | 科学问答、推导、证明、定量与多模态问题求解、诊断推理 | 97 |
-| [科学软件与工作流工程](./activities/scientific_software_workflow_engineering.md) | 科学/工程代码、仓库与流水线工程、HDL 与形式化规约代码 | 79 |
-| [数据分析与统计推断](./activities/data_analysis_statistical_inference.md) | 统计分析与推断、生物信息学/组学分析、数据解读 | 49 |
-| [实验设计与科学发现](./activities/experiment_design_discovery.md) | 实验与观测规划、假设生成、规律发现 | 33 |
-| [模拟与科学计算](./activities/simulation_scientific_computing.md) | 数值模拟、PDE/FEM、MD/DFT、运行与构建科学模拟器 | 41 |
+| [科学软件与工作流工程](./activities/scientific_software_workflow_engineering.md) | 科学/工程代码、仓库与流水线工程、HDL 与形式化规约代码 | 83 |
+| [数据分析与统计推断](./activities/data_analysis_statistical_inference.md) | 统计分析与推断、生物信息学/组学分析、数据解读 | 57 |
+| [实验设计与科学发现](./activities/experiment_design_discovery.md) | 实验与观测规划、假设生成、规律发现 | 39 |
+| [模拟与科学计算](./activities/simulation_scientific_computing.md) | 数值模拟、PDE/FEM、MD/DFT、运行与构建科学模拟器 | 45 |
 | [文献检索与证据综合](./activities/literature_evidence_synthesis.md) | 文献检索、系统综述、证据综合、以文献为依托的抽取 | 25 |
-| [建模与预测](./activities/modeling_prediction.md) | 预测与代理建模、性质预测、预报 | 27 |
-| [优化与工程设计](./activities/optimization_engineering_design.md) | 参数与控制器调优、工程/逆向设计、材料与分子设计 | 32 |
-| [研究复现与重复](./activities/research_reproduction_replication.md) | 复现已发表的分析、结果与方法；匹配已报告的结论 | 14 |
-| [端到端研究](./activities/end_to_end_research.md) | 跨越多个主要阶段的多阶段研究生命周期 | 14 |
-| [实验室与仪器控制](./activities/laboratory_instrument_control.md) | 仪器、显微镜与光束线控制、实验室自动化、行为定义的控制代码 | 4 |
+| [建模与预测](./activities/modeling_prediction.md) | 预测与代理建模、性质预测、预报 | 30 |
+| [优化与工程设计](./activities/optimization_engineering_design.md) | 参数与控制器调优、工程/逆向设计、材料与分子设计 | 37 |
+| [研究复现与重复](./activities/research_reproduction_replication.md) | 复现已发表的分析、结果与方法；匹配已报告的结论 | 15 |
+| [端到端研究](./activities/end_to_end_research.md) | 跨越多个主要阶段的多阶段研究生命周期 | 17 |
+| [实验室与仪器控制](./activities/laboratory_instrument_control.md) | 仪器、显微镜与光束线控制、实验室自动化、行为定义的控制代码 | 5 |
 
 ---
 
@@ -190,7 +190,7 @@ Activity 页跟着 agent 实际完成的工作走。它是在搜文献、跑 sim
 
 一篇论文有 benchmark 分数，不等于它自动进入范围。如果 evaluation 只在最后的 results table 里出现，纯 training、optimization、data、memory 或 multi-agent work 仍然不收。具体判断时看这几件事：evaluation 有没有定义 objective，提供 feedback，选择 intervention，诊断 failure，或直接成为 experiment environment。
 
-"Works" 比 "benchmarks" 更广：集合中收录 benchmark、评估方法学、评估框架、面向评估的 RL 工作、综述与立场论文的卡片，每张卡片都会显式标注类型。目前共有 **439 张卡片**、**15 个 topic 页**、**19 个 domain 页**、**11 个 activity 页**，并在 [`zh/`](./README.md) 下配有中文镜像。
+"Works" 比 "benchmarks" 更广：集合中收录 benchmark、评估方法学、评估框架、面向评估的 RL 工作、综述与立场论文的卡片，每张卡片都会显式标注类型。目前共有 **471 张卡片**、**15 个 topic 页**、**19 个 domain 页**、**11 个 activity 页**，并在 [`zh/`](./README.md) 下配有中文镜像。
 
 ---
 

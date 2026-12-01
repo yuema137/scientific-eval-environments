@@ -49,6 +49,9 @@
 | SciΠvot | 2026 | 在由 LLM agent 推进的 AI 和机器学习研究项目里判断下一步该怎么走，这些节点上 PI 曾纠正过 agent。 | 248 个案例中的 59 个，来自 9 个项目。 | 二选一，以人工纠正的计划为准，两种选项顺序取平均；有 13 人的人类基线。 | [→](../works/scipivot.md) |
 | Expenditure Horizon | 2026 | 加速语言模型训练：让 NanoGPT 在 8 块 H100 上以最短 wall-clock 时间把 FineWeb 验证 loss 降到 3.28，并比较 agent 和人类每花一美元换来的提升。 | 1 个优化任务（modded-nanogpt speedrun，从 85.56 s 的第 78 号纪录起步）；六次高花费 agent 运行，每次最多 $10,000、5 天。 | 受保护的 runner 给训练计时，受保护的 validator 从 logits 算 loss；声称的提升要重跑 40 次以上；agent 的收益曲线与根据 speedrun 的 82 条历史纪录估出的人类收益曲线对比（每提升 1% 约 $2,500）。 | [→](../works/expenditure-horizon.md) |
 | AIS-Bench | 2026 | 把自动化机器学习研究拆成几个阶段：根据上下文重建一篇已发表 ML 论文的 idea，把它实现成代码，再根据指定证据报告结论。 | 753 个带可执行参考实现的 <Context, Idea, Code, Paper> 四元组，取自 3,174 篇机器学习论文；共评测 13 个系统，包括 prompting 策略、专用系统和端到端 agent。 | 每个阶段用各自的指标对照这个四元组自己的参考答案打分，其中基于 judge 的部分用留出的人工判断做过验证；三个阶段里实现阶段得分最低。 | [→](../works/ais-bench.md) |
+| Auto-Research Arena | 2026 | 在一个共享的语言模型预训练代码库上，从九个效率目标中选一个去改进，同时不能损失模型质量。九个目标是参数量、训练 token 数、优化器更新步数、训练 FLOPs、峰值显存、训练时间、KV-cache 显存、解码延迟和长 prompt 延迟。 | 同一个环境里有 9 个目标；每轮搜索可花 100 次计费实验，每个候选最多在一块 A100 上训练 600 s；在两个基础模型下比较六个 LLM harness 和一个非 agent 的 TPE baseline。 | 先过准入门槛（验证集 BPB < 1.05，并满足资源和正确性限制），再取实测的最佳目标值；按九个目标上 harness 两两比较的结果算 Elo 分。 | [→](../works/auto-research-arena.md) |
+| CoEvoBench | 2026 | 让 AI researcher 开发一个 agent 系统：微调一个 9B 基础模型、重写它的 harness，或者两者都做，最后提交一组冻结的模型与 harness。 | 5 个目标 agent 领域（SWE-bench Verified、TB-Lite、AppWorld、τ²-bench Telecom、BFCL-V4），各分 visible、selection 和 test 三个 split；每次运行给 24 小时、四块 GPU 和 100 美元的 teacher 模型预算；五个 LLM researcher，各跑三次。 | 冻结的提交只在保留的 test 任务上评一次，用各领域自己的执行指标打分，结果报告为基础模型与参考水平之间的差距缩小了多少比例；被标记的运行由人工审查，违规的重新计分。 | [→](../works/coevobench.md) |
+| OWE-Bench | 2026 | 改进一个已经能用的机器学习产物，让它在 agent 从没见过的条件下也能表现良好。 | 26 个任务中有 6 个属于机器学习；每个任务 4–18 小时（中位数 8 小时），每个模型跑 8 次。 | 冻结后的产物在隐藏条件下通过执行或仿真打分，再在 baseline 和上限之间归一化；不用 LLM judge。 | [→](../works/owe-bench.md) |
 
 ## Capability Matrix
 
@@ -112,13 +115,16 @@
 | AI4AI-Bench | LM, CV, RL, MLE | ? | ✘ | ✔ | ◐ | ✘ | ✔ | ✔ | **3.5** | ✘ | ✘ | ✘ | 3 | 1 | 4 | **8** |
 | DSBench | DS | ? | ◐ | ◐ | ◐ | ✘ | ✔ | ✔ | **3.5** | ✔ | ✘ | ✘ | 2 | 2 | 2 | **7** |
 | MLGym | CV, LM, RL, GT | ✔ | ◐ | ◐ | ✘ | ✘ | ◐ | ✔ | **3.5** | ✘ | ✘ | ✘ | 3 | 1 | 3 | **7** |
+| CoEvoBench | MLE | ? | ◐ | ✔ | ? | ✘ | ✔ | ✔ | **3.5** | ◐ | ✘ | ◐ | 3 | 0 | 3 | **7** |
 | SUPER | CODE | ◐ | ✘ | ✘ | ✘ | ◐ | ✔ | ✔ | **3** | ◐ | ✘ | ✘ | 3 | 3 | 3 | **9.5** |
 | MLE-Dojo | MLE | ✘ | ◐ | ◐ | ✘ | ✘ | ✔ | ✔ | **3** | ✔ | ✘ | ✘ | 3 | 1 | 3 | **8** |
 | DA-Code | DS | ? | ◐ | ✘ | ◐ | ✘ | ✔ | ✔ | **3** | ✘ | ✘ | ✘ | 3 | 2 | 3 | **8** |
 | HarnessDev | GEN | ? | ✘ | ✔ | ? | ✘ | ✔ | ✔ | **3** | ◐ | ✘ | ◐ | 3 | 1 | 3 | **8** |
 | MLAgentBench | MLE | ✘ | ◐ | ◐ | ? | ✘ | ✔ | ✔ | **3** | ✘ | ◐ | ✔ | 2 | 1 | 3 | **7.5** |
 | Expenditure Horizon | LM, SYS | ? | ◐ | ✔ | ? | ✘ | ◐ | ✔ | **3** | ◐ | ✘ | ✔ | 3 | 0 | 2 | **6.5** |
+| Auto-Research Arena | LM, SYS | ? | ◐ | ◐ | ? | ✘ | ✔ | ✔ | **3** | ◐ | ✘ | ? | 3 | 0 | 3 | **6.5** |
 | RE-Bench | SYS, MLE | ? | ◐ | ✔ | ? | ✘ | ◐ | ✔ | **3** | ✔ | ✘ | ✔ | 2 | 0 | 2 | **6** |
+| OWE-Bench | MLE | ◐ | ✘ | ✔ | ? | ✘ | ✘ | ✔ | **2.5** | ✘ | ✘ | ✔ | 3 | 0 | 3 | **7** |
 | ResearchCodeBench | CODE | ? | ✘ | ✘ | ? | ✔ | ✔ | ✘ | **2** | ◐ | ✘ | ✔ | 3 | 2 | 3 | **9.5** |
 | BLADE | DS | ? | ◐ | ✘ | ✘ | ✘ | ✔ | ◐ | **2** | ◐ | ◐ | ✘ | 2 | 1 | 3 | **7** |
 | IdeaBench | IDEA | ✘ | ✘ | ✘ | ? | ✔ | ✔ | ✘ | **2** | ◐ | ◐ | ✔ | 0 | 3 | 2 | **7** |
@@ -136,10 +142,13 @@ Repository note: 未知集中在两列。`Net` 在 30 行里有 16 行是 `?`：
 
 ## Related Works
 
+- [OWE-Bench](../works/owe-bench.md)
+- [CoEvoBench](../works/coevobench.md)
 - [AlphaIdeaBench](../works/alphaideabench.md)
 - [SciΠvot](../works/scipivot.md)
 - [AutoDataBench](../works/autodatabench-auto-research.md)
 - [EurekaBench](../works/eurekabench.md)
+- [Auto-Research Arena](../works/auto-research-arena.md)
 - [AIS-Bench](../works/ais-bench.md)
 - [SAEScientist-Bench](../works/saescientist-bench.md)
 - [HarnessDev](../works/harnessdev.md)

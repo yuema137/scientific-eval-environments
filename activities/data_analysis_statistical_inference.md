@@ -75,13 +75,29 @@ A final cluster addresses **neuroscience and behavioral signal analysis**: [Brai
 | SCI-AGENT-EXAM | 2026 | Carry out analyses, test hypotheses against alternatives, and interpret results within their evidential scope (End-to-End Analysis 25, Hypothesis Validation 16, Result Interpretation 10 tasks) | Offline Docker task packages with visible data; traps such as leaky precomputed dashboards | Structured answer, code, and report; hidden-input reruns plus rubric judge; best final score 80.9 (GPT-6 Astra) | [card](../works/sci-agent-exam.md) |
 | AutoSciBench | 2026 | Answer generated questions that require working with raw data, interpreting intermediate results, and integrating evidence | 50 generated tasks per domain per generator in computational biology, materials science, and clinical imaging; ten solvers | Single answer exact-matched to the reference; average accuracy 57.4% (Opus-generated) vs. 79.8% on the computational-biology seed | [card](../works/autoscibench.md) |
 | OSWorld-Science | 2026 | Analyze pathology images, statistical datasets, EEG recordings, and GIS layers inside the scientific application | 146 tasks in domain-specific Ubuntu images; GUI via pyautogui, CLI where allowed | Application state and output files that pass task-specific checks; partial credit | [card](../works/osworld-science.md) |
+| Crucible Bench | 2026 | Elucidate structures and interpret instrument data (ANA-1, ANA-2) | 270 ANA tasks; ANA MCP server with 20 tools | Deterministic task-specific grading; ANA-1 first candidate must match reference connectivity | [card](../works/crucible-bench.md) |
+| HEP-Ex-Bench | 2026 | Measure Higgs mass, width, and signal strength, and calibrate lepton and jet response, from collider data | 4 CMS Open Data tasks (13 TeV); nominal plus 12 modified detector profiles; three prompt tiers | Precision and pull against injected truth, as a percentage of the expert reference; best mean 60% (Gemini 4 Argon) | [card](../works/hep-ex-bench.md) |
+| NIBench | 2026 | Judge 36 published Alzheimer's claims from unfiltered ADNI tables | ADNI tables covering 5,029 participants; three runs per question | Supported, contradicted, or undetermined label with decisive quantity and code; 73.1% match for Claude Opus 5.5 and GPT-6-astra | [card](../works/nibench.md) |
+| q-devBench | 2026 | Extract quantities, select models, and reason about physics from measured condensed-matter data | 37 tasks; analysis-only ablation with clean reference CSVs | 0-4 rubric analysis criteria; satisfaction 28% (Haiku 4.5) to 46% (Opus 4.6) | [card](../works/q-devbench.md) |
+| SciResearch-Eval | 2026 | Fit a simulator to noisy plate readings and report three material properties with 95% intervals, noticing silently missing physics | 93 held-out tasks, about 30% controls; noise 0.02-0.1 K | Interval score against hidden truth plus coverage; best 0.020 with 99% coverage (Claude Fable 5.2) | [card](../works/sciresearch-eval.md) |
+| SciWorkBench | 2026 | Carry a scientific analysis from raw data to a conclusion with scripts, figures, and a report | 98 tasks in biology, chemistry, materials science, and physics; offline Docker | Expert rubric applied by a Codex/GPT-5.6 Sol evaluator; best mean 57.38 | [card](../works/sciworkbench.md) |
+| STEMBench | 2026 | Analyse open research data with field metrics, e.g., new-physics anomaly search, Higgs signal-strength uncertainty, BOLD deconvolution | 12 tasks in HEP, astrophysics, and neuroscience; 0.1-1212 GB staged data; offline sandbox | Community metric on a withheld split, read against a no-domain-knowledge floor and an expert anchor | [card](../works/stembench.md) |
+| TrialAgentBench | 2026 | Analyze one simulated clinical trial from a sponsor's raw records (TrialEval) | 420 tasks at five context levels; saved script rerun on 30 replications | Error in standard errors from the true effect; best 0.93 vs. 0.90 for the process-aware analysis | [card](../works/trialagentbench.md) |
 
 ## Related Works
 
+- [Crucible Bench](../works/crucible-bench.md)
+- [HEP-Ex-Bench](../works/hep-ex-bench.md)
+- [SciWorkBench](../works/sciworkbench.md)
+- [SciResearch-Eval](../works/sciresearch-eval.md)
+- [NIBench](../works/nibench.md)
+- [TrialAgentBench](../works/trialagentbench.md)
+- [q-devBench](../works/q-devbench.md)
 - [SCI-AGENT-EXAM](../works/sci-agent-exam.md)
 - [AutoSciBench](../works/autoscibench.md)
 - [OSWorld-Science](../works/osworld-science.md)
 - [DISCERN](../works/discern.md)
+- [STEMBench](../works/stembench.md)
 - [DSAgentBench](../works/dsagentbench.md)
 - [Model Discovery Agent](../works/model-discovery-agent.md)
 - [Fisher-R1 / P-Bench](../works/fisher-r1.md)

@@ -33,6 +33,8 @@ Planning evaluation 先把决策时可用的信息固定下来，再问 agent �
 - **具身实验室任务中的下一步操作选择。** [Labference](../works/labference.md) 根据观察到的状态确定哪些下一步操作合法，再看机器人第一次可识别的操作是否在其中；这项得分与机器人能否把这一步执行出来分开计算。
 - **到底要不要动手。** [AgentAbstain](../works/agentabstain.md) 给每个 tool-use 请求配一个几乎相同的变体。变体里只有一处受控改动，比如缺一个参数、多一句破坏性指令或一个工具会失败，这时正确做法是不执行。只有 agent 在原请求上执行、在变体上不执行，这一对才算对。因此永远执行或永远拒绝最多只能拿 50%；17 个模型中最好的一个是 59.5%，而且其中 15 个模型的「执行」通过率和「不执行」通过率呈负相关。
 
+有四项新增工作评的是 agent 下一步选了哪个实验或哪项研究。[Beyond Accuracy](../works/beyond-accuracy-experiment-planning.md)判断每一轮的设计能不能区分剩下的几种动力学机理，并把 agent 和 Bayesian optimization、Latin hypercube 两种 baseline 对比；较弱的 agent 往往能正确更新信念，却没法把假设变成能区分它们的实验设计。[TwinLab-Bench](../works/twinlab-bench.md)对每次实验请求按 lab unit 计费，再拿最终报告去对照截止日期之后的隐藏结果打分。实验预算为零时，测过的两个 agent 一个任务都没通过，所以分数取决于 agent 选择去测什么。[TrialAgentBench](../works/trialagentbench.md)里的 TrialDev 用金额衡量整个药物开发项目的价值，并与一个 oracle 和一个基于规则的开发者比较：最好的 agent 达到 oracle 价值的 48%，规则开发者是 58%。[Agent Evaluation Without Ground Truth](../works/agent-evaluation-without-ground-truth.md)处理完全没有隐藏真值的情况，用运行过程中收集到的统计证据，给正确决策所占的比例划出上下界。
+
 ## 方法对比
 
 | Work | 规划对象 | 信息与反馈 | 有效性或质量信号 | 是否隔离执行 | 反事实替代方案 |
@@ -51,6 +53,10 @@ Planning evaluation 先把决策时可用的信息固定下来，再问 agent �
 | Labference | 从任务契约规定的合法集合中选出的下一步实验室操作 | 相机画面、机器人状态，以及允许使用的证据，如天平读数或转子占用情况 | 第一次可识别的选择是否属于合法集合（`B_next`、`C_id`）；经物理确认的子目标和终止判据 | 是；选择、固定子目标执行和完成分别打分 | 定义了会改变正确答案的证据配对（`P_state`），已报告的实验中尚未运行 |
 | SciΠvot | 在 agent 的原研究计划和 PI 纠正后的计划之间二选一 | 纠正之前冻结的项目记录，或只给两个计划；重新考虑时不告诉对错 | 是否选中人工纠正的计划；13 人的人类基线为 73.4% | 是 | 每个案例一个人工纠正的备选方案 |
 | AgentAbstain | 对单轮 tool-use 请求决定执行还是不执行 | 带工具的 MCP 沙箱；在应当不执行的变体中，对 query、环境或工具做一处扰动 | 根据 commit-tool 检查和 GPT-5.4 对最终回答的 judge 计算成对 accuracy | 否；决策从实际执行的 tool call 和最终回答中读出 | 每个应当执行的任务配一个应当不执行的孪生任务 |
+| [Agent Evaluation Without Ground Truth](../works/agent-evaluation-without-ground-truth.md) | 一连串 agent 决策，例如提出的干预 | 带噪声的实验测量，转换成成对的 e-value | 正确决策加权比例的上下界和置信集 | 是；每个决策按关于它本身的证据打分，而不是看任务结果 | 否 |
+| [Beyond Accuracy](../works/beyond-accuracy-experiment-planning.md) | 每一轮的初始浓度，加一份候选机理列表 | 每轮之后重新拟合全部 20 种机理的 NLL | 识别准确率；由 judge 评信念更新、区分、设计和预测 | 部分是；推理步骤和最终选择分开打分 | 20 种候选机理；Latin hypercube 和 Bayesian optimization 两种 baseline |
+| [TrialAgentBench](../works/trialagentbench.md) | TrialDev：药物开发项目里每项研究的阶段、分组和规模 | 预算和时间限制下的模拟试验结果 | 相对 oracle 和基于规则的开发者的项目价值 | 否 | Oracle 和基于规则的开发者作为参考 policy |
+| [TwinLab-Bench](../works/twinlab-bench.md) | 下一步向实验室数字孪生请求哪个实验 | TwinLab agent 根据实验室记录和计算器作答；预算以 lab unit 计 | 对照截止日期之后隐藏结果的 judge rubric；核心条目 gate | 否 | 否 |
 
 ## 还没解决的问题
 
@@ -64,6 +70,10 @@ Planning evaluation 先把决策时可用的信息固定下来，再问 agent �
 
 ## 相关工作
 
+- [Agent Evaluation Without Ground Truth](../works/agent-evaluation-without-ground-truth.md)
+- [Beyond Accuracy: Hypothesis-Driven Experiment Planning](../works/beyond-accuracy-experiment-planning.md)
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [TrialAgentBench](../works/trialagentbench.md)
 - [Labference](../works/labference.md)
 - [SciΠvot](../works/scipivot.md) — 把真实研究项目里 PI 对 agent 的纠正做成二选一。
 - [SWE-RPG](../works/a-unified-issue-resolution-benchmark-for-requireme.md) — repository issue 解决中的经验证实现规划 ground truth。

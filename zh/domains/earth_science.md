@@ -28,6 +28,9 @@
 | OSWorld-Science | 2026 | 在 QGIS 里做地理空间分析。 | 146 个任务中的 6 个；GUI 或 CLI 操作。 | 任务专属评测器检查保存下来的软件状态和文件；结果做精确匹配或按容差判断，可得部分分；不用 judge。 | [→](../works/osworld-science.md) |
 | Agent4Sci | 2026 | 改进已发表的 ML 模型：作物类型和地块分割（GEO-Bench-2、GTPBD），以及矿物分类（LITHOS）。 | 20 个 benchmark 中的 3 个；8 块 H200、12 小时。 | 由独立的评测 agent 在封存测试集上计算相对于复现出的已发表最佳结果的提升；LLM 审查作弊。 | [→](../works/agent4sci.md) |
 | SciΠvot | 2026 | 在由 LLM agent 推进的地球科学项目里判断下一步该怎么走，这些节点上 PI 曾纠正过 agent。 | 248 个案例中的 5 个，来自 2 个项目。 | 二选一，以人工纠正的计划为准，两种选项顺序取平均；有 13 人的人类基线。 | [→](../works/scipivot.md) |
+| OWE-Bench | 2026 | 风暴潮预报，这是套件里科学计算任务中点名的地球科学例子：改进一个已经能用的预报产物，让它在 agent 从没见过的条件下依然成立。 | 26 个任务的工程套件里有 7 个科学计算任务，其中点名的地球科学任务有 1 个（风暴潮预报）；预算 4–18 小时。 | 冻结后的产物在隐藏条件下按连续目标（如预报技巧）打分，再在 baseline 和上限之间归一化；不用 LLM judge。 | [→](../works/owe-bench.md) |
+| RecurSciBench | 2026 | 数据驱动的地球与空间科学建模，例如根据气象数据预测每半小时的 CO₂ 通量、预报地表水，用来检验一个自我改进的研究 agent 演化出的状态能否迁移到保留任务上。 | 演化池中有 10 个地球与空间科学任务族（20 个任务），另有 5 个保留的建模任务，均由 agent 流水线从原始数据集生成。 | 在保留目标上对照经验证的参考解计算归一化任务分；提升是按任务成对比较初始状态和演化后状态的变化。 | [→](../works/recurscibench.md) |
+| TwinLab-Bench | 2026 | 面对一份按时间截断的真实实验记录，决定该做哪些实验。这里是一个覆盖物理、生命和工程科学的 52 任务套件中的地球科学部分。 | 52 个任务中有 3 个属于地球科学；agent 在预算内向 TwinLab agent 提交实验请求，后者根据记录和基于这个实验室数据的计算器作答，最后 agent 交一份报告。 | 视觉语言模型 judge 对照隐藏的截断后结果给最终报告打分，rubric 中的核心条目决定能否得分（漏掉一个核心条目就得 0 分）；报告了 judge 的可重复性和 judge 之间的一致性（Cohen's κ = 0.83）。 | [→](../works/twinlab-bench.md) |
 
 ## Capability Matrix
 
@@ -75,11 +78,14 @@
 | EurekaBench | GPH, HYD | ✔ | ✔ | ✔ | ✘ | ◐ | ◐ | ✔ | **5** | ◐ | ✔ | ◐ | 2 | 0 | 3 | **7** |
 | Imaging-101 | GPH, RS, ATM | ? | ◐ | ◐ | ✔ | ✔ | ✔ | ✔ | **5** | ◐ | ✔ | ✘ | 2 | 0 | 3 | **6.5** |
 | ScienceAgentBench | GIS | ✘ | ✘ | ✔ | ◐ | ✔ | ✔ | ✔ | **4.5** | ◐ | ✔ | ✔ | 2 | 1 | 2 | **7.5** |
+| TwinLab-Bench | GEN | ? | ◐ | ✔ | ? | ✔ | ✔ | ✔ | **4.5** | ? | ✔ | ◐ | 1 | 0 | 4 | **6.5** |
 | OSWorld-Science | GIS | ◐ | ✘ | ✔ | ✔ | ✘ | ◐ | ✔ | **4** | ? | ✘ | ◐ | 3 | 0 | 3 | **6.5** |
 | GeoNatureAgent Benchmark | GIS, ENV, RS | ✘ | ✘ | ✔ | ◐ | ✘ | ✔ | ✔ | **3.5** | ✘ | ✘ | ✘ | 3 | 1 | 2 | **6** |
 | SciVisAgentBench | ESM | ? | ✘ | ◐ | ✔ | ✘ | ✔ | ✔ | **3.5** | ✘ | ✘ | ✘ | 2 | ? | 1 | **3** |
 | AutoResearchEval | GPH, CLI | ◐ | ✔ | ✘ | ? | ◐ | ? | ✔ | **3** | ◐ | ✔ | ◐ | 1 | 1 | 3 | **7** |
 | DrBencher | GPH | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | **3** | ✘ | ✘ | ✔ | 3 | 1 | 1 | **6** |
+| RecurSciBench | ATM, HYD | ? | ✘ | ◐ | ? | ✘ | ✔ | ✔ | **2.5** | ✘ | ✘ | ◐ | 3 | 1 | 3 | **7.5** |
+| OWE-Bench | OCE | ◐ | ✘ | ✔ | ? | ✘ | ✘ | ✔ | **2.5** | ✘ | ✘ | ✔ | 3 | 0 | 3 | **7** |
 | Agent4Sci | RS, GEOL | ? | ✘ | ✘ | ? | ◐ | ✔ | ✔ | **2.5** | ◐ | ✘ | ◐ | 2 | 0 | 3 | **6** |
 | ScienceIDE | OCE, ATM | ? | ✘ | ✔ | ✘ | ✘ | ✘ | ✔ | **2** | ? | ✘ | ◐ | 3 | ? | 3 | **6.5** |
 | HydroAgent | HYD | ? | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | **2** | ✔ | ✘ | ✘ | 3 | 0 | 2 | **6** |
@@ -96,6 +102,9 @@ Repository note: AutoResearchEval 的数量按论文原始领域标签统计。�
 
 ## Related Works
 
+- [RecurSciBench](../works/recurscibench.md)
+- [OWE-Bench](../works/owe-bench.md)
+- [TwinLab-Bench](../works/twinlab-bench.md)
 - [Agent4Sci](../works/agent4sci.md)
 - [SciΠvot](../works/scipivot.md)
 - [EurekaBench](../works/eurekabench.md)

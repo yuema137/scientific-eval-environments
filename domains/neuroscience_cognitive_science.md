@@ -25,6 +25,8 @@ Neuroscience together with psychology and cognitive science.
 | MiraMind | 2025 | Evidence-constrained mental-health and clinical-psychology reasoning — cognitive-pattern appraisal, counseling-strategy selection, and psychiatric judgment — where the warranted specificity and certainty of interpretations is itself evaluated (folds into Neuroscience & Cognitive Science). | Six task families over 13 datasets (appraisal, diagnosis, intervention, multi-step psychiatry QA, abstraction, verification) spanning informal user narratives, counseling dialogues, psychiatric board-style QA, and Cochrane review abstracts; 20 LLMs. | Per-family outcome metrics (Micro-F1, Jaccard, expert-scoring-point recall, Macro-F1) plus an LLM-as-judge trajectory rubric (usability, logical structure, informational contribution) validated on 100 human-annotated trajectories. | [→](../works/miramind.md) |
 | EurekaBench | 2026 | Discover mechanisms behind C. elegans premotor states, foraging, navigation, and neural dynamics, and behind human brain responses to visual and language input. | 10 of 26 problems: six on the c302 C. elegans simulator and four on the TRIBE v2 brain-response model; up to 4 h on one H100. | Constraint tests gate the score; predictive accuracy on held-out data from original studies or simulators; insight questions judged by two agentic LLM judges. | [→](../works/eurekabench.md) |
 | Agent4Sci | 2026 | Improve the published ML model for fluid-intelligence regression from brain data (NeuroGraph). | 1 of 20 benchmarks; 12 hours on 8 H200 GPUs. | Relative improvement over the reproduced published best on a sequestered test set, run by a separate evaluation agent; LLM audit for misconduct. | [→](../works/agent4sci.md) |
+| NIBench | 2026 | Neuroimaging analysis — structural, diffusion and functional MRI, PET and multimodal processing pipelines — and clinical-neuroscience judgment of published Alzheimer's-disease claims from ADNI data. | 56 execution tasks (single-tool, multistep pipeline, group analysis, problematic-input) each run protocol-guided and protocol-unspecified, a 28/28 skill-evolution split, and 36 claims from three published Alzheimer's studies over ADNI tables on 5,029 participants; 19 models. | Deterministic graders with no language model (shape and affine agreement, mask Dice ≥ 0.95, numeric tolerances); claims scored on conclusion agreement with an expert reference analysis (73.1% for both main models), evidence reproducibility and analytical route. | [→](../works/nibench.md) |
+| STEMBench | 2026 | Neuroscience data problems: fMRI-based autism classification with a held-out site (ABIDE), neural-mass-model family identification, digital twins and parameter recovery, and haemodynamic (BOLD) deconvolution. | 5 of 12 tasks; an offline agent submits predictions on withheld splits, each task anchored by a no-domain-knowledge floor and a reimplemented published method. | Each field's own metric computed host-side on the withheld split; some model's mean exceeds the expert anchor only on neural-mass-model family identification. | [→](../works/stembench.md) |
 
 ## Capability Matrix
 
@@ -72,6 +74,7 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | ScienceAgentBench | PSY, COG | ✘ | ✘ | ✔ | ◐ | ✔ | ✔ | ✔ | **4.5** | ◐ | ✔ | ✔ | 2 | 1 | 3 | **8.5** |
 | Neuroscience Data-to-Discovery Case Study | BEH, SYS | ? | ◐ | ◐ | ✔ | ◐ | ✔ | ✔ | **4.5** | ◐ | ✔ | ? | 3 | 0 | 4 | **8.5** |
 | EurekaBench | SYS, BEH, CNEU | ✔ | ✔ | ✔ | ✘ | ◐ | ? | ✔ | **4.5** | ◐ | ✔ | ◐ | 2 | 1 | 3 | **8** |
+| NIBench | IMG, DIS | ✘ | ◐ | ◐ | ✔ | ◐ | ✔ | ✔ | **4.5** | ◐ | ◐ | ? | 2 | 1 | 4 | **8** |
 | BrainBench (EEG) | EPHYS, SLEEP, COG | ? | ✘ | ✘ | ✔ | ✘ | ✔ | ✔ | **3** | ✘ | ◐ | ? | 2 | 3 | 3 | **8.5** |
 | Model Discovery Agent | EPHYS, CELL, CNEU | ✘ | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ | **3** | ✘ | ✘ | ✔ | 3 | 0 | 4 | **8** |
 | Rodent-Bench | BEH | ✘ | ✘ | ◐ | ✔ | ✘ | ✔ | ✘ | **2.5** | ✘ | ✘ | ◐ | 3 | 2 | 2 | **7.5** |
@@ -80,6 +83,7 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | BrainBench | COG, SYS, CELL, DIS, DEV | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | ✘ | **2** | ✔ | ✘ | ✔ | 3 | 2 | 3 | **10** |
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ? | ? | ? | ✔ | **2** | ✘ | ✘ | ◐ | 3 | ? | 0 | **3.5** |
 | MiraMind | MH, CLIN | ? | ✘ | ✘ | ✘ | ◐ | ✔ | ✘ | **1.5** | ✘ | ✔ | ◐ | 2 | 3 | 2 | **8.5** |
+| STEMBench | IMG, CNEU | ✘ | ✘ | ✘ | ? | ✘ | ◐ | ✔ | **1.5** | ◐ | ✘ | ◐ | 3 | 0 | 3 | **7** |
 | ConceptPsy | PSY | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | **0** | ✘ | ✘ | ✔ | 3 | 3 | 3 | **10** |
 | CPsyExam | PSY, CLIN | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | **0** | ✘ | ✘ | ◐ | 2 | 3 | 2 | **7.5** |
 | PsychCounsel-Bench | CLIN | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | **0** | ✘ | ✘ | ◐ | 3 | 3 | 1 | **7.5** |
@@ -88,8 +92,10 @@ Repository note: a suite-wide total does not establish this domain’s item coun
 
 ## Related Works
 
+- [NIBench](../works/nibench.md)
 - [Agent4Sci](../works/agent4sci.md)
 - [EurekaBench](../works/eurekabench.md)
+- [STEMBench](../works/stembench.md)
 - [Model Discovery Agent](../works/model-discovery-agent.md)
 - [BrainBench (EEG)](../works/brainbench-eeg.md)
 - [MetaSyn](../works/metasyn.md)

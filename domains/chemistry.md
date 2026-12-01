@@ -58,6 +58,15 @@ Chemistry as the science, including computational chemistry and molecular design
 | OSWorld-Science | 2026 | Draw molecules in ChemDraw and plan retrosynthesis in ASKCOS through their interfaces. | 43 of 146 tasks (ChemDraw 21, ASKCOS 21); 12 vision-language models, about 44% for the best model in this domain. | Task-specific evaluators check the saved application state and files; exact match or tolerance on results, partial credit; no judge. | [→](../works/osworld-science.md) |
 | Agent4Sci | 2026 | Improve published ML models for olfactory similarity, fuel octane, and polymer conductivity of mixtures (CheMixHub) and molecule retrieval from mass spectra (MassSpecGym). | 2 of 20 benchmarks (4 tasks); 12 hours on 8 H200 GPUs. | Relative improvement over the reproduced published best on a sequestered test set, run by a separate evaluation agent; LLM audit for misconduct. | [→](../works/agent4sci.md) |
 | Autonomous Science Bench | 2026 | Budgeted closed-loop discovery on published chemistry experiments: find hits and learn a predictive model for a propylene campaign and a Suzuki coupling campaign. | 2 of 6 campaigns: Propylene on a digital twin (3 rounds × 20 from a 736-design pool) and Suzuki replaying recorded measurements (4 × 48 from 2,764); the agent orders batches through a lab CLI and submits a sandboxed `predict(design)` function. | Two deterministic gates, both required: discovery (≥7 hits for Propylene; ≥32 standouts for Suzuki) and learning (NDCG@20 ≥ 0.52; NDCG@100 ≥ 0.37) on 244 and 1,844 held-out designs. | [→](../works/autonomous-science-bench.md) |
+| Beyond Accuracy: Hypothesis-Driven Experiment Planning | 2026 | Identify which of 20 candidate catalytic kinetic mechanisms (M1–M20) generated a hidden reaction system by choosing initial substrate, catalyst and product concentrations over five rounds of noisy experiments. | 200 simulated reaction systems (COPASI), up to five rounds each; reasoning analysis on a 40-system subset; ten LLM agents against Latin-hypercube and Bayesian-optimization baselines. | Deterministic: probability that the true mechanism has the lowest negative log-likelihood after refitting all candidates; four-step reasoning probes scored by cross-judging LLMs, checked against two chemistry experts on 60 traces. | [→](../works/beyond-accuracy-experiment-planning.md) |
+| Crucible Bench | 2026 | Use real chemistry tools across the design-make-test-analyze cycle: constrained molecular design, retrosynthesis, reaction conditions and yields, procedure-to-protocol, budgeted reaction optimization, quantum-chemical and molecular-dynamics simulation, structure elucidation and instrument-data analysis. | 1,078 test tasks in 12 families built from 18 published datasets; a ReAct agent with 10–100 tool calls per task over seven MCP tool servers (75 domain tools); 14 models, with and without tools. | Deterministic sandboxed graders per family (energy error ≤ 1.0 kcal/mol, InChIKey connectivity match, patent-route match, yield within 10 points, Opentrons/PyLabRobot feasibility, random-search-normalised yield); no LLM judge. | [→](../works/crucible-bench.md) |
+| Openhagen Worlds | 2026 | Experimental reasoning in procedurally generated chemistry worlds: structure elucidation, titration equilibria, kinetics, process design, chromatography method, electrochemical mechanism, and reaction-network discovery. | ChemistryWorld families (five per the text, six named in the figure) plus the reaction-network discovery world, 3 core levels each with 24 withheld final instances per level; budgeted experiments ending in a committed answer. | Deterministic verifier against a hidden truth (exact match or published tolerance); every level calibrated so a scripted oracle succeeds and naive and shortcut policies fail. | [→](../works/openhagen-worlds.md) |
+| PaperBenchX | 2026 | Reproduce one key experiment from a published computational-chemistry paper using the field's own simulator or software stack. | 8 of 93 expert-built paper-reproduction tasks; agent edits a starter submission with a `reproduce.sh`, median 7-hour limit. | Clean replay with network off, then deterministic checks (schema, units, finite values, tolerances) plus a GPT-5.6-sol judge on a hidden expert rubric; full reproduction requires R > 0.9. | [→](../works/paperbenchx.md) |
+| RecurSciBench | 2026 | Data-driven chemistry modeling and analysis tasks built from raw scientific datasets, used to test whether a self-improving research agent's evolved state transfers to held-out tasks. | 9 chemistry evolution families (18 linked modeling/analysis tasks) and 5 held-out chemistry modeling tasks; four self-improving systems on GLM-5.3-Flash, six-hour limit per run. | Submission metric on held-out targets, normalised against an execution-validated reference solution (reference = 0.5, optimum = 1); evolution gain is the paired per-task change from the initial state. | [→](../works/recurscibench.md) |
+| SciWorkBench | 2026 | Carry a real chemistry or materials analysis from raw data to a defensible conclusion, e.g. deciding which candidate model explains stability differences in acidic oxygen evolution on RuO2, or a PCET HEOM simulation. | Chemistry/Materials group of 98 tasks from peer-reviewed studies or private expert projects (per-domain count only in a figure); offline Docker, scripts, figures and a report per task; 13 model–harness agents. | Expert-authored rubric applied by a Codex/GPT-5.6 Sol evaluator on anonymized trajectories; no human–evaluator agreement reported. Best Chemistry/Materials score 67.59. | [→](../works/sciworkbench.md) |
+| TwinLab-Bench | 2026 | Decide which chemistry experiments to run against a time-cut real lab record, reaching the conclusion recorded after the cut. | 7 of 52 tasks (claim reviews, troubleshooting, research campaigns); experiment requests answered by a TwinLab agent running calculators on the lab's data, under budgets in lab units. | Vision-language-model judge scores the report against a rubric with gating core items, against the hidden post-cut results; repeated and cross-judge agreement reported (κ = 0.83). | [→](../works/twinlab-bench.md) |
+| Unsatz | 2026 | Invent the structural form of a hidden model, not just fit coefficients, for simulated chemical-kinetics and reaction–diffusion systems. | 8 of 80 generated worlds (4 Kinetics, 4 Reaction–diffusion); the agent buys experiments from a fixed budget and submits programs in a small modeling language. | Deterministic: benchmark-fitted coefficients, worst normalized RMSE over three held-out groups (out-of-range conditions, interventions, longer runs); solved when E < 0.1. | [→](../works/unsatz.md) |
+| What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks? | 2026 | Whether LLM-agent gains in low-budget molecular optimization come from the online propose–score loop or from retrievable task identity and reference active compounds. | All 23 PMO tasks at 50 oracle calls under five prompt-blinding conditions, plus ProteinLeadOpt-50 (10 targets, 50 target–starter pairs, 30 AutoDock Vina calls each). | Deterministic oracle scores: summed top-1 AUC on PMO against a retrieval-only no-LLM baseline and REINVENT; docking composite against a single-edit random-walk floor. | [→](../works/what-are-llm-agents-actually-learning-on-low-budge.md) |
 
 ## Capability Matrix
 
@@ -106,6 +115,7 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | Imaging-101 | ANAL, NANO | ? | ◐ | ◐ | ✔ | ✔ | ✔ | ✔ | **5** | ◐ | ✔ | ✘ | 2 | ? | 3 | **6.5** |
 | EurekaBench | ORG | ✔ | ✔ | ✔ | ✘ | ◐ | ✘ | ✔ | **4.5** | ◐ | ✔ | ◐ | 2 | 0 | 3 | **7** |
 | Autonomous Science Bench | ORG | ◐ | ◐ | ✔ | ✘ | ✔ | ◐ | ✔ | **4.5** | ◐ | ✘ | ◐ | 3 | 0 | 3 | **7** |
+| TwinLab-Bench | GEN | ? | ◐ | ✔ | ? | ✔ | ✔ | ✔ | **4.5** | ? | ✔ | ◐ | 1 | 0 | 4 | **6.5** |
 | PhySciBench | GEN | ◐ | ◐ | ◐ | ✔ | ✘ | ✔ | ✔ | **4.5** | ✘ | ✔ | ✘ | 2 | 2 | 1 | **6** |
 | OSWorld-Science | SYN, CHEMINF | ◐ | ✘ | ✔ | ✔ | ✘ | ◐ | ✔ | **4** | ? | ✘ | ◐ | 3 | 1 | 3 | **7.5** |
 | MolQuest | ANAL | ? | ◐ | ✔ | ✘ | ✘ | ✔ | ✔ | **3.5** | ✘ | ✘ | ✔ | 3 | 2 | 3 | **9** |
@@ -114,22 +124,30 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | SciVisAgentBench | MD | ? | ✘ | ◐ | ✔ | ✘ | ✔ | ✔ | **3.5** | ✘ | ✘ | ✘ | 2 | ? | 1 | **3** |
 | SMDD-Bench | MED | ✘ | ✘ | ✔ | ◐ | ✘ | ◐ | ✔ | **3** | ✘ | ✘ | ✔ | 3 | 2 | 2 | **8** |
 | Model Discovery Agent | GEN | ✘ | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ | **3** | ✘ | ✘ | ✘ | 3 | 1 | 4 | **8** |
+| Unsatz | GEN | ✘ | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ | **3** | ? | ✘ | ✔ | 3 | 0 | 4 | **8** |
 | AutoResearchEval | QC, BIOCHEM | ◐ | ✔ | ✘ | ? | ◐ | ? | ✔ | **3** | ◐ | ✔ | ◐ | 1 | 1 | 3 | **7** |
 | MolClaw | MED, MOLDES | ✔ | ◐ | ✘ | ✘ | ✘ | ◐ | ✔ | **3** | ✘ | ✔ | ✘ | 2 | 2 | 2 | **7** |
 | Science Edge Evaluation (SEE) | ANAL | ◐ | ✘ | ✘ | ✔ | ✘ | ✔ | ◐ | **3** | ✘ | ✘ | ◐ | 2 | ? | 4 | **6.5** |
 | DrBencher | BIOCHEM | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | **3** | ✘ | ✘ | ✔ | 3 | 1 | 1 | **6** |
 | CASCADE | CHEMINF, NANO | ✔ | ◐ | ✘ | ✘ | ✘ | ◐ | ✔ | **3** | ✘ | ✘ | ✘ | 3 | ? | 1 | **4** |
+| SciWorkBench | GEN | ✘ | ✘ | ? | ◐ | ◐ | ✔ | ✔ | **3** | ◐ | ✔ | ◐ | 0 | ? | 2 | **4** |
 | ChemCost | SYN | ✘ | ✘ | ◐ | ✘ | ✘ | ✔ | ✔ | **2.5** | ✔ | ✘ | ✘ | 3 | 3 | 4 | **11** |
+| Crucible Bench | MOLDES, SYN, QC, MD, ANAL | ? | ✘ | ◐ | ◐ | ✘ | ◐ | ✔ | **2.5** | ? | ✘ | ? | 3 | 3 | 4 | **10** |
+| Openhagen Worlds | ANAL, ORG | ? | ✔ | ◐ | ? | ✘ | ✘ | ✔ | **2.5** | ◐ | ✘ | ✔ | 3 | 2 | 3 | **9.5** |
 | ChemX | NANO, MED | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ◐ | **2.5** | ✘ | ✘ | ✘ | 3 | 3 | 2 | **8** |
+| RecurSciBench | GEN | ? | ✘ | ◐ | ? | ✘ | ✔ | ✔ | **2.5** | ✘ | ✘ | ◐ | 3 | 1 | 3 | **7.5** |
 | MDArena | MD, BIOCHEM | ✔ | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **2.5** | ◐ | ✔ | ✘ | 2 | 1 | 2 | **6.5** |
 | MOOSE-Chem | GEN | ✘ | ◐ | ✘ | ✘ | ✔ | ✔ | ✘ | **2.5** | ◐ | ◐ | ✔ | 1 | 1 | 2 | **6** |
 | Agent4Sci | CHEMINF, ANAL | ? | ✘ | ✘ | ? | ◐ | ✔ | ✔ | **2.5** | ◐ | ✘ | ◐ | 2 | 0 | 3 | **6** |
 | SCI-AGENT-EXAM | GEN | ✘ | ✘ | ✔ | ✘ | ? | ? | ✔ | **2** | ◐ | ✔ | ◐ | 2 | 1 | 3 | **8** |
+| PaperBenchX | GEN | ? | ✘ | ✘ | ? | ✔ | ✘ | ✔ | **2** | ◐ | ✔ | ◐ | 2 | 0 | 3 | **7** |
 | MaCBench | ANAL, NANO | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ✘ | **2** | ✘ | ✘ | ◐ | 2 | ? | 4 | **6.5** |
 | Into the Unknown | QC | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **2** | ✘ | ✔ | ✔ | 1 | 0 | 3 | **6** |
 | AgentActionBench | GEN | ? | ✘ | ? | ? | ✔ | ? | ✔ | **2** | ◐ | ◐ | ? | 0 | ? | 3 | **4** |
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ✘ | ✘ | ? | ✔ | **2** | ✘ | ✘ | ✘ | 3 | ? | 0 | **3** |
+| Beyond Accuracy: Hypothesis-Driven Experiment Planning | ORG | ? | ✘ | ◐ | ? | ✘ | ✘ | ✔ | **1.5** | ? | ◐ | ✔ | 2 | 2 | 4 | **9.5** |
 | HiSciBench | GEN | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ◐ | **1.5** | ✘ | ✔ | ✘ | 2 | 3 | 3 | **9** |
+| What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks? | MED, MOLDES | ? | ✘ | ◐ | ? | ✘ | ✘ | ✔ | **1.5** | ? | ✘ | ✔ | 3 | 1 | 4 | **9** |
 | MolLangBench | CHEMINF, MOLDES | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | **1** | ✘ | ✘ | ✔ | 3 | 3 | 3 | **10** |
 | ChemCensor / CREED | SYN | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | **1** | ◐ | ✘ | ✔ | 3 | 3 | 2 | **9.5** |
 | MolPuzzle | ANAL, ORG | ✘ | ✘ | ✘ | ✔ | ✘ | ? | ✘ | **1** | ✔ | ✘ | ✘ | 3 | 3 | 2 | **9** |
@@ -156,6 +174,15 @@ Repository note: AutoResearchEval counts follow the paper's source-domain labels
 
 ## Related Works
 
+- [Crucible Bench](../works/crucible-bench.md)
+- [RecurSciBench](../works/recurscibench.md)
+- [Beyond Accuracy: Hypothesis-Driven Experiment Planning](../works/beyond-accuracy-experiment-planning.md)
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [Openhagen Worlds](../works/openhagen-worlds.md)
+- [SciWorkBench](../works/sciworkbench.md)
+- [Unsatz](../works/unsatz.md)
+- [What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks?](../works/what-are-llm-agents-actually-learning-on-low-budge.md)
+- [PaperBenchX](../works/paperbenchx.md)
 - [SCI-AGENT-EXAM](../works/sci-agent-exam.md)
 - [Agent4Sci](../works/agent4sci.md)
 - [Autonomous Science Bench](../works/autonomous-science-bench.md)

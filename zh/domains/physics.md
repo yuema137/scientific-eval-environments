@@ -70,6 +70,18 @@
 | OSWorld-Science | 2026 | 在 OpenFOAM 和 ANSYS 里跑 CFD 和有限元仿真，在 CIAO 和 DS9 里分析 X 射线数据。 | 146 个任务中的 31 个；在按领域构建的 Ubuntu 镜像里用 GUI 或 CLI 操作。 | 任务专属评测器检查保存下来的软件状态和文件；结果做精确匹配或按容差判断，可得部分分；不用 judge。 | [→](../works/osworld-science.md) |
 | Agent4Sci | 2026 | 改进已发表的 ML 模型：全拓扑潮流计算（PFDelta）和暗物质信号去噪（TIDMAD）。 | 20 个 benchmark 中的 2 个；8 块 H200、12 小时；默认 agent 在 PFDelta 上最高提升 64.4%。 | 由独立的评测 agent 在封存测试集上计算相对于复现出的已发表最佳结果的提升；LLM 审查作弊。 | [→](../works/agent4sci.md) |
 | ORBIT-Q | 2026 | 在指定框架内完成研究级量子编程：量子线路模拟、变分与可微的量子 workflow、可训练的 Kraus channel 校准、非幺正的虚时演化，以及多体基态与态制备（例如用 string order 验证的 spin-1 Haldane 链）。 | 12 个与框架无关的任务，每个任务要在 30 分钟内写出一个 `run_solution(config)`；在 TensorCircuit-NG 上测了四组 agent–模型组合，并用 Codex GPT-5.5 跑了四个框架（TensorCircuit-NG、PennyLane、TorchQuantum、MindQuantum）。 | 用任务自带的 evaluator 做数值测试，加上静态 policy 检查、用 GPT-5.5 审源码以发现绕开框架的写法，边界情况由专家复核；运行时间与专家写的 TensorCircuit-NG 参考实现对比计时（最好结果：12 题通过 10 题，约慢 2.2 倍）。 | [→](../works/orbit-q.md) |
+| FrontierPhysics | 2026 | 把一位物理学家自己的研究项目从 proposal 做到论文稿，领域包括凝聚态（12）、AMO（7）、天体物理（6）、流体力学（6）、统计物理（6）、量子信息（5）、光子学与成像（5）、高能物理（5）和化学物理（4）。 | 来自 42 位物理学家的 56 个任务，每个都有一份 PI 口吻的 prompt 和一份 proposal；在 sandbox 里最多工作 10 小时，交回计算产物和一份 `paper.pdf`；每个任务跑 3 次。 | 对计算出的量做确定性 verifier 测试，再由 LLM agent 按专家 rubric 评分，rubric 中的 blocker 条目决定能否得分；贡献者自己的论文稿在这套 rubric 下得 96.2%。 | [→](../works/frontierphysics.md) |
+| HEP-Ex-Bench | 2026 | 基于 CMS Open Data 的实验高能物理分析：Higgs 玻色子的质量、信号强度和宽度测量，以及轻子和喷注的能量刻度。 | 4 个任务；一次开发会话（≤7.5 h，可上网）产出一条冻结的分析流水线，再在 90 个私有密封世界上重新运行，这些世界注入了信号，覆盖 13 种探测器配置。 | 完全程序化的精度与 pull 得分，对照注入的真值，另加质量项，再按同一批世界上的专家参考分析归一化；不用 LLM judge。 | [→](../works/hep-ex-bench.md) |
+| Openhagen Worlds | 2026 | 在程序化生成的物理世界里做实验推理：刚体辨识、翼型推断、光学平台、耦合振子、流体网络，以及热夹杂物发现。 | 5 个 PhysicsWorld 任务族（每个 4 个核心难度级别）加上物理发现世界，每个任务族每个级别有 24 个保留实例；agent 在预算内购买实验，最后提交答案。 | 确定性 verifier 对照隐藏真值打分（精确匹配或公布的容差）；每个难度级别只有在脚本化 oracle 能做对、朴素 policy 和走捷径的 policy做不对时才会被收录。 | [→](../works/openhagen-worlds.md) |
+| PaperBenchX | 2026 | 复现一篇已发表光子学或光学论文中的一个关键实验，方向包括集成光子器件、光子晶体与拓扑光子学、光学超表面与等离激元、光计算，以及谐振腔。 | 这一部分包括 93 个由专家构建的论文复现任务中的 49 个，在 Meep 等领域原生仿真器中运行；93 个任务中有 81 个属于隐藏集。 | 断网后干净地重新运行 `reproduce.sh`，再做确定性的 schema、单位和容差检查，并由 LLM judge 按隐藏的专家 rubric 打分；R > 0.9 才算完整复现。 | [→](../works/paperbenchx.md) |
+| PhysDesignBench | 2026 | 基于物理的集成光子器件与电路设计，大多涉及光、电、热之间的耦合效应。 | 26 个任务（16 个从规格出发的 Design，10 个对已发表器件的 Reimplementation）；agent 修改代码和版图、运行仿真，并在 120 分钟和 40 次探针的限制内探查一个隐藏的 evaluator。 | Evaluator 重新构建提交结果，先做设计规则、连接关系、工作极限和仿真有效性检查，再算归一化目标值；每项指标都达到目标的 95% 才算工程上通过；不用 LLM judge。 | [→](../works/physdesignbench.md) |
+| q-devBench | 2026 | 桌面凝聚态实验：量子电子输运（18）、扫描探针成像（17），以及校准与模型选择（2）。 | 37 个任务，重建为对实测数据做插值的虚拟 QCoDeS 仪器；agent 通过 instrMCP 发现仪器、设置扫描、采集并分析数据。 | 两阶段 LLM judge 按 0–4 分的专家 rubric 打分，rubric 分成测量和分析两类标准；在 207 次被审查的运行中，第二个 judge 的一致率为 79%；没有报告与人类的一致性。 | [→](../works/q-devbench.md) |
+| RecurSciBench | 2026 | 数据驱动的物理建模任务（如光谱重建），用来检验一个自我改进的研究 agent 演化出的状态能否迁移到保留任务上。 | 物理部分：38 个演化任务族 中的 10 个，以及 20 个保留建模测试任务中的 5 个，均由 LLM agent 从原始数据集生成并审核。 | 在保留目标上用任务原生指标打分，对照一个实际执行过的参考解归一化（参考解 = 0.5）；提升是按任务成对比较从初始状态到演化后状态的变化。 | [→](../works/recurscibench.md) |
+| SciResearch-Eval | 2026 | 根据热传导实验估计一块平板的热导率、体积热容和背面换热系数，而所给的仿真器可能悄悄漏掉某些物理。 | 93 个保留任务（9 个模型共 2,511 个 episode）；每个任务最多设计四次实验，拟合仿真器，并给每个性质一个 95% 区间。 | 用 proper interval score 对照一个更精细、物理更完整的仿真给出的精确隐藏值；LLM judge 只给诊断结果打标签，作为次要指标。 | [→](../works/sciresearch-eval.md) |
+| SciWorkBench | 2026 | 物理领域基于真实数据的科学分析流程，例如 PCET HEOM 模拟，从数据审查经过建模一直做到结论。 | 物理是 98 个任务中报告的三个领域组之一，任务来自已发表工作和私有的专家项目；各领域题数只在图中给出。 | 由 Codex 配 GPT-5.6 Sol 按专家撰写的 rubric 给输出打分；没有报告 evaluator 与人类的一致性。 | [→](../works/sciworkbench.md) |
+| STEMBench | 2026 | 开放的高能物理数据问题：在 LHC Olympics 数据上搜寻新物理异常、Higgs 信号强度的不确定度、top tagging，以及 Dark Machines 异常检测。 | 12 个任务中的 4 个；离线 sandbox，每个 episode 一小时，每个任务–模型组合跑三次。 | 在宿主机一侧用各领域自己的指标在保留 split 上计算，对照一个不用领域知识的下限和一个重新运行的已发表方法（专家锚点）来读；没有标准答案、rubric 或 judge。 | [→](../works/stembench.md) |
+| TwinLab-Bench | 2026 | 面对一份按时间截断的真实物理实验记录，决定该做哪些实验，得出实验室后来记录下的结论。 | 52 个任务中的 10 个；实验请求由 TwinLab agent 用基于这个实验室数据的计算器作答，预算以实验室单位计。 | 视觉语言模型 judge 对照带核心门槛条目的 rubric 和隐藏的截断后结果给报告打分；两个 judge 的一致性为 κ = 0.83。 | [→](../works/twinlab-bench.md) |
+| Unsatz | 2026 | 针对带有隐藏方程的仿真系统，构想出模型的结构形式；标为物理的世界涵盖力学、输运、波动、晶格模型、计量和光谱学。 | 80 个生成世界中的 24 个（六个物理类领域各 4 个）；agent 从预算中购买有定价的实验，用一种建模语言提交程序。 | 系数由 benchmark 拟合；取保留条件、干预和更长运行上最差的归一化 RMSE，E < 0.1 即算解出；完全确定性。 | [→](../works/unsatz.md) |
 
 ## Capability Matrix
 
@@ -116,27 +128,37 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ResearchClawBench | GEN | ✔ | ✔ | ◐ | ✔ | ✔ | ✔ | ✔ | **6.5** | ◐ | ✔ | ◐ | 0 | ? | 3 | **5** |
 | Imaging-101 | COMP | ? | ◐ | ◐ | ✔ | ✔ | ✔ | ✔ | **5** | ◐ | ✔ | ✘ | 2 | ? | 3 | **6.5** |
+| TwinLab-Bench | GEN | ? | ◐ | ✔ | ? | ✔ | ✔ | ✔ | **4.5** | ? | ✔ | ◐ | 1 | 1 | 4 | **7.5** |
 | EurekaBench | PLA | ✔ | ✔ | ✔ | ✘ | ◐ | ✘ | ✔ | **4.5** | ◐ | ✔ | ◐ | 2 | 0 | 3 | **7** |
 | PhySciBench | GEN | ◐ | ◐ | ◐ | ✔ | ✘ | ✔ | ✔ | **4.5** | ✘ | ✔ | ✘ | 2 | 2 | 1 | **6** |
 | OSWorld-Science | FLU, COMP | ◐ | ✘ | ✔ | ✔ | ✘ | ◐ | ✔ | **4** | ? | ✘ | ◐ | 3 | 1 | 3 | **7.5** |
 | Collider-Bench | HEP | ? | ✘ | ✔ | ✘ | ✔ | ◐ | ✔ | **3.5** | ✔ | ✘ | ◐ | 2 | 1 | 4 | **8.5** |
 | NatureBench | GEN | ✘ | ◐ | ✘ | ✘ | ✔ | ✔ | ✔ | **3.5** | ✔ | ✘ | ✔ | 2 | 1 | 2 | **7** |
+| HEP-Ex-Bench | HEP | ✔ | ✘ | ✔ | ✘ | ✘ | ◐ | ✔ | **3.5** | ◐ | ✘ | ✔ | 3 | 0 | 2 | **6.5** |
 | MetaSyn | GEN | ✘ | ◐ | ✘ | ✘ | ✔ | ✔ | ✔ | **3.5** | ✔ | ✘ | ✘ | 2 | ? | 3 | **6** |
 | An LLM-driven framework for cosmological model-building and exploration | COS | ✘ | ◐ | ✘ | ✘ | ✔ | ✔ | ✔ | **3.5** | ◐ | ✘ | ◐ | 2 | 0 | 3 | **6** |
 | SciVisAgentBench | GEN | ? | ✘ | ◐ | ✔ | ✘ | ✔ | ✔ | **3.5** | ✘ | ✘ | ✘ | 2 | ? | 1 | **3** |
 | Gravity-Bench-v1 | GR, CLA | ? | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ | **3** | ✔ | ✘ | ✔ | 3 | ? | 4 | **9** |
+| Unsatz | CLA, STAT, AMO | ✘ | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ | **3** | ? | ✘ | ✔ | 3 | 1 | 4 | **9** |
 | Model Discovery Agent | CLA | ✘ | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ | **3** | ✘ | ✘ | ✔ | 3 | 0 | 4 | **8** |
 | AutoResearchEval | CM, GR | ◐ | ✔ | ✘ | ? | ◐ | ? | ✔ | **3** | ◐ | ✔ | ◐ | 1 | 1 | 3 | **7** |
 | PhysClosureBench | AMO, CM, HEP | ✘ | ✔ | ✘ | ✘ | ✔ | ✘ | ✔ | **3** | ◐ | ✔ | ◐ | 1 | 1 | 3 | **7** |
 | MaD Physics | CLA, FLU, QM | ? | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ | **3** | ✘ | ✘ | ✔ | 3 | 0 | 1 | **5** |
+| SciWorkBench | GEN | ✘ | ✘ | ? | ◐ | ◐ | ✔ | ✔ | **3** | ◐ | ✔ | ◐ | 0 | ? | 2 | **4** |
 | PACE-Bench | CLA, FLU | ? | ✘ | ✔ | ◐ | ✘ | ✘ | ✔ | **2.5** | ✘ | ✘ | ✔ | 3 | 2 | 4 | **10** |
+| Openhagen Worlds | CLA, FLU, AMO, STAT | ? | ✔ | ◐ | ? | ✘ | ✘ | ✔ | **2.5** | ◐ | ✘ | ✔ | 3 | 2 | 3 | **9.5** |
 | AI's Capability in Assisting Scientific Research I: Literature Review | GR, HEP, INSTR | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | ◐ | **2.5** | ✔ | ✘ | ✔ | 2 | 0 | 4 | **8** |
+| FrontierPhysics | CM, AMO, QI, COS, FLU, STAT, HEP | ? | ◐ | ◐ | ? | ◐ | ? | ✔ | **2.5** | ◐ | ✔ | ◐ | 2 | 1 | 3 | **8** |
+| PhysDesignBench | AMO | ? | ◐ | ◐ | ? | ◐ | ✘ | ✔ | **2.5** | ◐ | ✘ | ◐ | 3 | 1 | 3 | **8** |
 | First head-to-head comparison of agentic AI applied to the analysis of simulated data of the Einstein Telescope | GR | ? | ✘ | ✔ | ◐ | ✘ | ✘ | ✔ | **2.5** | ✘ | ✘ | ◐ | 3 | 0 | 4 | **7.5** |
+| RecurSciBench | GEN | ? | ✘ | ◐ | ? | ✘ | ✔ | ✔ | **2.5** | ✘ | ✘ | ◐ | 3 | 1 | 3 | **7.5** |
+| q-devBench | CM, INSTR | ? | ✘ | ✘ | ◐ | ? | ✔ | ✔ | **2.5** | ? | ✔ | ? | 0 | 1 | 4 | **6** |
 | Enhancing Agentic Autonomous Scientific Discovery with Vision-Language Model Capabilities | CLA | ? | ◐ | ✘ | ✔ | ✘ | ✘ | ✔ | **2.5** | ✘ | ◐ | ✔ | 0 | 0 | 1 | **2.5** |
 | NewtonBench | GEN | ? | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | **2** | ✘ | ✘ | ✔ | 2 | 2 | 4 | **9** |
 | HiSciBench | GEN | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ✘ | **2** | ✘ | ✔ | ✘ | 2 | 3 | 3 | **9** |
 | SimulCost | GEN | ? | ✘ | ✔ | ✘ | ✘ | ✘ | ✔ | **2** | ✘ | ✘ | ✘ | 3 | 3 | 2 | **8** |
 | SCI-AGENT-EXAM | COMP | ✘ | ✘ | ✔ | ✘ | ? | ? | ✔ | **2** | ◐ | ✔ | ◐ | 2 | 1 | 3 | **8** |
+| PaperBenchX | AMO | ? | ✘ | ✘ | ? | ✔ | ✘ | ✔ | **2** | ◐ | ✔ | ◐ | 2 | 1 | 3 | **8** |
 | SimAgents | COS | ? | ✘ | ✘ | ✘ | ✔ | ✔ | ✘ | **2** | ◐ | ✘ | ✘ | 3 | 1 | 3 | **7.5** |
 | DiscoverPhysics | CLA, GR | ? | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | **2** | ✘ | ✔ | ✔ | 2 | 1 | 2 | **7** |
 | PhysGym | GEN | ? | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | **2** | ✘ | ✘ | ◐ | 2 | 1 | 3 | **6.5** |
@@ -147,12 +169,14 @@
 | Agent4Sci | HEP, GEN | ? | ✘ | ✘ | ? | ◐ | ◐ | ✔ | **2** | ◐ | ✘ | ◐ | 2 | 0 | 3 | **6** |
 | QMP-Bench | CM, COMP | ? | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | **2** | ◐ | ✔ | ✘ | 2 | 2 | 0 | **5.5** |
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ✘ | ✘ | ? | ✔ | **2** | ✘ | ✘ | ✘ | 3 | ? | 0 | **3** |
+| SciResearch-Eval | STAT, COMP | ? | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ✘ | ✘ | ✔ | 3 | 1 | 4 | **9** |
 | LQCDMaster | HEP, NUC | ? | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ✔ | ✘ | ◐ | 3 | 1 | 3 | **8.5** |
 | PHYRD | COS, CM, HEP, QI, STAT | ◐ | ✘ | ✘ | ✘ | ◐ | ✘ | ◐ | **1.5** | ✘ | ✔ | ◐ | ? | 2 | 3 | **6.5** |
 | SeePhys | GEN | ? | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | **1** | ✔ | ✘ | ✘ | 2 | 3 | 3 | **9** |
 | MooseBench | COMP | ? | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ✘ | ✘ | ✘ | 3 | 2 | 4 | **9** |
 | PDEAgent-Bench | COMP | ? | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | **1** | ✘ | ✘ | ✘ | 3 | 2 | 3 | **8** |
 | PRL-Bench | COS, CM, HEP, QI, STAT | ✘ | ◐ | ✘ | ✘ | ✘ | ✘ | ◐ | **1** | ✘ | ✔ | ✔ | 0 | 2 | 3 | **7** |
+| STEMBench | HEP | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ◐ | ✘ | ◐ | 3 | 0 | 3 | **7** |
 | gwBenchmarks | GR | ? | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ◐ | ✘ | ✘ | 3 | 0 | 3 | **6.5** |
 | SciVQR | GEN | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | **1** | ✘ | ✔ | ✘ | 2 | ? | 3 | **6** |
 | AgentIdeaBench | GEN | ◐ | ✘ | ✘ | ✘ | ✘ | ✘ | ◐ | **1** | ◐ | ✔ | ◐ | 0 | 0 | 4 | **6** |
@@ -182,6 +206,17 @@ Repository note: AutoResearchEval 的数量按论文原始领域标签统计。�
 
 ## Related Works
 
+- [PhysDesignBench](../works/physdesignbench.md)
+- [RecurSciBench](../works/recurscibench.md)
+- [HEP-Ex-Bench](../works/hep-ex-bench.md)
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [Openhagen Worlds](../works/openhagen-worlds.md)
+- [SciWorkBench](../works/sciworkbench.md)
+- [SciResearch-Eval](../works/sciresearch-eval.md)
+- [FrontierPhysics](../works/frontierphysics.md)
+- [Unsatz](../works/unsatz.md)
+- [q-devBench](../works/q-devbench.md)
+- [PaperBenchX](../works/paperbenchx.md)
 - [PHYRD](../works/phyrd.md)
 - [QFT-Bench](../works/qft-bench.md)
 - [SCI-AGENT-EXAM](../works/sci-agent-exam.md)
@@ -190,6 +225,7 @@ Repository note: AutoResearchEval 的数量按论文原始领域标签统计。�
 - [Into the Unknown](../works/into-the-unknown.md)
 - [EurekaBench](../works/eurekabench.md)
 - [OSWorld-Science](../works/osworld-science.md)
+- [STEMBench](../works/stembench.md)
 - [ScienceIDE](../works/scienceide.md)
 - [AgentIdeaBench](../works/agentideabench.md)
 - [PACE-Bench](../works/pace-bench.md)

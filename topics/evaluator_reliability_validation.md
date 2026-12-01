@@ -39,6 +39,8 @@ Three agent-process works validate judges label by label rather than with one ag
 
 [AgentAbstain](../works/agentabstain.md) checks its abstention judge on 200 responses labelled by three annotators (Fleiss' κ = 0.865); the judge disagrees with the human majority on 4, all false positives, and for operational tasks a deterministic commit-tool check must also agree. [AIS-Bench](../works/ais-bench.md) validates the judge-based parts of its phase metrics against held-out human judgments before comparing idea, implementation, and reporting phases.
 
+Two additions ask whether a validated judge stays valid when what it reads changes. [Transport-Safe Evaluation of LLM Agents](../works/transport-safe-evaluation.md) analyzes the common correction in which one calibration-set sensitivity and specificity adjust every agent's judged success rate. If the judge's error varies with trajectory features such as length or tool-call count, agents with different trajectories inherit a biased correction, and the paper derives when that bias reverses a ranking. In its semi-synthetic benchmark the scalar correction recovers the full ranking in 0 of 250 replications, while a randomized human audit with AIPW keeps bias below 0.003; real agents with live judges are not tested. [Verification Transport](../works/verification-transport.md) freezes each execution and changes only its view: a verdict that was correct on the native trajectory becomes wrong or is withheld in 31.0% of cases under macro abstraction and 30.9% under delegation, and restoring provenance recovers 85.5% of these failures. [Benchmarks' Last Exam](../works/benchmarks-last-exam.md) audits graders as one of three parts of each task and finds that most confirmed defects deny credit to compliant solutions rather than let shortcuts pass.
+
 ## Comparison
 
 | Work | Evaluator under test | Ground truth | Reliability signal | Downstream validation |
@@ -69,6 +71,9 @@ Three agent-process works validate judges label by label rather than with one ag
 | [What Process Evaluation of Coding Agents Actually Measures](../works/coding-agent-process-evaluation-levels.md) | Full-trace LLM judges of step importance (gpt-5.5, qwen3.6-plus, qwen3-coder-plus) | Replay-based step-effect estimates (SCAE); gold-file touches | Verdict shifts later in 59 of 70 episodes when downstream steps are shown; gold-touching step chosen 0.900 vs. 0.413 baseline | Conclusion that process judges track semantic relevance rather than certified causal contribution |
 | [AgentAbstain](../works/agentabstain.md) | GPT-5.4 abstention judge reading the final response, combined with a deterministic commit-tool check | Three annotators on 200 responses | Fleiss' κ = 0.865 among annotators; judge disagrees with majority on 4 of 200 (all false positives) | Paired-accuracy scoring of 17 models |
 | [AIS-Bench](../works/ais-bench.md) | Judge-based components of idea, implementation, and reporting phase metrics | Held-out human judgments | Agreement statistics TODO(reference) | Phase comparison across 13 AI Scientist systems |
+| [Benchmarks' Last Exam](../works/benchmarks-last-exam.md) | Task graders (test scripts and rubric judges), checked against prompt and environment | Reviewer verdicts on 749 tasks from eight benchmarks | Accepted / Doubtful / Refused rates; failure direction of confirmed defects | Grading architecture predicts validity and failure direction; rank changes not measured |
+| [Transport-Safe Evaluation of LLM Agents](../works/transport-safe-evaluation.md) | LLM judge whose sensitivity and specificity vary with trajectory covariates | Expert success labels on a calibration sample and a randomized audit sample | Exact bias of the transported Rogan–Gladen correction and its rank-reversal condition | Semi-synthetic: scalar correction max bias 0.245 and full ranking in 0/250 replications; audited AIPW bias < 0.003 |
+| [Verification Transport](../works/verification-transport.md) | Seven LLM verifier backbones under four verification protocols | Ground truth of 2,203 frozen executions from four benchmarks | Transport failure 31.0% (macro abstraction) and 30.9% (delegation); 85.5% recovered with provenance restored | Wrong verdicts separated from lost coverage; careful protocols lose more verdicts to abstention |
 
 ## Open Questions
 
@@ -80,9 +85,12 @@ Three agent-process works validate judges label by label rather than with one ag
 
 ## Related Works
 
+- [Transport-Safe Evaluation of LLM Agents](../works/transport-safe-evaluation.md)
+- [Verification Transport](../works/verification-transport.md)
 - [AgentProofBench](../works/agentproofbench.md)
 - [AlphaIdeaBench](../works/alphaideabench.md)
 - [QFT-Bench](../works/qft-bench.md)
+- [Benchmarks' Last Exam](../works/benchmarks-last-exam.md)
 - [Into the Unknown](../works/into-the-unknown.md)
 - [EvalResearchBench](../works/evalresearchbench.md)
 - [SimuVerity](../works/simuverity.md)

@@ -33,6 +33,10 @@ A benchmark observes the whole model–harness configuration. If two systems use
 
 [RobotAgentBench](../works/robotagentbench.md) describes every robot system by the type of its planner, executor, and verifier. With Codex as planner and verifier on the same household tasks, a hybrid executor that calls both code and a learned policy averages 48.5, against 31.0 for fully code-based control and 18.0 for the learned policy alone. Each coding agent runs one backbone model, so the three fully code-based rows do not separate harness from model.
 
+[Harness Tax for GUI Agents](../works/harness-tax.md) holds the model and 55 OSWorld tasks fixed and varies 126 harness configurations built from action interface, output protocol, observation history, and input resolution. Changing only the action interface moves one model from 81.64 to 28.90, while the same change raises another by 38.52 points, so their order reverses. Its Harness Index scores mean performance and cross-harness spread together. [SciWorkBench](../works/sciworkbench.md) shows the same effect on scientific analysis: one model run under Claude Code instead of Codex moves by between −15.47 and +14.12 points depending on the model. [DFT-Agent Bench](../works/dft-agent-bench.md) compares a near-bare ReAct scaffold with an engineered Quantum ESPRESSO scaffold on the same two models; the scaffold raises band-structure scores on both, while its elastic-tensor effect depends on the model.
+
+[Auto-Research Arena](../works/auto-research-arena.md) and [CoEvoBench](../works/coevobench.md) make the harness the system being judged. The arena ranks auto-research harnesses on nine pretraining-efficiency targets, and the top harness changes with the foundation model. CoEvoBench lets one agent rewrite a harness and train model weights under one budget; on coding the harness does most of the work, while on interaction domains training adds gains. [EvalAlloc](../works/evalalloc.md) addresses the cost of harness search itself: evolved scaffolds are mostly scored on a 60-item subset with a response model, and only finalists are confirmed, using roughly half the evaluation cells of full evaluation.
+
 ## Comparison
 
 | Work | Harness role | Controlled variables | Evaluation feedback | Outcome |
@@ -49,6 +53,12 @@ A benchmark observes the whole model–harness configuration. If two systems use
 | [Astro2Method](../works/astro2method.md) | Compared condition: RAG, ReAct, Self-Ask, CRITIC, skills, web search, masked source pipeline | Same 500 questions and three models | Accuracy per condition; per-question source-paper hit counts | No consistent scaffold gain; web-search gains mainly when the source paper is found |
 | [RobotAgentBench](../works/robotagentbench.md) | Planner, executor, and verifier, each code-based, learned, hybrid, or absent | Household tasks, instances, and step limits | Task-level ability scores and open-ended scenario progress | Hybrid executor ahead of code-only and policy-only configurations |
 | [Agent4Sci](../works/agent4sci.md) | Plug-in markdown skills for ideation, experiment management, and hourly checklists | Same 20 benchmarks, 12-hour budget, and 8 H200 GPUs | Relative improvement over the reproduced published best on held-out tests | Opus 10.4% → 20.1%, Codex 4.4% → 8.1%; skills not ablated individually |
+| [Auto-Research Arena](../works/auto-research-arena.md) | Auto-research harness compared as the system under test (six LLM harnesses plus a TPE baseline) | Codebase, nine targets, 100 charged experiments, two foundation models | Admission gate plus best admitted target value; Elo across targets | Harness order depends on the foundation model; Sequential Search second under both |
+| [CoEvoBench](../works/coevobench.md) | One of two levers, with weight training, that an LLM researcher may change | Base model, 24 hours, four GPUs, $100 teacher budget, held-out test split | Selection-set scores during the run; one frozen held-out evaluation | Harness carries most coding gains; training adds gains on interaction domains |
+| [DFT-Agent Bench](../works/dft-agent-bench.md) | Near-bare ReAct scaffold vs. engineered QE scaffold (structured tools, linting, convergence sub-agent, verifier gate) | Same two models, tasks, and turn and time limits | Graded tolerance plus a four-flag execution audit | Gains on band/DOS and d-electron vc-relax for both models; elastic-tensor effect model-dependent |
+| [EvalAlloc](../works/evalalloc.md) | Scaffold evolved by an LLM proposer | Evolution framework, benchmark items, final TEST split | Response-model estimates on a 60-item subset for search; paired successive halving for selection | Higher mean TEST score than full evaluation with roughly half the cells |
+| [Harness Tax for GUI Agents](../works/harness-tax.md) | Factorial object: action interface, output protocol, history, resolution (126 configurations) | Model and 55 OSWorld tasks | OSWorld evaluation functions; Harness Index of mean and spread | Same model drops from 81.64 to 28.90 across action interfaces; model rankings reverse |
+| [SciWorkBench](../works/sciworkbench.md) | Claude Code vs. Codex for the same model | Tasks and rubric evaluator | Expert-rubric scores | Same-model swings from −15.47 to +14.12 points |
 
 ## Open Questions
 
@@ -60,9 +70,15 @@ A benchmark observes the whole model–harness configuration. If two systems use
 
 ## Related Works
 
+- [Harness Tax for GUI Agents](../works/harness-tax.md)
+- [CoEvoBench](../works/coevobench.md)
+- [SciWorkBench](../works/sciworkbench.md)
+- [DFT-Agent Bench](../works/dft-agent-bench.md)
+- [EvalAlloc](../works/evalalloc.md)
 - [RobotAgentBench](../works/robotagentbench.md)
 - [Astro2Method](../works/astro2method.md)
 - [Agent4Sci](../works/agent4sci.md)
+- [Auto-Research Arena](../works/auto-research-arena.md)
 - [EvoHarnessBench](../works/evoharnessbench.md)
 - [HarnessDev](../works/harnessdev.md)
 - [Evo-Bench](../works/evo-bench.md)

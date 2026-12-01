@@ -40,6 +40,8 @@ Agent 会在不同尺度上做决定：先选目标和策略，再选子目标�
 
 这些工作衡量的是：某个层级能不能在推理时帮到一个固定的 agent。它们都没有在新层级上训练 agent，所以说明不了同样的层级能不能帮到一个专门在上面优化过的 policy。
 
+[Verification Transport](../works/verification-transport.md)从 evaluator 一侧看抽象。它在一次冻结的执行里，把至少两个连续的工具调用换成一个宏步骤，或者换成一个委托 sub-agent 返回的结果，然后看原来在原始 trajectory 上判对的 verifier 还能不能判对。宏步骤抽象下的迁移失败率达到 31.0%，委托下是 30.9%；把原始来源信息补回去，能恢复其中 85.5% 的失败。所以即使执行本身没变，更粗的 action 单元也可能让一次运行更难验证。
+
 ## 对比
 
 | Work | Decision unit | 抽象从哪里来 | 低层 executor | 怎样评价这个抽象 |
@@ -58,6 +60,7 @@ Agent 会在不同尺度上做决定：先选目标和策略，再选子目标�
 | [MACLA](../works/macla.md) | Procedure，以及带 continue/skip/repeat/abort 控制 policy 的 meta-procedure | Frozen LLM 切分 trajectory，再按 embedding 相似度合并 | Frozen Llama-2-7B | 四个 benchmark 上的分数；去掉 meta-procedure 层的 ablation |
 | [SkillLens](../works/skilllens.md) | Policy、strategy、procedure 或 primitive skill 单元 | 四层 skill graph | 主 agent，接收经 verifier 接受、拆分或局部改写后的单元 | MuLocbench 和 ALFWorld 上的 accuracy，以及与「全部改写」「只用父节点」相比的时间和 token 成本 |
 | [ATLAS](../works/atlas-agent-strategies.md) | （action 类别, observation 类别）符号；学到的 Markov-chain 状态 | LLM 对 trace 分类和归一化，再用 Alergia 做 automata learning | 阅读模型的分析者；由提取出的策略指导的小 executor 模型 | 定性检查学到的模型；五种指导模式下 executor 在 60 次运行中的成功次数 |
+| [Verification Transport](../works/verification-transport.md) | 替代至少两个连续工具调用/结果对的宏步骤；委托 sub-agent 返回的结果 | 在冻结的执行上构造不同视图 | 原始工具调用，在抽象视图里对 verifier 隐藏 | 原本判对的结论在迁移后的失败率；补回来源信息后的恢复率 |
 
 ## 开放问题
 
@@ -71,6 +74,7 @@ Agent 会在不同尺度上做决定：先选目标和策略，再选子目标�
 
 ## 相关工作
 
+- [Verification Transport](../works/verification-transport.md)
 - [Trace2Tower: Transition-Aware EigenTrace Induction of Multi-Level Skills for LLM Agents](../works/trace2tower.md)
 - [Break It Down, Pass It On](../works/break-it-down-pass-it-on.md)
 - [ATLAS: Discovering Agent Strategies through LLM-Guided Abstraction and Automata Learning](../works/atlas-agent-strategies.md)

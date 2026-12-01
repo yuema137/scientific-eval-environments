@@ -75,6 +75,8 @@ Trajectory-evaluation contributions cluster into six design lines. The first fou
 
 [ATLAS](../works/atlas-agent-strategies.md) aggregates many traces instead of scoring one. It abstracts each step into an action-observation symbol and learns a Markov chain with success-labelled states, so recurrent failure loops and branch probabilities across runs become visible.
 
+[Agent Evaluation Without Ground Truth](../works/agent-evaluation-without-ground-truth.md) scores a trajectory's decisions when no label says which were right. Each decision collects e-values for and against its correctness from measurements taken during the run, and weighted sums give upper and lower bounds and a confidence set on the weighted fraction of correct decisions. The bounds stay valid under dependent decisions, adaptive stopping, and weights chosen after the run, but they bound the quality rather than identify it. [Beyond Accuracy](../works/beyond-accuracy-experiment-planning.md) records where an experiment-planning agent sampled the design space and has judges score each round's reasoning, so a correct final pick reached by space-filling can be told apart from one reached by discriminating experiments. [Verification Transport](../works/verification-transport.md) asks whether a verifier's verdict on a trajectory survives when the same execution is shown as a macro step or a delegated result.
+
 ## Comparison
 
 | Work | Year | Trajectory metric | Domain | Card |
@@ -143,6 +145,9 @@ Trajectory-evaluation contributions cluster into six design lines. The first fou
 | TRACE for Tool-Augmented Agents | 2025 | Reference-free efficiency (minimal supporting evidence / full evidence bank), hallucination (thoughts not grounded in prior evidence), and adaptivity after failed tool calls | General tool use (GTA, m&m's) | [→](../works/trace-tool-augmented-agents.md) |
 | What Process Evaluation of Coding Agents Actually Measures | 2026 | Separate action-level prediction, task-level replay variance, and step-level effects from replayed prefixes (SCAE); audit of full-trace judges | Coding-agent file localization | [→](../works/coding-agent-process-evaluation-levels.md) |
 | ATLAS | 2026 | Learned Markov chain over abstracted (action, observation) symbols with success-labelled states and transition probabilities, aggregated across runs | Penetration-testing agent on vulnerable Linux machines | [→](../works/atlas-agent-strategies.md) |
+| Agent Evaluation Without Ground Truth | 2026 | Weighted count of correct decisions, bounded above and below from sequential e-values, with confidence sets valid under dependence and adaptive stopping | Coding agents proposing NetworkX runtime optimizations (case study) | [→](../works/agent-evaluation-without-ground-truth.md) |
+| Beyond Accuracy: Hypothesis-Driven Experiment Planning | 2026 | Per-round sampling location (occupancy entropy, corner mass) and judged belief update, discrimination, design, and prediction | Chemical kinetics mechanism identification | [→](../works/beyond-accuracy-experiment-planning.md) |
+| Verification Transport | 2026 | Whether a native-correct verifier verdict stays correct when the trajectory is macro-abstracted, delegated, or given restored provenance | Agent executions from four benchmarks | [→](../works/verification-transport.md) |
 
 ## Open Questions
 
@@ -155,6 +160,9 @@ Trajectory-evaluation contributions cluster into six design lines. The first fou
 
 ## Related Works
 
+- [Agent Evaluation Without Ground Truth](../works/agent-evaluation-without-ground-truth.md)
+- [Beyond Accuracy: Hypothesis-Driven Experiment Planning](../works/beyond-accuracy-experiment-planning.md)
+- [Verification Transport](../works/verification-transport.md)
 - [SCI-AGENT-EXAM](../works/sci-agent-exam.md)
 - [OSWorld-Pro](../works/osworld-pro.md)
 - [FORESIGHT-9](../works/foresight-9.md)

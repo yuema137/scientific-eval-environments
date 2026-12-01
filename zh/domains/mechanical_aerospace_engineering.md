@@ -25,6 +25,9 @@
 | EngiWorld | 2026 | 在专业 CAD、CAM 和 CAE 软件里做出机械设计、制造和分析成果，比如实体模型、刀具路径、有限元或 CFD 分析。 | 1,301 个任务中的 CAD（7 款软件）、CAE（7 款）和 CAM（2 款）任务；GUI 或 CLI 操作；未给出各领域题数。 | 程序化检查产出文件：尺寸、拓扑、实体有效性、载荷与边界条件设置、仿真输出是否在误差范围内。 | [→](../works/engiworld.md) |
 | SimuVerity | 2026 | 把汽车、机械、航空航天、热和流体系统的动态特性建成可执行的 Simulink 模型。 | 101 个任务中的 54 个（汽车 11、机械 11、航空航天 10、热 11、流体 11）。 | 先过可执行性和专家资格门槛，再在不公开的场景下原生仿真打分。 | [→](../works/simuverity.md) |
 | CADWorld | 2026 | 通过 FreeCAD 的 GUI 建机械 CAD 模型：带约束的草图、零件、带关节的装配、CAM 刀具路径和 FEM 分析设置。 | 11 类工作流共 200 个任务（Part 77、Sketch 63、Assembly 25、CAM 15、FEM 3，其余 17）；七个 agent，外加一次专家参考操作。 | 对保存的 .FCStd 文件做可执行检查：草图约束和尺寸、体积和包围盒、关节类型、材料去除量、FEM 对象和结果；只算成败。 | [→](../works/cadworld.md) |
+| OWE-Bench | 2026 | 改进一个已经能用的飞机设计，让它在不同的风况、制造和机构条件下完成三项任务；agent 要用有预算的台架工具测量零件，并自己写物理模型。飞机设计是套件中物理工程任务里点名的例子。 | 26 个任务中有 5 个属于物理工程，其中只点名了飞机设计；每个任务 4–18 小时（中位数 8 小时），每个模型跑 8 次；agent 无法运行评分用的仿真器。 | 冻结后的产物由一个私有仿真器在隐藏条件下打分（飞机设计有 34 种飞行条件），再在 baseline 和上限之间归一化；不用 LLM judge。 | [→](../works/owe-bench.md) |
+| SciResearch-Eval | 2026 | 根据 agent 自己设计的热传导实验，估计一块平板的热导率、体积热容和背面换热系数。所给的仿真器可能悄悄漏掉某些物理，例如随温度变化的热导率、一条胶接缝、正面辐射、侧面散热，或数值分辨率不足。 | 93 个保留任务，在 9 个模型上共跑 2,511 个 episode；每个 episode 最多做四次实验，然后交出拟合后的仿真器、三个 95% 区间，以及对一次没做过的测量的预测。 | 在对数尺度上用 proper interval score，对照一个更精细、物理更完整的仿真给出的精确隐藏值；LLM judge 只给诊断结果打标签，不计入分数。 | [→](../works/sciresearch-eval.md) |
+| TwinLab-Bench | 2026 | 从一份按某个时间点截断的真实机械工程实验记录出发，决定该做哪些实验，得出实验室后来记录下的结论。 | 52 个任务中的 3 个；agent 在以实验室单位计的预算内向 TwinLab agent 请求实验，后者根据记录和基于这个实验室数据的计算器作答，最后 agent 交一份报告。 | 视觉语言模型 judge 对照核心条目 rubric 和隐藏的截断后结果给报告打分（漏掉任何一个核心条目就得 0 分）；报告了重复评判和跨 judge 的一致性（Cohen's κ = 0.83）。 | [→](../works/twinlab-bench.md) |
 
 ## Capability Matrix
 
@@ -68,10 +71,13 @@
 跨领域套件的行按本领域的切片来写，与上面的 Comparison 表一致。
 | Work | Domain | Net | E2E | Cost | MM | Repro | Real | Inter | Cov | Human | Rubric | Contam | Verif | Scale | Fail | Rig |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TwinLab-Bench | GEN | ? | ◐ | ✔ | ? | ✔ | ✔ | ✔ | **4.5** | ? | ✔ | ◐ | 1 | 0 | 4 | **6.5** |
+| OWE-Bench | AERO | ◐ | ✘ | ✔ | ? | ✘ | ✘ | ✔ | **2.5** | ✘ | ✘ | ✔ | 3 | 0 | 3 | **7** |
 | EngiWorld | MECH, FEA, CFD | ? | ✘ | ✔ | ◐ | ✘ | ✘ | ✔ | **2.5** | ? | ✘ | ? | 3 | ? | 3 | **6** |
 | CADWorld | MECH, FEA | ? | ✘ | ? | ✔ | ✘ | ✘ | ✔ | **2** | ✔ | ✘ | ? | 3 | 2 | 3 | **9** |
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ✘ | ✘ | ? | ✔ | **2** | ✘ | ✘ | ✘ | 3 | ? | 0 | **3** |
 | CFDLLMBench | CFD, THERM | ✘ | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ◐ | ✘ | ◐ | 3 | 2 | 3 | **9** |
+| SciResearch-Eval | THERM | ? | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ✘ | ✘ | ✔ | 3 | 1 | 4 | **9** |
 | EngDesign | MECH, SOL | ✘ | ✘ | ✘ | ◐ | ✘ | ✘ | ✔ | **1.5** | ✘ | ✔ | ✘ | 3 | 1 | 3 | **8** |
 | SoM-1K | SOL | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | **1** | ✘ | ◐ | ✘ | 3 | 3 | 4 | **10.5** |
 | MooseBench | MULTI, FEA | ? | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ✘ | ✘ | ✘ | 3 | 2 | 4 | **9** |
@@ -90,6 +96,9 @@ Repository note: 跨领域套件的总题数不能代替本领域数量。Termin
 
 ## Related Works
 
+- [OWE-Bench](../works/owe-bench.md)
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [SciResearch-Eval](../works/sciresearch-eval.md)
 - [SimuVerity](../works/simuverity.md)
 - [EngiWorld](../works/engiworld.md)
 - [CADWorld](../works/cadworld.md)

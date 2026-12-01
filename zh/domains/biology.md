@@ -59,6 +59,11 @@
 | Agent4Sci | 2026 | 改进已发表的 ML 模型：染色质活性、抗菌肽分类、RNA 逆向设计、链接预测、DMS 突变效应、结合位点检测和共聚焦超分辨。 | 20 个 benchmark 中的 7 个（DART-Eval、ESCAPE、gRNAde、MOTIVE、ProteinGym、UniSite、SR-CACO-2）；8 块 H200、12 小时。 | 由独立的评测 agent 在封存测试集上计算相对于复现出的已发表最佳结果的提升；LLM 审查作弊。 | [→](../works/agent4sci.md) |
 | SciΠvot | 2026 | 在一个由 LLM agent 推进的生物成像项目里判断下一步该怎么走，这些节点上 PI 曾纠正过 agent。 | 248 个案例中的 21 个，来自 1 个项目。 | 二选一，以人工纠正的计划为准，两种选项顺序取平均；有 13 人的人类基线。 | [→](../works/scipivot.md) |
 | Autonomous Science Bench | 2026 | 在已发表的生物学筛选数据上，按预算做闭环发现：找出 hit，并为 nuclease 和 biosensor 的设计空间学出预测模型。 | 6 个 campaign 中的 2 个，都回放已记录的测量：Nuclease 4 轮 × 96，设计池 20,000 个；Biosensor 3 × 10，设计池 677 个；agent 通过实验室 CLI 下单每批实验，并提交一个在沙箱中运行的 `predict(design)` 函数。 | 两道确定性门槛，必须都过：discovery（Nuclease 要求 ≥190 个 hit 且 ≥175 个 family；Biosensor 要求 ≥21 个选择性 hit）和 learning（在 5,000 和 332 个留出设计上 NDCG@100 ≥ 0.42、NDCG@20 ≥ 0.70）。 | [→](../works/autonomous-science-bench.md) |
+| Identity or Evidence? | 2026 | agentic 生命科学 benchmark 测的到底是对所给证据的推理，还是对题目里点名的基因、适应症或性状的记忆。涉及药物靶点临床结果的人类遗传学证据、GWAS 致病基因识别、序列与数据库问题、基因筛选，以及生物医学文献问答。 | 这是审计，不是新 benchmark：286 个靶点–适应症实例，LAB-Bench/Biomni 的切片（SeqQA 21 个、DbQA 35 个、screen gene retrieval 50 个、GWAS causal gene 147 个），以及 96 道 LitQA2 题；每道题都成对运行，分别保留或遮蔽身份信息，并保留、删除、替换或隐去证据。 | 对照记录的结果和 benchmark 答案算准确率，在成对变体之间比较，同时给出随机和多数类 baseline、无证据的记忆探针、阳性对照和检索过程记录。 | [→](../works/identity-or-evidence.md) |
+| PaperBenchX | 2026 | 用领域自己的软件栈，复现一篇已发表论文中的一个关键计算生物学或生物信息学结果。 | 93 个论文复现任务中的 5 个；agent 拿到论文、任务说明、领域原生环境和一份可编辑的起始提交，最后要交一个 `reproduce.sh` 包。 | 在全新容器里删掉已有输出、断网后重新运行；重新生成的证据按隐藏的专家 rubric（Modeling、Execution、Validation 叶节点）打分，用确定性的 schema、单位和容差检查，解释性叶节点交给 GPT-5.6-sol judge；R > 0.9 才算完整复现。 | [→](../works/paperbenchx.md) |
+| RecurSciBench | 2026 | 一个自我改进的研究 agent 积累下来的经验，能否迁移到保留的数据驱动生命科学建模任务上（例子包括估计叶片叶绿素，以及从患者录音中识别所做的言语任务）。 | 生命科学部分：9 个演化任务族（18 个相互关联的建模和分析任务），以及 5 个保留的建模测试任务，均由 LLM agent 流水线从原始数据集生成。 | 任务指标对照一个经执行验证的参考解归一化（参考解为 0.5，最优为 1）；按任务成对比较演化后状态相对初始状态的提升。 | [→](../works/recurscibench.md) |
+| SciWorkBench | 2026 | 把真实的生物学分析从原始数据一路做到站得住的结论；附录案例包括 gRNA valve 设计、PBMC 双细胞识别和 cryo-EM 颗粒提取。 | 98 个任务中的生物学组，任务来自同行评审研究或私有的专家项目；离线 Docker，每个任务交出脚本、图和一份报告。各领域题数只在图中给出。 | 由单个 LLM evaluator（Codex 配 GPT-5.6 Sol）按专家撰写的 rubric 给匿名化的 trajectory打分；没有报告 evaluator 与人类的一致性。 | [→](../works/sciworkbench.md) |
+| TwinLab-Bench | 2026 | 面对按某个时间点截断的真实海洋生物学和分子与细胞生物学实验记录，决定该做哪些实验，并得出截断之后的结果所支持的结论，例如追查一个牡蛎糖含量测定为什么读数偏低约 30%。 | 52 个任务中的 16 个（海洋生物学 9 个，分子与细胞生物学 7 个）；agent 在预算内提交实验请求，由 TwinLab agent 用基于这个实验室数据的确定性计算器作答；最后交一份报告。 | 视觉语言模型 judge 对照隐藏的截断后结果打分，rubric 中的核心条目决定能否得分；报告了 judge 的可重复性和 judge 之间的一致性（κ = 0.83）。 | [→](../works/twinlab-bench.md) |
 
 ## Capability Matrix
 
@@ -109,6 +114,7 @@
 | FlyAOC | GENOM, CURA | ✘ | ◐ | ✔ | ✘ | ✔ | ✔ | ✔ | **4.5** | ◐ | ✘ | ✘ | 3 | 2 | 4 | **9.5** |
 | scBench | SCB | ✔ | ✘ | ◐ | ✘ | ✔ | ✔ | ✔ | **4.5** | ✘ | ✘ | ✔ | 3 | 2 | 3 | **9** |
 | ScienceAgentBench | BIOINF | ✘ | ✘ | ✔ | ◐ | ✔ | ✔ | ✔ | **4.5** | ◐ | ✔ | ✔ | 2 | 1 | 2 | **7.5** |
+| TwinLab-Bench | ECOEV, MOLB | ? | ◐ | ✔ | ? | ✔ | ✔ | ✔ | **4.5** | ? | ✔ | ◐ | 1 | 1 | 4 | **7.5** |
 | OSWorld-Science | STRB, DRUG | ◐ | ✘ | ✔ | ✔ | ✘ | ◐ | ✔ | **4** | ? | ✘ | ◐ | 3 | 1 | 3 | **7.5** |
 | Apodex Discovery | PROT | ? | ◐ | ◐ | ✘ | ✔ | ✔ | ✔ | **4** | ◐ | ✔ | ◐ | 2 | 0 | 3 | **7** |
 | AstaBench | GEN | ◐ | ✘ | ✔ | ✘ | ◐ | ✔ | ✔ | **4** | ✘ | ◐ | ◐ | 2 | ? | 2 | **5** |
@@ -130,9 +136,11 @@
 | ScienceBoard | STRB | ? | ✘ | ✘ | ✔ | ✘ | ✔ | ✔ | **3** | ✔ | ✘ | ✘ | 3 | ? | 3 | **7** |
 | Science Edge Evaluation (SEE) | STRB, IMG | ◐ | ✘ | ✘ | ✔ | ✘ | ✔ | ◐ | **3** | ✘ | ✘ | ✔ | 2 | ? | 3 | **6** |
 | DrBencher | MOLB | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | **3** | ✘ | ✘ | ✔ | 3 | ? | 1 | **5** |
+| SciWorkBench | MOLB, SCB, STRB | ✘ | ✘ | ? | ◐ | ◐ | ✔ | ✔ | **3** | ◐ | ✔ | ◐ | 0 | ? | 2 | **4** |
 | BioAgent Bench | BIOINF, GENOM | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | **3** | ✘ | ◐ | ✘ | 0 | 0 | 3 | **3.5** |
 | LAB-Bench | GEN | ◐ | ✘ | ✘ | ✔ | ✘ | ✔ | ✘ | **2.5** | ✔ | ✘ | ✔ | 3 | 3 | 1 | **9** |
 | SCI-AGENT-EXAM | BIOINF, GEN | ✘ | ✘ | ✔ | ✘ | ◐ | ? | ✔ | **2.5** | ◐ | ✔ | ◐ | 2 | 1 | 3 | **8** |
+| RecurSciBench | GEN | ? | ✘ | ◐ | ? | ✘ | ✔ | ✔ | **2.5** | ✘ | ✘ | ◐ | 3 | 1 | 3 | **7.5** |
 | Aviary | MOLB, PROT | ✘ | ✘ | ✔ | ✘ | ✘ | ◐ | ✔ | **2.5** | ✔ | ✘ | ✘ | 3 | 2 | 1 | **7** |
 | MDArena | STRB | ✔ | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **2.5** | ✘ | ✔ | ✘ | 2 | 1 | 3 | **7** |
 | Agent4Sci | GENOM, PROT, STRB, IMG | ? | ✘ | ✘ | ? | ◐ | ✔ | ✔ | **2.5** | ◐ | ✘ | ◐ | 2 | 0 | 3 | **6** |
@@ -140,8 +148,10 @@
 | SciGym | SYSB | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | **2** | ✘ | ✘ | ✘ | 3 | 2 | 3 | **8** |
 | BioKGBench | CURA | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | **2** | ✘ | ✘ | ✘ | 3 | 3 | 2 | **8** |
 | BAISBench | SCB | ? | ✘ | ✘ | ✘ | ✔ | ✔ | ✘ | **2** | ✔ | ✘ | ✘ | 3 | 2 | 1 | **7** |
+| PaperBenchX | BIOINF | ? | ✘ | ✘ | ? | ✔ | ✘ | ✔ | **2** | ◐ | ✔ | ◐ | 2 | 0 | 3 | **7** |
 | AgentActionBench | GEN | ? | ✘ | ? | ? | ✔ | ? | ✔ | **2** | ◐ | ◐ | ? | 0 | ? | 3 | **4** |
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ✘ | ✘ | ? | ✔ | **2** | ✘ | ✘ | ✘ | 3 | ? | 0 | **3** |
+| Identity or Evidence? | GENOM, DRUG, BIOINF | ✘ | ✘ | ? | ✘ | ✘ | ✔ | ◐ | **1.5** | ? | ✘ | ✔ | 3 | 2 | 4 | **10** |
 | GeneBench-Pro | GENOM | ✘ | ◐ | ✘ | ✘ | ✘ | ✘ | ✔ | **1.5** | ✘ | ✘ | ✔ | 3 | 2 | 3 | **9** |
 | BiomedSQL | GENOM | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ◐ | **1.5** | ✔ | ✘ | ✘ | 2 | 2 | 4 | **9** |
 | SciΠvot | IMG | ? | ✘ | ? | ? | ✘ | ✔ | ✘ | **1** | ✔ | ✘ | ◐ | 3 | 1 | 4 | **9.5** |
@@ -158,6 +168,11 @@ Repository note: AutoResearchEval 的数量按论文原始领域标签统计。�
 
 ## Related Works
 
+- [RecurSciBench](../works/recurscibench.md)
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [SciWorkBench](../works/sciworkbench.md)
+- [PaperBenchX](../works/paperbenchx.md)
+- [Identity or Evidence?](../works/identity-or-evidence.md)
 - [SCI-AGENT-EXAM](../works/sci-agent-exam.md)
 - [Agent4Sci](../works/agent4sci.md)
 - [SciΠvot](../works/scipivot.md)

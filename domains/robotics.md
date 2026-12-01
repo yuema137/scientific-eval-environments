@@ -33,6 +33,7 @@ Evaluation on physical robot platforms and robot control. Embodied household sim
 | PhysRSI-eval | 2026 | Physical recursive self-improvement: whether an LLM agent controlling a dual-arm robot improves on a manipulation task by revising its own policy code, tools, skills, and notes after failed attempts. | 18 RoboDojo dual-arm tasks (three per difficulty stratum D1–D6), each a first attempt plus up to 17 refinement rounds of full physical attempts; 6 systems on all tasks, Gemini 4 on 10. | Native RoboDojo graders (score in [0, 1] plus a success criterion), no judge; five-axis profile from the per-round scores. Repository note: simulation only. | [→](../works/physrsi-eval.md) |
 | SimuVerity | 2026 | Model robotic systems as executable Simulink models. | 10 of 101 tasks (robotics). | Native simulation over withheld scenarios behind executability and expert qualification gates. | [→](../works/simuverity.md) |
 | SciΠvot | 2026 | Judge the next step in robotics and control projects run by LLM agents, where a PI corrected the agent. | 58 of 248 cases from 4 projects. | Binary choice scored against the human-corrected plan, both option orders averaged; 13-person human baseline. | [→](../works/scipivot.md) |
+| PaperBenchX | 2026 | Reproduce one key robotics and embodied-AI result from a published paper using the field's own simulator or software stack. | 6 of 93 paper-reproduction tasks; the agent receives the paper, a task specification, a domain-native environment and an editable starter submission, and must deliver a `reproduce.sh` package. | Clean replay in a fresh container with outputs removed and network off; regenerated evidence scored against a hidden expert rubric (Modeling, Execution, Validation leaves) by deterministic schema/unit/tolerance checks plus a GPT-5.6-sol judge for interpretive leaves; full reproduction only when R > 0.9. | [→](../works/paperbenchx.md) |
 
 ## Capability Matrix
 
@@ -88,6 +89,7 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | AHA | DIAG, MANIP | ✘ | ✘ | ✘ | ✔ | ✘ | ◐ | ◐ | **2** | ✘ | ✘ | ◐ | 2 | 3 | 2 | **7.5** |
 | RoboSpatial | PERC, MANIP | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ✘ | **2** | ✘ | ✘ | ◐ | 3 | 3 | 1 | **7.5** |
 | RoCo / RoCoBench | MULTI, MANIP | ✘ | ✘ | ◐ | ✘ | ✘ | ◐ | ✔ | **2** | ✘ | ✘ | ✘ | 3 | 2 | 2 | **7** |
+| PaperBenchX | GEN | ? | ✘ | ✘ | ? | ✔ | ✘ | ✔ | **2** | ◐ | ✔ | ◐ | 2 | 0 | 3 | **7** |
 | REFLECT / RoboFail | DIAG, MANIP | ✘ | ✘ | ✘ | ✔ | ✘ | ◐ | ◐ | **2** | ✘ | ◐ | ✘ | 2 | 2 | 2 | **6.5** |
 | Labference | LAB, MANIP, VLA | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ | ✔ | **2** | ✘ | ✘ | ◐ | 3 | 0 | 2 | **5.5** |
 | PhysBench | PERC | ✘ | ✘ | ✘ | ✔ | ✘ | ◐ | ✘ | **1.5** | ✔ | ✘ | ✔ | 3 | 3 | 3 | **11** |
@@ -102,6 +104,7 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 
 ## Related Works
 
+- [PaperBenchX](../works/paperbenchx.md)
 - [Labference](../works/labference.md)
 - [RobotAgentBench](../works/robotagentbench.md)
 - [PhysRSI-eval](../works/physrsi-eval.md)

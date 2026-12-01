@@ -30,6 +30,10 @@
 | EngDesign | 2025 | 把电气与电子设计写成带目标、约束与性能要求的规格——控制设计、数字硬件设计、模拟 IC 设计与信号处理。 | 九个工程方向共 101 项设计任务、473 个可评分条目，其中控制设计 18 项、信号处理 18 项、数字硬件设计 17 项、模拟 IC 设计 5 项；101 项中有 48 项需要 MATLAB、Cadence 等商业领域软件。 | 模型输出结构化结果，由逐任务脚本调用相应仿真器（MATLAB、SPICE/Cadence）执行，返回二元通过/不通过、0–100 的部分给分与评估日志；模拟 IC 设计被报告为九个方向中最弱的一个。 | [→](../works/engdesign.md) |
 | EngiWorld | 2026 | 在专业 EDA 软件里完成电路和电路板设计。 | 1,301 个任务中在 Cadence OrCAD、EAGLE、Altium Designer 和 KiCad 上完成的 EDA 任务；未给出各领域题数。 | 程序化检查设计文件，包括设计规则和连接关系。 | [→](../works/engiworld.md) |
 | SimuVerity | 2026 | 把电力电子与控制系统、通信系统建成可执行的 Simulink 模型。 | 101 个任务中的 18 个（电力电子与控制 9、通信系统 9）。 | 先过可执行性和专家资格门槛，再在不公开的场景下原生仿真打分。 | [→](../works/simuverity.md) |
+| Openhagen Worlds | 2026 | 在带有隐藏真值的程序化生成世界里，通过有预算的实验定位电路故障、推断阻抗网络拓扑，并辨识一个控制对象。 | 27 个任务族中的 3 个（电路故障、阻抗拓扑、控制对象），每个都有 3 个核心难度级别，每级 24 个最终实例，另有更难的前沿级别；agent 每轮做一次实验，最后提交答案。 | 确定性 verifier 对照隐藏真值打分（精确匹配或公布的容差）；一个难度级别只有在脚本化 oracle 的成功率至少为 0.75、朴素 policy 和走捷径的 policy分别不超过 0.25 和 0.35 时才会被收录。 | [→](../works/openhagen-worlds.md) |
+| PaperBenchX | 2026 | 在领域自己的仿真器（如 HFSS）里，复现一篇已发表电磁学论文中的一个关键结果，方向包括 RF 天线与阵列、RF 超表面与散射、RF 滤波器与频率选择表面。 | 93 个论文复现任务中的 21 个（天线与阵列 10 个，超表面与散射 6 个，滤波器与 FSS 5 个）；agent 搭建并运行领域原生的仿真流程，提交一个 `reproduce.sh` 包。 | 先在全新的离线容器里干净地重新运行，再按隐藏的专家 rubric 打分：schema、单位、有限值和容差做确定性检查，解释性叶节点交给 LLM judge；没有报告 judge 与人类的一致性。 | [→](../works/paperbenchx.md) |
+| PhysDesignBench | 2026 | 把一份工程规格做成能工作的集成光子器件或电路，例如波导弯曲、微环调制器与 add-drop 滤波器、MZI mesh、WDM 信道化器，同时要考虑光、电、热之间的耦合效应和制造规则。 | 26 个任务：16 个 Design（其中 14 个涉及多物理场）和 10 个对已发表器件的 Reimplementation；agent 修改代码和版图文件、运行仿真，在 120 分钟内最多可调用 40 次 evaluator 探针。 | Evaluator 重新构建提交结果，依次运行设计规则检查和版图与原理图一致性检查（KLayout、SiEPIC EBeam PDK）、工作极限和仿真有效性检查，最后算归一化的仿真目标值；每项指标都达到目标的 95% 以上才算工程上通过；不用 LLM judge。 | [→](../works/physdesignbench.md) |
+| TwinLab-Bench | 2026 | 从一份按某个时间点截断的真实电气与计算机工程实验记录出发，决定该做哪些实验，得出实验室后来记录下的结论。 | 52 个任务中的 3 个；agent 在以实验室单位计的预算内向 TwinLab agent 请求实验，后者根据记录和基于这个实验室数据的计算器作答，最后 agent 交一份报告。 | 视觉语言模型 judge 对照核心条目 rubric 和隐藏的截断后结果给报告打分（漏掉任何一个核心条目就得 0 分）；报告了重复评判和跨 judge 的一致性（Cohen's κ = 0.83）。 | [→](../works/twinlab-bench.md) |
 
 ## Capability Matrix
 
@@ -39,7 +43,7 @@
 
 **`Domain`** 列出该工作实际评测的电子电气工程子领域，取自卡片的 `## Domains` 段落。这套缩写只属于本页——每个 domain 页各自定义，毕竟一个领域的子领域和另一个领域的彼此说不上话。
 
-`DIG` 数字设计与 RTL 代码生成 · `VER` 硬件验证与断言 · `HLS` 高层次综合 · `EDA` EDA 工具链与 VLSI 物理设计 · `ANA` 模拟与数模混合电路设计 · `SS` 信号与系统、信号处理 · `COMM` 通信与电信 · `CTRL` 控制系统 · `GEN` 覆盖整个课程体系或未具体说明，无单一子领域
+`DIG` 数字设计与 RTL 代码生成 · `VER` 硬件验证与断言 · `HLS` 高层次综合 · `EDA` EDA 工具链与 VLSI 物理设计 · `ANA` 模拟与数模混合电路设计 · `SS` 信号与系统、信号处理 · `COMM` 通信与电信 · `CTRL` 控制系统 · `EM` 电磁学与 RF/微波器件 · `PHOT` 集成光子与光电器件 · `CIRC` 电路分析与故障诊断 · `GEN` 覆盖整个课程体系或未具体说明，无单一子领域
 
 **两个分，不是一个。** 各列分成**覆盖面**——评测设置把什么纳入了考察——与**严谨度**——它报出来的东西有多可信。两者分开求和，因为它们方向相反：一个 benchmark 可以什么都考一点却什么都没验扎实，而一个刻意收窄的 benchmark 反而可能是本页最可信的。各行按 `Cov` 从高到低排，`Cov` 相同时比 `Rig`，仍相同则保持 Comparison 表原序。以覆盖面领先排序，是因为读者扫表时先问的就是这件事——*这个 benchmark 到底有没有把我关心的问题纳入考察*——`Rig` 随后回答它报出的东西能信到什么程度。
 
@@ -73,8 +77,12 @@
 跨领域套件的行按本领域的切片来写，与上面的 Comparison 表一致。
 | Work | Domain | Net | E2E | Cost | MM | Repro | Real | Inter | Cov | Human | Rubric | Contam | Verif | Scale | Fail | Rig |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TwinLab-Bench | GEN | ? | ◐ | ✔ | ? | ✔ | ✔ | ✔ | **4.5** | ? | ✔ | ◐ | 1 | 0 | 4 | **6.5** |
 | PDAgent-Bench | EDA | ✘ | ✘ | ◐ | ◐ | ✘ | ✔ | ✔ | **3** | ✘ | ✔ | ◐ | 2 | 2 | 3 | **8.5** |
+| Openhagen Worlds | CIRC, CTRL | ? | ✔ | ◐ | ? | ✘ | ✘ | ✔ | **2.5** | ◐ | ✘ | ✔ | 3 | 2 | 3 | **9.5** |
+| PhysDesignBench | PHOT, EM | ? | ◐ | ◐ | ? | ◐ | ✘ | ✔ | **2.5** | ◐ | ✘ | ◐ | 3 | 1 | 3 | **8** |
 | EngiWorld | EDA | ? | ✘ | ✔ | ◐ | ✘ | ✘ | ✔ | **2.5** | ? | ✘ | ? | 3 | ? | 3 | **6** |
+| PaperBenchX | EM | ? | ✘ | ✘ | ? | ✔ | ✘ | ✔ | **2** | ◐ | ✔ | ◐ | 2 | 1 | 3 | **8** |
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ✘ | ✘ | ? | ✔ | **2** | ✘ | ✘ | ✘ | 3 | ? | 0 | **3** |
 | EngDesign | CTRL, DIG, ANA, SS | ✘ | ✘ | ✘ | ◐ | ✘ | ✘ | ✔ | **1.5** | ✘ | ◐ | ✔ | 3 | 1 | 3 | **8.5** |
 | AnalogXpert | ANA | ✘ | ✘ | ✘ | ✘ | ✘ | ◐ | ✔ | **1.5** | ✘ | ✘ | ✘ | 3 | 3 | 2 | **8** |
@@ -96,6 +104,10 @@
 
 ## Related Works
 
+- [PhysDesignBench](../works/physdesignbench.md)
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [Openhagen Worlds](../works/openhagen-worlds.md)
+- [PaperBenchX](../works/paperbenchx.md)
 - [SimuVerity](../works/simuverity.md)
 - [EngiWorld](../works/engiworld.md)
 - [PDAgent-Bench](../works/pdagent-bench.md)

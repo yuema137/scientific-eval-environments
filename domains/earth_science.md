@@ -28,6 +28,9 @@ Geosciences: atmospheric, ocean, and geological sciences. GIS and geospatial ana
 | OSWorld-Science | 2026 | Perform geospatial analysis in QGIS. | 6 of 146 tasks; GUI or CLI control. | Task-specific evaluators check the saved application state and files; exact match or tolerance on results, partial credit; no judge. | [→](../works/osworld-science.md) |
 | Agent4Sci | 2026 | Improve published ML models for crop-type and field-parcel segmentation (GEO-Bench-2, GTPBD) and mineral classification (LITHOS). | 3 of 20 benchmarks; 12 hours on 8 H200 GPUs. | Relative improvement over the reproduced published best on a sequestered test set, run by a separate evaluation agent; LLM audit for misconduct. | [→](../works/agent4sci.md) |
 | SciΠvot | 2026 | Judge the next step in Earth-science projects run by LLM agents, where a PI corrected the agent. | 5 of 248 cases from 2 projects. | Binary choice scored against the human-corrected plan, both option orders averaged; 13-person human baseline. | [→](../works/scipivot.md) |
+| OWE-Bench | 2026 | Storm-surge forecasting — the named Earth-science example among the suite's scientific-computing tasks: improve a working forecasting artifact so that it holds on conditions the agent never sees. | 1 named task (storm-surge forecasting) among 7 scientific-computing tasks in a 26-task engineering suite; 4–18 hour budgets. | Frozen artifact scored on hidden conditions with a continuous objective such as forecast skill, normalised between a baseline and a ceiling; no LLM judge. | [→](../works/owe-bench.md) |
+| RecurSciBench | 2026 | Data-driven Earth and space science modeling — e.g., half-hourly CO₂ flux prediction from meteorology and surface-water forecasting — used to test whether a self-improving research agent's evolved state transfers to held-out tasks. | 10 Earth-and-space task families (20 tasks) in the evolution pool and 5 held-out modeling tasks, generated from raw datasets by an agent pipeline. | Normalised task score against a validated reference solution on held-out targets; gain is the paired per-task change between initial and evolved states. | [→](../works/recurscibench.md) |
+| TwinLab-Bench | 2026 | Decide which experiments to run against a time-cut real lab record — the Earth Sciences slice of a 52-task suite across physical, life and engineering sciences. | 3 Earth Sciences tasks of 52; the agent sends budgeted experiment requests to a TwinLab agent that answers from the record and calculators built on that lab's data, then submits a report. | Vision-language-model judge scores the final report against hidden post-cut results with a rubric whose core items gate the score (a missed core item scores 0); judge repeatability and inter-judge agreement (Cohen's κ = 0.83) are reported. | [→](../works/twinlab-bench.md) |
 
 ## Capability Matrix
 
@@ -75,11 +78,14 @@ For multi-domain suites the row describes this domain's slice, as in the Compari
 | EurekaBench | GPH, HYD | ✔ | ✔ | ✔ | ✘ | ◐ | ◐ | ✔ | **5** | ◐ | ✔ | ◐ | 2 | 0 | 3 | **7** |
 | Imaging-101 | GPH, RS, ATM | ? | ◐ | ◐ | ✔ | ✔ | ✔ | ✔ | **5** | ◐ | ✔ | ✘ | 2 | 0 | 3 | **6.5** |
 | ScienceAgentBench | GIS | ✘ | ✘ | ✔ | ◐ | ✔ | ✔ | ✔ | **4.5** | ◐ | ✔ | ✔ | 2 | 1 | 2 | **7.5** |
+| TwinLab-Bench | GEN | ? | ◐ | ✔ | ? | ✔ | ✔ | ✔ | **4.5** | ? | ✔ | ◐ | 1 | 0 | 4 | **6.5** |
 | OSWorld-Science | GIS | ◐ | ✘ | ✔ | ✔ | ✘ | ◐ | ✔ | **4** | ? | ✘ | ◐ | 3 | 0 | 3 | **6.5** |
 | GeoNatureAgent Benchmark | GIS, ENV, RS | ✘ | ✘ | ✔ | ◐ | ✘ | ✔ | ✔ | **3.5** | ✘ | ✘ | ✘ | 3 | 1 | 2 | **6** |
 | SciVisAgentBench | ESM | ? | ✘ | ◐ | ✔ | ✘ | ✔ | ✔ | **3.5** | ✘ | ✘ | ✘ | 2 | ? | 1 | **3** |
 | AutoResearchEval | GPH, CLI | ◐ | ✔ | ✘ | ? | ◐ | ? | ✔ | **3** | ◐ | ✔ | ◐ | 1 | 1 | 3 | **7** |
 | DrBencher | GPH | ✔ | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | **3** | ✘ | ✘ | ✔ | 3 | 1 | 1 | **6** |
+| RecurSciBench | ATM, HYD | ? | ✘ | ◐ | ? | ✘ | ✔ | ✔ | **2.5** | ✘ | ✘ | ◐ | 3 | 1 | 3 | **7.5** |
+| OWE-Bench | OCE | ◐ | ✘ | ✔ | ? | ✘ | ✘ | ✔ | **2.5** | ✘ | ✘ | ✔ | 3 | 0 | 3 | **7** |
 | Agent4Sci | RS, GEOL | ? | ✘ | ✘ | ? | ◐ | ✔ | ✔ | **2.5** | ◐ | ✘ | ◐ | 2 | 0 | 3 | **6** |
 | ScienceIDE | OCE, ATM | ? | ✘ | ✔ | ✘ | ✘ | ✘ | ✔ | **2** | ? | ✘ | ◐ | 3 | ? | 3 | **6.5** |
 | HydroAgent | HYD | ? | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | **2** | ✔ | ✘ | ✘ | 3 | 0 | 2 | **6** |
@@ -96,6 +102,9 @@ Repository note: AutoResearchEval counts follow the paper's source-domain labels
 
 ## Related Works
 
+- [RecurSciBench](../works/recurscibench.md)
+- [OWE-Bench](../works/owe-bench.md)
+- [TwinLab-Bench](../works/twinlab-bench.md)
 - [Agent4Sci](../works/agent4sci.md)
 - [SciΠvot](../works/scipivot.md)
 - [EurekaBench](../works/eurekabench.md)

@@ -25,6 +25,9 @@ Mechanical and aerospace engineering. Computational fluid dynamics and thermal t
 | EngiWorld | 2026 | Produce mechanical design, manufacturing, and analysis artifacts in professional CAD, CAM, and CAE software, e.g. solid models, toolpaths, and finite-element or CFD analyses. | CAD (7 applications), CAE (7), and CAM (2) tasks within 1,301; GUI or CLI control; per-domain counts not stated. | Programmatic verifiers on the artifact: dimensions, topology, solid validity, load and boundary assignments, simulation outputs within error bounds. | [→](../works/engiworld.md) |
 | SimuVerity | 2026 | Model the dynamics of automotive, mechanical, aerospace, thermal, and fluid systems as executable Simulink models. | 54 of 101 tasks (automotive 11, mechanical 11, aerospace 10, thermal 11, fluid 11). | Native simulation over withheld scenarios behind executability and expert qualification gates. | [→](../works/simuverity.md) |
 | CADWorld | 2026 | Build mechanical CAD models in FreeCAD through its GUI: constrained sketches, parts, assemblies with joints, CAM toolpaths, and FEM analysis set-ups. | 200 tasks in 11 workflow categories (Part 77, Sketch 63, Assembly 25, CAM 15, FEM 3, others 17); seven agents plus one expert reference pass. | Executable checks on the saved .FCStd file: sketch constraints and dimensions, volumes and bounding boxes, joint types, material removal, FEM objects and results; binary success. | [→](../works/cadworld.md) |
+| OWE-Bench | 2026 | Improve a working aircraft design so it flies three missions under varied wind, build and mechanism conditions, measuring parts with budgeted bench tools and writing its own physics models; aircraft design is the named example of the suite's physical-engineering tasks. | 5 of 26 tasks are physical engineering, of which only aircraft design is named; 4–18 hours per task (median 8), 8 trials per model; the agent cannot run the grading simulator. | The frozen artifact is scored on hidden conditions (34 flight conditions for aircraft design) by a private simulator, normalized between a baseline and a ceiling; no LLM judge. | [→](../works/owe-bench.md) |
+| SciResearch-Eval | 2026 | Estimate a plate's thermal conductivity, volumetric heat capacity and rear heat-transfer coefficient from agent-designed heat-conduction experiments when the supplied simulator may silently omit physics — temperature-dependent conductivity, a glued joint, front-face radiation, side heat loss, under-resolved numerics. | 93 held-out tasks run as 2,511 episodes over 9 models; up to four experiments per episode, then a fitted simulator, three 95% intervals and a prediction for an unrun measurement. | Proper interval score on a log scale against exact hidden values from a finer simulation with richer physics; LLM judges only label diagnosis, outside the score. | [→](../works/sciresearch-eval.md) |
+| TwinLab-Bench | 2026 | Decide which experiments to run to reach a laboratory's recorded conclusion in mechanical engineering, starting from a real lab record cut at a point in time. | 3 of 52 tasks; the agent requests experiments under a lab-unit budget from a TwinLab agent that answers from the record and calculators built on that lab's data, then submits a report. | Vision-language-model judge scores the report against a rubric of core items and the hidden post-cut results (missing any core item scores 0); repeat-judgment and cross-judge agreement reported (Cohen's κ = 0.83). | [→](../works/twinlab-bench.md) |
 
 ## Capability Matrix
 
@@ -68,10 +71,13 @@ Three cautions. A `?` costs exactly what a `✘` costs, so both scores are floor
 For multi-domain suites the row describes this domain's slice, as in the Comparison table.
 | Work | Domain | Net | E2E | Cost | MM | Repro | Real | Inter | Cov | Human | Rubric | Contam | Verif | Scale | Fail | Rig |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TwinLab-Bench | GEN | ? | ◐ | ✔ | ? | ✔ | ✔ | ✔ | **4.5** | ? | ✔ | ◐ | 1 | 0 | 4 | **6.5** |
+| OWE-Bench | AERO | ◐ | ✘ | ✔ | ? | ✘ | ✘ | ✔ | **2.5** | ✘ | ✘ | ✔ | 3 | 0 | 3 | **7** |
 | EngiWorld | MECH, FEA, CFD | ? | ✘ | ✔ | ◐ | ✘ | ✘ | ✔ | **2.5** | ? | ✘ | ? | 3 | ? | 3 | **6** |
 | CADWorld | MECH, FEA | ? | ✘ | ? | ✔ | ✘ | ✘ | ✔ | **2** | ✔ | ✘ | ? | 3 | 2 | 3 | **9** |
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ✘ | ✘ | ? | ✔ | **2** | ✘ | ✘ | ✘ | 3 | ? | 0 | **3** |
 | CFDLLMBench | CFD, THERM | ✘ | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ◐ | ✘ | ◐ | 3 | 2 | 3 | **9** |
+| SciResearch-Eval | THERM | ? | ✘ | ◐ | ✘ | ✘ | ✘ | ✔ | **1.5** | ✘ | ✘ | ✔ | 3 | 1 | 4 | **9** |
 | EngDesign | MECH, SOL | ✘ | ✘ | ✘ | ◐ | ✘ | ✘ | ✔ | **1.5** | ✘ | ✔ | ✘ | 3 | 1 | 3 | **8** |
 | SoM-1K | SOL | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | **1** | ✘ | ◐ | ✘ | 3 | 3 | 4 | **10.5** |
 | MooseBench | MULTI, FEA | ? | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | **1** | ✘ | ✘ | ✘ | 3 | 2 | 4 | **9** |
@@ -90,6 +96,9 @@ Repository note: a suite-wide total does not establish this domain’s item coun
 
 ## Related Works
 
+- [OWE-Bench](../works/owe-bench.md)
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [SciResearch-Eval](../works/sciresearch-eval.md)
 - [SimuVerity](../works/simuverity.md)
 - [EngiWorld](../works/engiworld.md)
 - [CADWorld](../works/cadworld.md)

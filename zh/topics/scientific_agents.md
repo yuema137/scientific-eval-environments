@@ -220,6 +220,12 @@ Scientific agent benchmark 让 agent 去做真正来自科学实践的工作：�
 
 新增的三项工作把一个科学结果拆成几部分，每部分都可能单独失败。[Autonomous Science Bench](../works/autonomous-science-bench.md) 让 agent 从已发表的筛选实验中下单实验批次。只有当测到的批次里命中足够多、而且提交的预测器能把留出的设计排好序时，trial 才算解决；在 129 个未解决的 trial 中，29 个只差发现这一关，34 个只差学习这一关。[ORBIT-Q](../works/orbit-q.md) 会拒掉那些数值结果正确、但绕过了指定框架的量子程序，检查手段包括静态检查、LLM 源码审计和专家复核；通过的解答再和专家实现比运行时间。Agent 固定不变时，通过数从 TensorCircuit-NG 上的 10/12 降到 TorchQuantum 和 MindQuantum 上的 4/12。[AIS-Bench](../works/ais-bench.md) 在由机器学习论文构造的 753 个四元组上，分别给想法重建、代码实现和撰写三个阶段打分，其中实现阶段得分最低。
 
+新增的四项工作把冻结的交付物放到 agent 工作时从没见过的条件下打分。[HEP-Ex-Bench](../works/hep-ex-bench.md)把提交的粒子物理分析离线放到私有的伪数据 world 上重跑，这些 world 注入了信号，探测器配置也不公开。一个 pipeline 如果在公开 world 上准确，但探测器条件一变就有偏或过度自信，就会丢分。[OWE-Bench](../works/owe-bench.md)用给提供样例打分的同一个公式，给冻结的工程产物在隐藏样例上打分；最终产物在提供样例上的得分要高 18 分。[PaperBenchX](../works/paperbenchx.md)在一个新容器里删掉已生成的输出、断开网络，重跑提交的 `reproduce.sh`，只对重新生成的证据评分。[TrialAgentBench](../works/trialagentbench.md)把 agent 保存的试验分析脚本放到同一个模拟试验的 30 次新重复上重跑，以标准误为单位衡量它离已知效应有多远。这些设计都不给只在 agent 能检查到的数据上成立的结果记分。代价是一套必须保持私有的基础设施：封存的 world、隐藏样例或者重复数据生成器。
+
+新增的四项工作让 agent 面对一个隐藏的真值自己选择实验，然后检查这些选择能不能把不同假设区分开。[Beyond Accuracy](../works/beyond-accuracy-experiment-planning.md)每轮之后重新拟合 20 种候选动力学机理，并从信念更新、假设区分、实验设计和预测四个方面给推理 trace 打分；在不同模型之间，识别准确率和区分性设计的 Spearman ρ 为 0.92。[TwinLab-Bench](../works/twinlab-bench.md)在某个时间点截断一份真实的实验室记录，由第二个 agent 根据这份记录和基于这个实验室数据的计算器回答每个实验请求。[Unsatz](../works/unsatz.md)要求 agent 自己写出模型结构；拿每个失败 agent 买到的实验数据去重新拟合真实程序，55% 的失败案例能通过，说明这些失败出在找结构上，而不是数据收集上。[SciResearch-Eval](../works/sciresearch-eval.md)在 agent 的模拟器里藏一个缺陷，并对照精确值给 95% 区间打分，所以在缺了物理项的模型上硬拟合出的自信结果，比诚实给出的宽区间代价更大。四项工作的真值都来自模拟器或已记录的实验，所以它们检验的是决策这一步，而不是实际的物理操作。
+
+新增的三项工作在同样的任务上去掉一项输入再跑一遍，以此定位分数从哪里来。[NIBench](../works/nibench.md)每个神经影像执行任务都分别在给和不给 protocol 的条件下跑；不给 protocol 时，19 个模型的分数全部下降，所有对比模型都能解出的任务从 56 个中的 29 个降到 2 个。[Crucible Bench](../works/crucible-bench.md)分别在有和没有 MCP 工具环境的条件下跑化学任务，去掉工具后总分大约减半。[q-devBench](../works/q-devbench.md)不给 agent 虚拟仪器，直接给干净的测量数据，分析得分在 0–1 的尺度上提高 0.26；作者认为这填上了大约三分之二的差距。每组成对条件都只在各自套件的任务和工具范围内隔离出一个步骤。
+
 ## 方法对比
 
 | Benchmark | Year | 任务来源 | 科学范围 | 验证方式 | Card |
@@ -500,6 +506,29 @@ Scientific agent benchmark 让 agent 去做真正来自科学实践的工作：�
 | Autonomous Science Bench | 2026 | 六个有预算限制的 campaign，基于已发表的实验筛选，设计池全部有实测值 | 生物、化学、材料科学 | 发现门槛（测到批次中的命中数对比校准阈值）和学习门槛（沙箱中的预测器在留出设计上的 NDCG@k）；两项都要通过 | [→](../works/autonomous-science-bench.md) |
 | ORBIT-Q | 2026 | 从变分和可微量子工作流中提炼出的 12 个与框架无关的任务，在四个框架中运行 | 量子物理与量子计算 | 数值测试和静态 policy 检查，GPT-5.5 源码审计是否绕过框架，边界情况交专家复核；运行时间对比专家参考 | [→](../works/orbit-q.md) |
 | AIS-Bench | 2026 | 从 3,174 篇机器学习论文中得到 753 个（context, idea, code, paper）四元组，附可执行参考代码 | 机器学习研究 | 想法重建、实现和撰写各有专门指标；依赖 judge 的部分用留出的人工判断验证 | [→](../works/ais-bench.md) |
+| ARE-bench | 2026 | 从招募研究者的真实 agent 会话中，在某一次用户请求处截出的 75 个任务；工作区重放到截断点，不做清理 | 研究者自己的项目（领域分布 TODO(reference)）；七个研究阶段 | GLM-5.3 judge 按二元 checklist 条目打分，覆盖交付、先前的决定和工作区使用；所有条目都通过才算解决 | [→](../works/are-bench.md) |
+| Auto-Research Arena | 2026 | 一个语言模型预训练代码库，带九个效率目标；每次搜索 100 次计费实验 | 机器学习研究：预训练和推理效率 | 准入关卡（验证集 BPB < 1.05，外加这个目标对应的资源和正确性限制）、最佳准入目标值、跨目标 Elo | [→](../works/auto-research-arena.md) |
+| Beyond Accuracy: Hypothesis-Driven Experiment Planning | 2026 | 200 个模拟反应体系，每个都藏在 20 种候选机理之中；五轮带噪声的实验 | 化学动力学 | 真实机理 NLL 最低的概率；由 LLM judge 评的四步推理探针，两位化学专家在 60 条 trace 上核对 | [→](../works/beyond-accuracy-experiment-planning.md) |
+| CoEvoBench | 2026 | 五个 agentic 领域（SWE-bench Verified、TB-Lite、AppWorld、τ²-bench Telecom、BFCL-V4），分成可见、选择和测试三部分 | 机器学习研究：在 24 小时内为 9B base model 做训练和 harness 工程 | 冻结的模型与 harness 组合在测试集上评一次，计分看它把与「instruct 模型加参考 harness」之间的差距缩小了多少比例；人工完整性审计 | [→](../works/coevobench.md) |
+| Crucible Bench | 2026 | 由 18 个已发表数据集构建的 12 个任务族共 1,078 个测试任务，通过七个 MCP 工具环境提供 | 化学，覆盖设计、合成、测试和分析 | 确定性的沙箱 grader，不用 LLM judge；分别在有工具和无工具的条件下运行 | [→](../works/crucible-bench.md) |
+| DFT-Agent Bench | 2026 | 245 个不同的 Quantum ESPRESSO 任务 ID（论文称 200 多个），覆盖四条流程和不同材料难度层级 | 计算材料科学（DFT） | 对照作者收敛的 QE 参考值做分级容差评分；四项执行审计标记把实际没跑完的运行记为零分 | [→](../works/dft-agent-bench.md) |
+| FrontierPhysics | 2026 | 来自 42 位物理学家自己研究的 56 个项目（从 182 份投稿中选出），从提案做到论文稿 | 九个物理子领域，从凝聚态到高能物理 | 确定性 verifier 测试，加上专家 rubric，其中 blocker 条目决定能否得分；由 GPT-5.6 Sol agent 评分 | [→](../works/frontierphysics.md) |
+| HEP-Ex-Bench | 2026 | 基于 CMS Open Data 构建的四项分析 | 实验高能物理：Higgs 测量、轻子和喷注刻度 | 同一个冻结 pipeline 在注入信号、带 13 种探测器配置的私有封存 world 上重跑；pull 和精度得分以专家参考的百分比表示；不用 LLM judge | [→](../works/hep-ex-bench.md) |
+| Identity or Evidence? | 2026 | 已有的 agentic 生命科学 benchmark，包括 LitQA2，改写成成对的 prompt 变体 | 生命科学：基因、适应症、性状 | 比较各 benchmark 原有结果在遮住身份、删除/替换/隐去证据的变体之间的变化；合成的阳性对照 | [→](../works/identity-or-evidence.md) |
+| NIBench | 2026 | 56 个执行任务，分别在给和不给 protocol 的条件下运行；28 个习得任务和 28 个留出 skill 任务；来自三项阿尔茨海默病研究的 36 条论断 | 神经影像（MRI、PET、多模态）和 ADNI 证据评估 | 确定性 grader（形状和仿射、mask Dice ≥ 0.95、数值容差），不用 LLM；判断类任务按结论、可复现性和路线对照专家参考打分 | [→](../works/nibench.md) |
+| Openhagen Worlds | 2026 | 27 个程序化生成的环境族，178 个校准过的难度等级 | 实验推理谜题、物理、化学、电路、控制 | 对照隐藏真值的确定性 verifier；只有 oracle 能成功、非演绎 policy 和捷径 policy 都失败时，难度等级才收录 | [→](../works/openhagen-worlds.md) |
+| OWE-Bench | 2026 | 26 个专家编写的任务，每个都有一个能运行的起始产物和 4–18 小时 | 软件、物理工程、机器学习、科学计算 | 冻结的产物在隐藏条件下通过执行、几何比对或仿真打分；不用 LLM judge；报告开发样例与隐藏样例之间的差距 | [→](../works/owe-bench.md) |
+| PaperBenchX | 2026 | 93 个专家构建的任务，每篇已发表论文取一个关键实验；12 个公开，81 个隐藏 | 电磁学、光子学、化学、材料、生物、机器人，共 10 种原生环境 | 干净重放 `reproduce.sh`；确定性检查加 GPT-5.6-sol judge 对隐藏 rubric 叶节点打分 | [→](../works/paperbenchx.md) |
+| PhysDesignBench | 2026 | 26 个任务：16 个按规格设计，10 个重新实现已发表器件 | 光、电、热效应耦合的集成光子学 | 隐藏的 evaluator 重建提交结果；设计规则、连通性、工作极限和仿真有效性几道关卡；归一化目标值；每个目标都达到 95% 以上才算通过 | [→](../works/physdesignbench.md) |
+| q-devBench | 2026 | 37 个已记录的凝聚态实验，重建成 MCP server 后面的虚拟 QCoDeS 仪器 | 量子输运、扫描探针成像、仪器校准 | 两阶段 GPT-5.2 judge 按 0–4 rubric 打分，分成测量和分析两类标准；在 207 次运行上用第二个 judge 审核 | [→](../works/q-devbench.md) |
+| RecurSciBench | 2026 | 从原始科学数据集生成的 58 个任务族（建模加分析）；38 个用于演化，20 个用于测试 | 物理、化学、地球与空间科学、生命科学 | 经过执行检查的任务，对照参考解打分；冻结的演化状态在留出任务上相对初始状态的提升 | [→](../works/recurscibench.md) |
+| SciResearch-Eval | 2026 | 生成的一维热传导任务，模拟器里藏有缺陷；93 个留出任务 | 传热与热物性估计 | 对照隐藏精确值给报告的 95% 区间算 interval score；LLM judge 只标注诊断，不计入分数 | [→](../works/sciresearch-eval.md) |
+| SciWorkBench | 2026 | 来自同行评审研究或专家私有项目的 98 个任务（从 647 份投稿中选出） | 生物、化学、材料科学、物理 | 由 Codex GPT-5.6 Sol evaluator 在匿名化 trajectory 上应用专家编写的 rubric；任务对应到一个八阶段分析框架 | [→](../works/sciworkbench.md) |
+| STEMBench | 2026 | 12 个带留出集的开放研究数据问题 | 高能物理、天体物理、神经科学 | 在宿主机一侧计算这个领域自己的指标；每个分数都对照实测的无领域知识下限和专家重新实现的锚点来读 | [→](../works/stembench.md) |
+| TrialAgentBench | 2026 | 由临床试验模拟编译器生成、真实效应固定的约 3,500 个任务 | 临床试验与药物开发 | TrialEval：保存的脚本在 30 次重复上重跑，误差以离真值多少个标准误计；TrialDev：项目价值对照 oracle 和基于规则的开发者 | [→](../works/trialagentbench.md) |
+| TwinLab-Bench | 2026 | 从真实实验室记录中截出的 52 个任务（来自约 375 个候选来源） | 物理科学、生命科学、工程 | 视觉语言 judge 对照截止日期之后的隐藏结果给报告打分，设有核心条目 gate；实验请求由 TwinLab agent 在 lab unit 预算内回答 | [→](../works/twinlab-bench.md) |
+| Unsatz | 2026 | 来自 20 个领域的 80 个程序化生成的 world，方程隐藏，带实验预算 | 模拟的力学、动力学、生态、网络、输运、波动等 | 最后提交的程序重新拟合后，在留出条件、干预和更长的运行上打分；最差归一化误差 E < 0.1 算解决 | [→](../works/unsatz.md) |
+| What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks? | 2026 | PMO 的 23 个任务，限 50 次 oracle 调用；在 AutoDock Vina 上的 ProteinLeadOpt-50 | 面向药物发现的分子优化 | 在去掉身份和参考信息的 prompt 下的 top-1 AUC；纯检索和随机游走两个下限 | [→](../works/what-are-llm-agents-actually-learning-on-low-budge.md) |
 
 ## 还没解决的问题
 
@@ -511,6 +540,27 @@ Scientific agent benchmark 让 agent 去做真正来自科学实践的工作：�
 
 ## 相关工作
 
+- [PhysDesignBench](../works/physdesignbench.md)
+- [Crucible Bench](../works/crucible-bench.md)
+- [RecurSciBench](../works/recurscibench.md)
+- [OWE-Bench](../works/owe-bench.md)
+- [Beyond Accuracy: Hypothesis-Driven Experiment Planning](../works/beyond-accuracy-experiment-planning.md)
+- [CoEvoBench](../works/coevobench.md)
+- [HEP-Ex-Bench](../works/hep-ex-bench.md)
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [Openhagen Worlds](../works/openhagen-worlds.md)
+- [SciWorkBench](../works/sciworkbench.md)
+- [SciResearch-Eval](../works/sciresearch-eval.md)
+- [NIBench](../works/nibench.md)
+- [ARE-bench](../works/are-bench.md)
+- [DFT-Agent Bench](../works/dft-agent-bench.md)
+- [TrialAgentBench](../works/trialagentbench.md)
+- [FrontierPhysics](../works/frontierphysics.md)
+- [Unsatz](../works/unsatz.md)
+- [q-devBench](../works/q-devbench.md)
+- [What Are LLM Agents Actually Learning on Low-Budget Molecular Optimization Benchmarks?](../works/what-are-llm-agents-actually-learning-on-low-budge.md)
+- [PaperBenchX](../works/paperbenchx.md)
+- [Identity or Evidence?](../works/identity-or-evidence.md)
 - [Labference](../works/labference.md)
 - [SlowLab](../works/slowlab.md)
 - [AlphaIdeaBench](../works/alphaideabench.md)
@@ -530,6 +580,8 @@ Scientific agent benchmark 让 agent 去做真正来自科学实践的工作：�
 - [OSWorld-Science](../works/osworld-science.md)
 - [EngiWorld](../works/engiworld.md)
 - [DISCERN](../works/discern.md)
+- [STEMBench](../works/stembench.md)
+- [Auto-Research Arena](../works/auto-research-arena.md)
 - [AIS-Bench](../works/ais-bench.md)
 - [ScienceIDE](../works/scienceide.md)
 - [CADWorld](../works/cadworld.md)

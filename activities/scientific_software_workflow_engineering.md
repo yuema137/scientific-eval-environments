@@ -105,10 +105,18 @@ Covers scientific **and** engineering software or workflow artifacts — includi
 | ScienceIDE | 2026 | Repair injected defects in, or reimplement removed parts of, modules of scientific simulation codes | 64 environments from 27 codebases; 85-task hard subset with a one-hour budget | Numerical outputs within tolerance of private references; best strict success 67.1% (Fable 5.1) | [card](../works/scienceide.md) |
 | ORBIT-Q | 2026 | Write a `run_solution(config)` quantum program that uses the required framework's native, differentiable features without bypassing it | 12 containerized tasks; 200-line limit, forbidden imports, 300 s run limit | Pass all verifier tiers; runtime relative to expert TensorCircuit-NG code (about 2.2x geometric-mean slowdown for the best configuration) | [card](../works/orbit-q.md) |
 | AIS-Bench | 2026 | Implement a paper's idea as code against an executable reference implementation (one of three separately scored phases) | 753 context-idea-code-paper quadruplets from machine-learning papers | Phase-specific implementation score; implementation is the lowest-scoring phase | [card](../works/ais-bench.md) |
+| Auto-Research Arena | 2026 | Propose and run code changes to a shared language-model pretraining codebase | Nine efficiency objectives; 100 charged GPU experiments each; seven harnesses | Admissible program (validation BPB < 1.05 plus resource and correctness checks) with the best recorded target value | [card](../works/auto-research-arena.md) |
+| HEP-Ex-Bench | 2026 | Build a particle-physics analysis pipeline that the evaluator reruns frozen and offline on private pseudodata | 4 CMS Open Data tasks; 10-40 sealed worlds per task under varied detector profiles | Pipeline that returns measurements on every sealed world; score relative to an expert reference analysis | [card](../works/hep-ex-bench.md) |
+| NIBench | 2026 | Run or reconstruct neuroimaging pipelines (AFNI, ANTs, FreeSurfer, FSL, MRtrix3, and others), with the protocol supplied or withheld | 56 execution tasks: single-tool, multistep, group, and problematic-input tasks; paired guided and unspecified conditions | Outputs matching reference files on shape, affine, Dice >= 0.95, and numeric tolerance; Claude Opus 5.5 0.994 guided, 0.949 unspecified | [card](../works/nibench.md) |
+| OWE-Bench | 2026 | Engineer software and ML artifacts from a working starting solution (8 software, 6 ML tasks) | Harbor tasks on Modal; 4-18 h budgets; seven tasks provide an H100 or B300 GPU | Functional correctness on hidden workloads, then efficiency (time, size, or instruction count) | [card](../works/owe-bench.md) |
 
 ## Related Works
 
+- [OWE-Bench](../works/owe-bench.md)
+- [HEP-Ex-Bench](../works/hep-ex-bench.md)
+- [NIBench](../works/nibench.md)
 - [SCI-AGENT-EXAM](../works/sci-agent-exam.md)
+- [Auto-Research Arena](../works/auto-research-arena.md)
 - [AIS-Bench](../works/ais-bench.md)
 - [ScienceIDE](../works/scienceide.md)
 - [HarnessDev](../works/harnessdev.md)

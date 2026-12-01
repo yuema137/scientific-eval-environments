@@ -22,6 +22,7 @@
 | PEOA | 2024 | 化工与过程工程的问题求解：物料与能量衡算、热力学、传热、反应动力学、流体力学、分离过程与过程控制。 | 从学术文献整编的两个数据集，按 70/15/15 划分——ChemProc（7,000+ 化工问答对）与作为支撑的 MathComp（8,500+ 建模与数值方法问答对）；每道题都以多步、工具集成的轨迹求解。 | 按阶段拆解的工具学习评分：任务规划对照金标准方案，工具选择用 Recall@K / NDCG@K / COMP@K 对照真值工具集，工具调用看参数抽取正确性与错误处理，回答生成用 BLEU、ROUGE-L 与精确匹配。 | [→](../works/peoa.md) |
 | Using Large Language Models for Solving Thermodynamic Problems | 2025 | 化工热力学：闭系与开系、单步与多步状态变化、循环过程，以及不止涉及气体、也涉及液体的过程。 | 22 道专门编写的题目（13 道简单、9 道进阶），每道题都在文字中完整给定条件且数值解唯一，并向五个模型各提出三次。 | 由受过训练的人类专家按高校考试阅卷的方式评分，每做对一个解题步骤给 0.5 分（声明的不确定度通常为 ±0.5）；简单与进阶两个子集分别报告均分，并跨重复次数考察一致性。 | [→](../works/llm-thermodynamics.md) |
 | ERI Benchmark | 2026 | 化学工程是其覆盖的九个领域之一，下设六个子领域：物料与能量衡算、化工热力学、反应工程、分离过程、过程控制与传递现象。 | 按「领域 × 子领域 × 意图 × 难度」的受控组合生成 57,750 条指令–回答记录（共 1,155 种组合，每种 50 对）；其中化学工程部分占 126 种组合、约 6,300 条记录，单独计分。 | 先由自动检查筛出拒答、缺最终答案与可机器解析的约束违规，再由三家厂商的模型组成评审团（Claude Haiku 4.5、GPT-4.1 Mini、Mistral Small 3）按 rubric 打分并逐题取均值，各领域的均分单独报告。 | [→](../works/eri-benchmark.md) |
+| TwinLab-Bench | 2026 | 面对一份按时间截断的真实化学工程实验记录，决定该做哪些实验，并得出截断之后记录下来的结论。 | 52 个任务中的 1 个；实验请求由 TwinLab agent 用基于这个实验室数据的计算器作答，预算以实验室单位计。 | 视觉语言模型 judge 对照隐藏的截断后结果，按带核心门槛条目的 rubric 给报告打分；报告了重复评判和跨 judge 的一致性（κ = 0.83）。 | [→](../works/twinlab-bench.md) |
 
 ## Capability Matrix
 
@@ -65,6 +66,7 @@
 跨领域套件的行按本领域的切片来写，与上面的 Comparison 表一致。
 | Work | Domain | Net | E2E | Cost | MM | Repro | Real | Inter | Cov | Human | Rubric | Contam | Verif | Scale | Fail | Rig |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TwinLab-Bench | GEN | ? | ◐ | ✔ | ? | ✔ | ✔ | ✔ | **4.5** | ? | ✔ | ◐ | 1 | 0 | 4 | **6.5** |
 | CeProBench | FLOW, OPT, DES | ✔ | ✘ | ◐ | ✔ | ✘ | ◐ | ◐ | **3.5** | ✘ | ✔ | ✘ | 2 | 2 | 2 | **7** |
 | Terminal-Bench Science | GEN | ? | ✘ | ✔ | ? | ◐ | ◐ | ✔ | **3** | ✘ | ✘ | ✔ | 3 | ? | 0 | **4** |
 | Can Large Language Models Automate the HAZOP Process Without Human Intervention? | SAFE | ✘ | ✘ | ✔ | ✔ | ✘ | ◐ | ✘ | **2.5** | ◐ | ✘ | ✘ | 2 | 0 | 3 | **5.5** |
@@ -82,6 +84,7 @@ Repository note: 跨领域套件的总题数不能代替本领域数量。Termin
 
 ## Related Works
 
+- [TwinLab-Bench](../works/twinlab-bench.md)
 - [CRAFTS](../works/crafts.md)
 - [A Tutorial on Autonomous Fault-Tolerant Control Using Knowledge-Grounded LLM Agents](../works/ctrl-alt-recover.md)
 - [Autonomous Action Execution (AAE) Framework](../works/aae-framework.md)

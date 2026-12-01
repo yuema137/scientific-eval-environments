@@ -57,9 +57,21 @@ A final cluster frames discovery as **sequential information acquisition toward 
 | SAEScientist-Bench | 2026 | Design contrastive probe texts and search an SAE dictionary to find the feature that encodes a target concept | 20 tasks; `probe_sae` tool over 131,072 Gemma Scope features, no network, 60-minute timeout | One feature ID scored on activation rank, selectivity, and causal steering against an expert feature; best overall 65.82 vs. expert 85.56 | [card](../works/saescientist-bench.md) |
 | SciΠvot | 2026 | Decide the next research step at a pivotal moment: keep the agent's plan or take the PI's correction | 248 binary-choice cases from 26 projects, with or without the frozen project record | Choose the human-corrected plan; best 63.5% vs. 73.4% for fresh researchers | [card](../works/scipivot.md) |
 | Autonomous Science Bench | 2026 | Choose which designs to measure in each budgeted round of a design-build-test-learn campaign | 6 campaigns from published biology, chemistry, and materials screens; `asb` CLI to a lab service (replay or digital twin), 8 h per trial | Discovery gate: enough hits among measured batches (resolution also needs the learning gate); 51 of 180 pilot trials resolved | [card](../works/autonomous-science-bench.md) |
+| Beyond Accuracy: Hypothesis-Driven Experiment Planning | 2026 | Choose initial concentrations over five rounds to identify which of 20 candidate kinetic mechanisms produced a hidden reaction system | 200 simulated systems; six noisy time-series points per experiment | Identification accuracy at iteration 5, plus exploration metrics and 0-2 reasoning-probe scores | [card](../works/beyond-accuracy-experiment-planning.md) |
+| Openhagen Worlds | 2026 | Run budgeted experiments in procedurally generated worlds and commit an answer, including multi-stage campaigns | 27 families, 178 calibrated levels (92 core, 86 frontier rungs) | Deterministic verifier accepts the commit; DeepSeek V4.1 Flash 0.583 core and 0.343 frontier vs. oracle 0.978 and 0.923 | [card](../works/openhagen-worlds.md) |
+| SciResearch-Eval | 2026 | Design heat-conduction experiments on a plate whose simulator may silently omit physics | 93 held-out tasks over 9 models (2,511 episodes) | Calibrated 95% intervals for three material properties, scored by interval score and coverage | [card](../works/sciresearch-eval.md) |
+| TrialAgentBench | 2026 | Run a multi-phase drug-development programme: study phase, arms, sample size, sites, follow-up, and stopping (TrialDev) | 3,072 tasks on 384 programmes; budget up to US$314 million, 6-year horizon | Programme value as % of oracle; best 48% (Opus 5.5) vs. 58% for a rule-based developer | [card](../works/trialagentbench.md) |
+| TwinLab-Bench | 2026 | Decide which experiments to request from a lab twin to review a claim, troubleshoot, or run a campaign | 52 tasks cut from real lab records; TwinLab agent answers requests; more than 100 action types | Rubric against hidden post-cut results; best 45.0 (Claude Fable 5.2) | [card](../works/twinlab-bench.md) |
+| Unsatz | 2026 | Buy experiments under a budget to identify the hidden equations of a simulated system | 80 worlds from 20 domains; up to seven experiment types; budget 2.5-4x a reference cost | Final model solves the world (E < 0.1 on held-out groups); best 48 of 80 (GPT 6 Astra) | [card](../works/unsatz.md) |
 
 ## Related Works
 
+- [Beyond Accuracy: Hypothesis-Driven Experiment Planning](../works/beyond-accuracy-experiment-planning.md)
+- [TwinLab-Bench](../works/twinlab-bench.md)
+- [Openhagen Worlds](../works/openhagen-worlds.md)
+- [SciResearch-Eval](../works/sciresearch-eval.md)
+- [TrialAgentBench](../works/trialagentbench.md)
+- [Unsatz](../works/unsatz.md)
 - [SlowLab](../works/slowlab.md)
 - [AlphaIdeaBench](../works/alphaideabench.md)
 - [SciΠvot](../works/scipivot.md)

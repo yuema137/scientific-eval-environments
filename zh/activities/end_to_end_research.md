@@ -34,9 +34,15 @@
 | Into the Unknown | 2026 | 把作者提出、尚未发表的后续方向从实验一路做到成文的论文 | 15 篇论文及其代码和数据；不设时限，最多重启五次，网络不受限 | 后续论文、代码和日志要通过诚信、完整性和充分性的每个节点；135 份中有效 0 份 | [卡片](../works/into-the-unknown.md) |
 | PhysClosureBench | 2026 | 从给定目标出发组织一项物理研究，直到得出有支撑的结论：设定、观测量、特征识别、机制、验证 | 50 道题，在断网容器中运行，每个案例有各自的 CPU 和墙钟时间上限；每个模型跑三次 | 报告达到 RC4 完全闭合；最好的是 Claude-Opus-5，32.7% 的尝试达到 | [卡片](../works/physclosurebench.md) |
 | AIS-Bench | 2026 | 从 context 重建 idea、实现成代码并报告结果，每个阶段分别打分 | 753 组带可执行参考代码的四元组，来自机器学习论文；评测 13 个系统 | 在经过人工校准的产物有效性标准下，各阶段独立打分；实现阶段得分最低 | [卡片](../works/ais-bench.md) |
+| ARE-bench | 2026 | 在研究者进行中的项目里完成下一个被请求的步骤（调研、设计、数据、代码、执行、分析或写作），同时尊重先前的决定和现有工作区 | 从真实研究者会话中截出的 75 个任务（67 个 CPU、8 个 GPU）；工作区不清理直接重放；Claude Code 或 Codex | 所有二元 checklist 条目都通过（ISR）；最佳 66.22%（GPT-6.1-Sol），执行和设计是最弱的两个阶段 | [卡片](../works/are-bench.md) |
+| CoEvoBench | 2026 | 作为 agent 开发者，微调一个 9B base model、改写它的 harness，或者两样都做，然后提交一个冻结的模型-harness 组合 | 四块 GPU 上 24 小时；五个 agentic 领域的留出测试集（SWE-bench Verified、TB-Lite、AppWorld、τ²-bench Telecom、BFCL-V4） | base 与参考之间的差距被缩小的加权比例；最佳 31.23%（GPT-6 Astra），而 instruct 模型配参考 harness 为 37.42% | [卡片](../works/coevobench.md) |
+| FrontierPhysics | 2026 | 从 PI 风格的 prompt 和提案出发，把物理学家贡献的项目推进到计算产物和一份 `paper.pdf` | 九个物理领域的 56 个任务；沙箱，每次 rollout 最多 10 小时 | 所有 verifier 测试和 blocker rubric 条目都通过后，再算加权 rubric 分数；最佳 Pass@1 27.4%（Claude Opus 5.5） | [卡片](../works/frontierphysics.md) |
 
 ## Related Works
 
+- [CoEvoBench](../works/coevobench.md)
+- [ARE-bench](../works/are-bench.md)
+- [FrontierPhysics](../works/frontierphysics.md)
 - [PhysClosureBench](../works/physclosurebench.md)
 - [Into the Unknown](../works/into-the-unknown.md)
 - [AIS-Bench](../works/ais-bench.md)

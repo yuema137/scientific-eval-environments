@@ -79,6 +79,8 @@ Model 能答对一道题，不代表它能完成一个需要 50 次相互依赖 
 - **桌面任务中的 subgoal 链。** [OSWorld-Pro](../works/osworld-pro.md) 只保留 subgoal 前后依赖的 computer-use 任务（平均每个任务 9.2 个 subgoal，trajectory 平均 55.1 步），并要求完成所有可行的 subgoal。所以差一个 subgoal 就停下的运行判为失败，但逐步标签仍能显示它走到了哪一步。
 - **多轮实验 campaign。** [Autonomous Science Bench](../works/autonomous-science-bench.md) 要跑三到四轮 design-build-test-learn，每一批下单的实验都取决于之前返回的测量结果，每个 trial 限时 8 小时。发现和最终的预测模型分成两道门槛分别评分。
 - **按美元计价的多日优化运行。** [Expenditure Horizon](../works/expenditure-horizon.md) 让 agent 在 NanoGPT speedrun 上最多运行 5 天、花 10,000 美元，并把重新验证后的改进对累计花费作图。这里的 horizon 读作一笔预算，而不是步数。
+- **看深度，不看轮数。** [DEPTH](../works/depth-terminal-tasks.md)把任务的工作量（需要做的操作）和深度分开。深度指的是必须按顺序发生的轮数，因为每条命令都依赖上一条的输出；它用模型还能通过的最小轮数上限来估计深度。在对六个合成终端数据集的审查中，已解出的任务有 94% 深度不超过 3；知道深度以后，轮数就不再能预测通过率。它的生成器先执行每个片段，再为这个片段编写检查。
+- **持续数小时的工作，在会话结束后打分。** [OWE-Bench](../works/owe-bench.md)给 agent 4 到 18 小时去改进一个能运行的工程产物，然后在隐藏条件下打分；[FrontierPhysics](../works/frontierphysics.md)给最多 10 小时，把一个物理项目从提案推进到论文稿，判为通过既要过确定性测试，也要满足每一条 blocker rubric 条目。
 
 ## 方法对比
 
@@ -154,6 +156,9 @@ Model 能答对一道题，不代表它能完成一个需要 50 次相互依赖 
 | OSWorld-Pro | 2026 | 305 个任务，每个有 2–27 个前后依赖的 subgoal（平均 9.2 个）；trajectory 平均 55.1 步，最多 149 步 | 跨多个发行版和窗口管理器的 Linux 桌面，多应用任务 | [→](../works/osworld-pro.md) |
 | Autonomous Science Bench | 2026 | 每次 campaign 3–4 轮实验，每批都在看到之前的测量后再选；每个 trial 限时 8 小时 | 内网中的实验室服务（replay 或 digital-twin 后端），通过 `asb` CLI 操作 | [→](../works/autonomous-science-bench.md) |
 | Expenditure Horizon | 2026 | 单次运行最多 5 天、10,000 美元；按累计美元花费跟踪改进 | 在 4 个 H100 节点上跑 NanoGPT speedrun，计时器和验证器受保护 | [→](../works/expenditure-horizon.md) |
+| DEPTH | 2026 | 深度 D = 能通过的最小轮数上限，取值 {1, 2, 3, 5, 10, 20, 40, 80}；经审查且已解出的 296 个任务中 278 个 D ≤ 3；在 105 个 DEPTH 任务上，没有哪个模型能通过一半 | 终端容器 | [→](../works/depth-terminal-tasks.md) |
+| FrontierPhysics | 2026 | 每次 rollout 超时 10 小时；包括文献综述、规划、计算和写论文稿 | 厂商 CLI，运行在 Daytona 沙箱或带 GPU 的 Docker 虚拟机中 | [→](../works/frontierphysics.md) |
+| OWE-Bench | 2026 | 每个任务 4–18 小时（中位数 8）；完整跑一遍套件需要 257 agent-小时；做了时间上限扫描 | 在 Modal 上运行的 Harbor 任务；Proximus harness 的分支版本，配带日期的网页快照 | [→](../works/owe-bench.md) |
 
 ## 还没解决的问题
 
@@ -164,6 +169,9 @@ Model 能答对一道题，不代表它能完成一个需要 50 次相互依赖 
 
 ## 相关工作
 
+- [OWE-Bench](../works/owe-bench.md)
+- [FrontierPhysics](../works/frontierphysics.md)
+- [DEPTH: Measuring and Synthesizing Depth in Terminal Tasks](../works/depth-terminal-tasks.md)
 - [RobotAgentBench](../works/robotagentbench.md)
 - [Agent4Sci](../works/agent4sci.md)
 - [Autonomous Science Bench](../works/autonomous-science-bench.md)

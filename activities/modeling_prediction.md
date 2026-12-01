@@ -49,13 +49,19 @@ A third cluster is **physics-grounded forecasting and model-fitting**, where the
 | AutoDataBench | 2026 | Improve a fixed model's target metric by changing only its training data | Three tasks (tool calling, retrieval, knowledge injection); up to 20 train-and-evaluate rounds in 24 hours on one A800 | ID score as feedback, hidden OOD score reported; best Overall 60.68 vs. expert 56.89 | [card](../works/autodatabench-auto-research.md) |
 | Agent4Sci | 2026 | Improve the published best predictive model on a scientific ML benchmark | 25 tasks from 20 benchmarks; 12 hours on 8 H200 GPUs; test set held by a separate agent | Relative improvement over the reproduced baseline on the sequestered test set; best mean 10.4% (20.1% with skills) | [card](../works/agent4sci.md) |
 | Autonomous Science Bench | 2026 | Submit a predictor of the design space learned from the agent's own measured batches | Sandboxed JavaScript `predict(design)` scored on 307 to 5,039 held-out designs per campaign | Learning gate: NDCG@k at or above the campaign threshold (resolution also needs the discovery gate) | [card](../works/autonomous-science-bench.md) |
+| RecurSciBench | 2026 | Build predictive models for held-out data-driven science tasks, before and after a self-improving system evolves on source tasks | 20 G-test modeling tasks across physics, chemistry, Earth and space sciences, and life sciences | Normalized task score vs. a reference solution; evolution gain -3.34% to +2.62% | [card](../works/recurscibench.md) |
+| STEMBench | 2026 | Predict or classify from research data, e.g., top tagging, Stokes inversion, SN Ia classification, neural-mass parameter recovery | 12 tasks; withheld evaluation splits graded host-side | Community metric between a floor and an expert anchor; some model mean beats the anchor on 7 of 12 tasks | [card](../works/stembench.md) |
+| Unsatz | 2026 | Write model programs whose fitted structure must predict held-out conditions, interventions, and longer runs | 80 worlds; at most 16 fitted parameters and 400 expression nodes | Normalized error E < 0.1 on every held-out group; best 48 of 80 (GPT 6 Astra) | [card](../works/unsatz.md) |
 
 ## Related Works
 
+- [RecurSciBench](../works/recurscibench.md)
+- [Unsatz](../works/unsatz.md)
 - [Agent4Sci](../works/agent4sci.md)
 - [Autonomous Science Bench](../works/autonomous-science-bench.md)
 - [AutoDataBench](../works/autodatabench-auto-research.md)
 - [EurekaBench](../works/eurekabench.md)
+- [STEMBench](../works/stembench.md)
 - [HarnessDev](../works/harnessdev.md)
 - [DSAgentBench](../works/dsagentbench.md)
 - [Model Discovery Agent](../works/model-discovery-agent.md)
